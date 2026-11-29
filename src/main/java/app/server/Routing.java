@@ -22,6 +22,9 @@ public final class Routing {
         app.post("/api/auth/register", security::register);
         app.get("/api/auth/me", security::me, Role.values());
         app.get("/api/features", features::show, Role.values());
+        app.get("/api/owner/restaurants", ownerMenus::listRestaurants, Role.RESTAURANT_OWNER);
+        app.put("/api/owner/restaurants/{restaurantId}", ownerMenus::updateRestaurant, Role.RESTAURANT_OWNER);
+        app.put("/api/owner/menus/{menuId}", ownerMenus::updateMenu, Role.RESTAURANT_OWNER);
         app.get("/api/owner/menus", ownerMenus::listMenus, Role.RESTAURANT_OWNER);
         app.post("/api/owner/menus/{menuId}/products", ownerMenus::createProduct, Role.RESTAURANT_OWNER);
         app.put("/api/owner/menus/{menuId}/products/{productId}", ownerMenus::updateProduct, Role.RESTAURANT_OWNER);

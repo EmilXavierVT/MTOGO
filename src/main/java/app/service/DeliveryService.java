@@ -64,7 +64,7 @@ public class DeliveryService {
                 throw new ApiException(404, "Order not found");
             }
             if (order.getStatus() != Status.READY_FOR_DELIVERY) {
-                throw new ApiException(409, "Not ready to be delivered");
+                throw new ApiException(409, "NOT_READY", "Not ready to be delivered");
             }
 
             boolean alreadyAssigned = !em.createQuery("""
@@ -74,7 +74,7 @@ public class DeliveryService {
                     .setMaxResults(1)
                     .getResultList().isEmpty();
             if (alreadyAssigned) {
-                throw new ApiException(409, "Order already assigned");
+                throw new ApiException(409, "ORDER_ASSIGNED", "Order already assigned");
             }
 
             boolean hasActiveDelivery = !em.createQuery("""
@@ -87,7 +87,7 @@ public class DeliveryService {
                     .setMaxResults(1)
                     .getResultList().isEmpty();
             if (hasActiveDelivery) {
-                throw new ApiException(409, "Courier already has an active delivery");
+                throw new ApiException(409, "ACTIVE_DELIVERY", "Courier already has an active delivery");
             }
 
             Delivery delivery = new Delivery();

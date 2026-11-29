@@ -32,7 +32,7 @@ public class SecurityController implements ISecurityController {
         LoginRequest request = ctx.bodyAsClass(LoginRequest.class);
         User user;
         try { user = dao.getVerifiedUser(request.email(), request.password()); }
-        catch (ValidationException e) { throw new ApiException(401, "Invalid email or password"); }
+        catch (ValidationException e) { throw new ApiException(401, "INVALID_CREDENTIALS", "Invalid email or password"); }
         try {
             String token = tokens.createToken(new UserDTO(user.getId().toString(), user.getRolesAsStrings()),
                     "mtogo", "3600000", secret);
@@ -47,7 +47,7 @@ public class SecurityController implements ISecurityController {
             User user = dao.createUser(request.name().trim(), request.password(), request.email());
             ctx.status(201).json(view(user));
         } catch (org.hibernate.exception.ConstraintViolationException e) {
-            throw new ApiException(409, "Account already exists");
+            throw new ApiException(409, "ACCOUNT_EXISTS", "Account already exists");
         }
     }
 

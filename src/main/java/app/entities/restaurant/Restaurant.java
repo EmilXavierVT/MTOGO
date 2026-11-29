@@ -19,6 +19,14 @@ public class Restaurant {
     @Column(nullable = false)
     private String name;
 
+    private String nameEn;
+
+    @Column(columnDefinition = "text")
+    private String descriptionDa;
+
+    @Column(columnDefinition = "text")
+    private String descriptionEn;
+
     @Column(nullable = false)
     private String address;
 

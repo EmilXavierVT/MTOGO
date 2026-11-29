@@ -71,7 +71,7 @@ public class App {
                 BackendMetrics.configure(config, metricsPort);
             }
         });
-        app.exception(ApiException.class, (e, ctx) -> ctx.status(e.getCode()).json(Map.of("error", e.getMessage())));
+        app.exception(ApiException.class, (e, ctx) -> ctx.status(e.getCode()).json(Map.of("error", e.getMessage(), "code", e.getErrorCode())));
         app.exception(CheckoutException.class, (e, ctx) -> ctx.status(e.getCode()).json(e.getResponse()));
         app.beforeMatched(security::authenticate);
         app.beforeMatched(security::authorize);

@@ -2,6 +2,7 @@ package app.dao;
 
 import app.entities.restaurant.Menu;
 import app.entities.restaurant.Product;
+import app.entities.restaurant.Restaurant;
 import app.exceptions.ApiException;
 import app.security.Ownership;
 import app.security.SecurityController.CurrentUser;
@@ -59,6 +60,36 @@ public class OwnerMenuDao {
             }
             applyDetails(product, details);
             return product;
+        });
+    }
+
+    public List<Restaurant> findRestaurants(UUID ownerId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery("select r from Restaurant r where r.owner.id = :ownerId order by r.name, r.id",
+                    Restaurant.class).setParameter("ownerId", ownerId).getResultList();
+        }
+    }
+
+    public Restaurant updateRestaurant(CurrentUser owner, UUID restaurantId, String name, String nameEn,
+                                       String descriptionDa, String descriptionEn) {
+        return emf.callInTransaction(em -> {
+            Restaurant restaurant = em.find(Restaurant.class, restaurantId);
+            if (restaurant == null) throw new ApiException(404, "Restaurant not found");
+            Ownership.requireRestaurantOwner(owner, restaurant.getOwner().getId());
+            restaurant.setName(name);
+            restaurant.setNameEn(nameEn);
+            restaurant.setDescriptionDa(descriptionDa);
+            restaurant.setDescriptionEn(descriptionEn);
+            return restaurant;
+        });
+    }
+
+    public Menu updateMenu(CurrentUser owner, UUID menuId, String name, String nameEn) {
+        return emf.callInTransaction(em -> {
+            Menu menu = requireOwnedMenu(em, owner, menuId);
+            menu.setName(name);
+            menu.setNameEn(nameEn);
+            return menu;
         });
     }
 

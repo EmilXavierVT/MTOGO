@@ -25,6 +25,7 @@ import java.util.UUID;
 
         private UUID productId;
         private String productName;
+        private String productNameEn;
         private int quantity;
         private BigDecimal unitPrice;
         private BigDecimal lineTotal;

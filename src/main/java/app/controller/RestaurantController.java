@@ -18,15 +18,17 @@ public class RestaurantController{
 
     public RestaurantController(RestaurantDao restaurantDao){ this.restaurantDao = restaurantDao; }
 
-    public record RestaurantResponse(UUID id, String address, Double rating){
+    public record RestaurantResponse(UUID id, String address, Double rating, String name, String nameEn,
+                                     String descriptionDa, String descriptionEn){
         private static RestaurantResponse from(Restaurant restaurant){
-            return new RestaurantResponse (restaurant.getId(), restaurant.getAddress(), restaurant.getRating());
+            return new RestaurantResponse (restaurant.getId(), restaurant.getAddress(), restaurant.getRating(),
+                    restaurant.getName(), restaurant.getNameEn(), restaurant.getDescriptionDa(), restaurant.getDescriptionEn());
         }
     }
 
-    public record MenuResponse(UUID id, String name, List<ProductResponse> products) {
+    public record MenuResponse(UUID id, String name, String nameEn, List<ProductResponse> products) {
         private static MenuResponse from(Menu menu) {
-            return new MenuResponse(menu.getId(), menu.getName(),
+            return new MenuResponse(menu.getId(), menu.getName(), menu.getNameEn(),
                     menu.getProducts().stream().map(ProductResponse::from).toList());
         }
     }

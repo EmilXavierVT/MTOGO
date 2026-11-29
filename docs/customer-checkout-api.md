@@ -48,3 +48,19 @@ mvn --batch-mode --no-transfer-progress verify
 ```
 
 Frontend verificeres med `npm test`, `npm run lint` og `npm run build`. Testene omfatter gentagne prisændringer, bevarede formularoplysninger, fjernelse af utilgængelige retter, samtidige klik, beløb i hele øre og genindlæsning af ordrebekræftelsen.
+
+## Language-independent saved orders
+
+Order lines additionally return nullable `productNameEn`. Checkout snapshots it
+from the dish alongside the existing base `productName` and prices. Confirmation
+and history can switch display language without fetching today's menu; later dish
+edits do not alter either saved name or the saved prices. Older orders use their
+existing base name when the English snapshot is null.
+
+Order and courier restaurant objects additionally return nullable `nameEn`.
+Expected API errors retain the existing `error` sentence for older clients and add
+a stable `code`. The frontend maps codes such as `INVALID_CREDENTIALS`,
+`ACCOUNT_EXISTS`, `INVALID_REQUEST`, `SIGN_IN_REQUIRED`, `ACCESS_DENIED`,
+`ORDER_ASSIGNED`, `ACTIVE_DELIVERY` and `NOT_READY` to dictionary messages. Existing
+checkout codes `PRICE_CHANGED` and `PRODUCT_UNAVAILABLE` are unchanged. Unknown
+failures use the frontend's translated general error.

@@ -31,6 +31,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CheckoutIntegrationTest {
     private static final String ORDERS = "/api/customer/orders";
@@ -274,6 +275,46 @@ class CheckoutIntegrationTest {
             JsonNode listed = current.get(0).get("id").asText().equals(progressingId) ? current.get(0) : current.get(1);
             assertEquals(status.name(), listed.get("status").asText());
         }
+    }
+
+    @Test
+    void savedBilingualAndBaseOnlyOrderNamesAndPricesSurviveLaterDishEdits() throws Exception {
+        String customer = login("customer@example.test");
+        JsonNode baseOnly = json(201, request("POST", ORDERS, customer, checkout("100.00", "APPROVED")));
+        assertEquals("Burger", baseOnly.at("/lines/0/productName").asText());
+        assertEquals(mapper.nullNode(), baseOnly.at("/lines/0/productNameEn"));
+
+        emf.runInTransaction(em -> em.find(Product.class, productId).setNameEn("English burger"));
+        JsonNode bilingual = json(201, request("POST", ORDERS, customer, checkout("100.00", "APPROVED")));
+        assertEquals("Burger", bilingual.at("/lines/0/productName").asText());
+        assertEquals("English burger", bilingual.at("/lines/0/productNameEn").asText());
+
+        emf.runInTransaction(em -> {
+            Product product = em.find(Product.class, productId);
+            product.setName("Changed base name");
+            product.setNameEn("Changed English name");
+            product.setPrice(new BigDecimal("200.00"));
+            product.setAvailable(false);
+        });
+
+        JsonNode history = json(200, request("GET", ORDERS, customer, null));
+        assertEquals(2, history.size());
+        for (JsonNode expected : List.of(baseOnly, bilingual)) {
+            JsonNode detail = customerOrder(customer, expected.get("id").asText());
+            assertEquals(expected.get("lines"), detail.get("lines"));
+            assertEquals(0, new BigDecimal("100.00").compareTo(detail.get("total").decimalValue()));
+            assertEquals(0, new BigDecimal("50.00").compareTo(detail.at("/lines/0/unitPrice").decimalValue()));
+            assertEquals(0, new BigDecimal("100.00").compareTo(detail.at("/lines/0/lineTotal").decimalValue()));
+            boolean found = false;
+            for (JsonNode listed : history) {
+                if (listed.get("id").equals(expected.get("id"))) {
+                    found = true;
+                    assertEquals(detail, listed);
+                }
+            }
+            assertTrue(found, "History must include both saved orders");
+        }
+        assertOrderCount(2);
     }
 
     private JsonNode customerOrder(String token, String orderId) throws Exception {

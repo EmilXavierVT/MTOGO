@@ -55,3 +55,29 @@ COMMIT;
 ```
 
 Opgraderingen bevarer retternes id, navn og menu. Ældre priser fortolkes som DKK inklusive moms og afrundes til øre. De eksisterende retter starter som tilgængelige, og de nye tekstfelter er `null`, indtil ejeren udfylder dem. En pris, der ligger uden for kolonnens interval efter afrunding, afbryder transaktionen.
+
+## Danish and English content
+
+Interface language is chosen in the frontend. APIs always return both languages;
+no language parameter or translation service is used. `name` remains the Danish
+base restaurant/menu title. Public restaurant listings retain `id`, `address` and
+`rating`, and add `name`, `nameEn`, `descriptionDa` and `descriptionEn`. Public and
+owner menus add `nameEn`; existing dish language fields are unchanged.
+
+Authenticated restaurant owners can use:
+
+- `GET /api/owner/restaurants` to list their restaurants and language fields.
+- `PUT /api/owner/restaurants/{restaurantId}` with `name`, `nameEn`,
+  `descriptionDa`, `descriptionEn` to edit a restaurant. Base name and description
+  are required; English fields are optional.
+- `PUT /api/owner/menus/{menuId}` with `name`, `nameEn` to edit a menu title.
+  Returns `id`, `name` and `nameEn`.
+
+Both update routes verify restaurant ownership inside the transaction. Text is
+trimmed; blank English text is stored as null. Names are limited to 255 characters.
+The UI chooses nonblank English text in English mode, otherwise Danish, separately
+for names and descriptions. Addresses remain unchanged.
+
+Apply `docs/migrations/issue-20-language-fields.sql` before deploying this API.
+Existing records need no translation backfill. Deploy backend support before the
+frontend owner editors that use these new endpoints.

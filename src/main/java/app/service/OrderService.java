@@ -282,6 +282,8 @@ public class OrderService {
         line.setOrder(order);
         line.setProductId(product.getId());
         line.setProductName(product.getName());
+        line.setProductNameEn(product.getNameEn() == null || product.getNameEn().isBlank()
+                ? null : product.getNameEn().strip());
         line.setQuantity(quantity);
         line.setUnitPrice(unitPrice);
         line.setLineTotal(

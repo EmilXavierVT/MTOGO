@@ -32,6 +32,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OwnerMenuIntegrationTest {
@@ -196,6 +197,101 @@ class OwnerMenuIntegrationTest {
 
         JsonNode menus = json(200, request("GET", MENUS, owner, null));
         assertTrue(menus.get(0).get("products").isEmpty());
+    }
+
+    @Test
+    void restaurantTranslationsAreTrimmedPersistedAndRestrictedToTheirOwner() throws Exception {
+        String owner = login(OWNER_EMAIL);
+        String otherOwner = login(OTHER_OWNER_EMAIL);
+        String customer = login("customer@example.test");
+        String path = "/api/owner/restaurants/" + fixtures.restaurant();
+        ObjectNode details = mapper.createObjectNode().put("name", "  Testkøkkenet  ")
+                .put("nameEn", "  Test Kitchen  ").put("descriptionDa", "  Frisk mad  ")
+                .put("descriptionEn", "  Fresh food  ");
+
+        json(401, request("PUT", path, null, details.toString()));
+        json(403, request("PUT", path, customer, details.toString()));
+        json(403, request("PUT", path, otherOwner, details.toString()));
+        JsonNode saved = json(200, request("PUT", path, owner, details.toString()));
+        assertEquals("Testkøkkenet", saved.get("name").asText());
+        assertEquals("Test Kitchen", saved.get("nameEn").asText());
+        assertEquals("Frisk mad", saved.get("descriptionDa").asText());
+        assertEquals("Fresh food", saved.get("descriptionEn").asText());
+        assertEquals("First address", saved.get("address").asText());
+        assertEquals(saved, json(200, request("GET", "/api/owner/restaurants", owner, null)).get(0));
+
+        JsonNode publicRestaurants = json(200, request("GET", "/api/restaurants", customer, null));
+        boolean found = false;
+        for (JsonNode listed : publicRestaurants) {
+            if (listed.get("id").equals(saved.get("id"))) {
+                found = true;
+                for (String field : List.of("name", "nameEn", "descriptionDa", "descriptionEn", "address")) {
+                    assertEquals(saved.get(field), listed.get(field));
+                }
+                assertTrue(listed.has("rating"));
+            }
+        }
+        assertTrue(found, "The public listing must contain the updated restaurant");
+
+        ObjectNode invalid = details.deepCopy().put("name", "   ");
+        json(400, request("PUT", path, owner, invalid.toString()));
+        invalid = details.deepCopy().put("descriptionDa", "   ");
+        json(400, request("PUT", path, owner, invalid.toString()));
+        assertEquals(saved, json(200, request("GET", "/api/owner/restaurants", owner, null)).get(0));
+
+        details.put("nameEn", "   ").put("descriptionEn", "");
+        JsonNode cleared = json(200, request("PUT", path, owner, details.toString()));
+        assertTrue(cleared.get("nameEn").isNull());
+        assertTrue(cleared.get("descriptionEn").isNull());
+        assertEquals(cleared, json(200, request("GET", "/api/owner/restaurants", owner, null)).get(0));
+        try (EntityManager em = emf.createEntityManager()) {
+            Restaurant persisted = em.find(Restaurant.class, fixtures.restaurant());
+            assertEquals("Testkøkkenet", persisted.getName());
+            assertEquals("Frisk mad", persisted.getDescriptionDa());
+            assertNull(persisted.getNameEn());
+            assertNull(persisted.getDescriptionEn());
+            assertEquals("Second restaurant", em.find(Restaurant.class, fixtures.otherRestaurant()).getName());
+        }
+    }
+
+    @Test
+    void menuTitleTranslationsRequireABaseNameAndAreRestrictedToTheirOwner() throws Exception {
+        String owner = login(OWNER_EMAIL);
+        String customer = login("customer@example.test");
+        String path = MENUS + "/" + ownMenu;
+        ObjectNode title = mapper.createObjectNode().put("name", "  Dagens retter  ")
+                .put("nameEn", "  Today's dishes  ");
+
+        json(401, request("PUT", path, null, title.toString()));
+        json(403, request("PUT", path, customer, title.toString()));
+        json(403, request("PUT", path, login(OTHER_OWNER_EMAIL), title.toString()));
+        JsonNode saved = json(200, request("PUT", path, owner, title.toString()));
+        assertEquals(ownMenu.toString(), saved.get("id").asText());
+        assertEquals("Dagens retter", saved.get("name").asText());
+        assertEquals("Today's dishes", saved.get("nameEn").asText());
+        JsonNode ownerMenu = json(200, request("GET", MENUS, owner, null)).get(0);
+        JsonNode publicMenu = json(200, request("GET", "/api/restaurants/" + fixtures.restaurant()
+                + "/menus", customer, null)).get(0);
+        assertEquals(ownerMenu, publicMenu);
+        assertEquals(saved.get("name"), ownerMenu.get("name"));
+        assertEquals(saved.get("nameEn"), ownerMenu.get("nameEn"));
+
+        ObjectNode invalid = title.deepCopy().put("name", "   ");
+        json(400, request("PUT", path, owner, invalid.toString()));
+        invalid.remove("name");
+        json(400, request("PUT", path, owner, invalid.toString()));
+        assertEquals(ownerMenu, json(200, request("GET", MENUS, owner, null)).get(0));
+
+        title.remove("nameEn");
+        assertTrue(json(200, request("PUT", path, owner, title.toString())).get("nameEn").isNull());
+        title.put("nameEn", "   ");
+        assertTrue(json(200, request("PUT", path, owner, title.toString())).get("nameEn").isNull());
+        try (EntityManager em = emf.createEntityManager()) {
+            Menu persisted = em.find(Menu.class, ownMenu);
+            assertEquals("Dagens retter", persisted.getName());
+            assertNull(persisted.getNameEn());
+            assertEquals("Aften", em.find(Menu.class, otherMenu).getName());
+        }
     }
 
     private void assertMenuAccess(int status, String token) throws Exception {

@@ -25,6 +25,8 @@ public class Menu {
     @Column(nullable = false)
     private String name;
 
+    private String nameEn;
+
     @OneToMany(mappedBy = "menu", cascade = CascadeType.ALL, orphanRemoval = true)
     @Column(nullable = false)
     private List<Product> products;

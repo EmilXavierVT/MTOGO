@@ -22,9 +22,9 @@ public class OwnerMenuController {
             DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS, DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
     private static final BigDecimal PRICE_LIMIT = BigDecimal.TEN.pow(Product.PRICE_PRECISION - Product.PRICE_SCALE);
 
-    public record MenuResponse(UUID id, String name, List<ProductResponse> products) {
+    public record MenuResponse(UUID id, String name, String nameEn, List<ProductResponse> products) {
         private static MenuResponse from(Menu menu) {
-            return new MenuResponse(menu.getId(), menu.getName(),
+            return new MenuResponse(menu.getId(), menu.getName(), menu.getNameEn(),
                     menu.getProducts().stream().map(ProductResponse::from).toList());
         }
     }
@@ -46,6 +46,43 @@ public class OwnerMenuController {
     public void listMenus(Context ctx) {
         CurrentUser owner = ctx.attribute("user");
         ctx.json(menus.findMenus(owner.id()).stream().map(MenuResponse::from).toList());
+    }
+
+    public record RestaurantResponse(UUID id, String name, String nameEn, String descriptionDa,
+                                     String descriptionEn, String address) {
+        private static RestaurantResponse from(app.entities.restaurant.Restaurant restaurant) {
+            return new RestaurantResponse(restaurant.getId(), restaurant.getName(), restaurant.getNameEn(),
+                    restaurant.getDescriptionDa(), restaurant.getDescriptionEn(), restaurant.getAddress());
+        }
+    }
+
+    public void listRestaurants(Context ctx) {
+        CurrentUser owner = ctx.attribute("user");
+        ctx.json(menus.findRestaurants(owner.id()).stream().map(RestaurantResponse::from).toList());
+    }
+
+    public void updateRestaurant(Context ctx) {
+        CurrentUser owner = ctx.attribute("user");
+        JsonNode body = readProductJson(ctx);
+        String name = requiredText(body, "name");
+        String nameEn = optionalText(body, "nameEn");
+        checkNameLength(name, "name");
+        checkNameLength(nameEn, "nameEn");
+        ctx.json(RestaurantResponse.from(menus.updateRestaurant(owner, pathId(ctx, "restaurantId"), name, nameEn,
+                requiredText(body, "descriptionDa"), optionalText(body, "descriptionEn"))));
+    }
+
+    public record MenuTitleResponse(UUID id, String name, String nameEn) {}
+
+    public void updateMenu(Context ctx) {
+        CurrentUser owner = ctx.attribute("user");
+        JsonNode body = readProductJson(ctx);
+        String name = requiredText(body, "name");
+        String nameEn = optionalText(body, "nameEn");
+        checkNameLength(name, "name");
+        checkNameLength(nameEn, "nameEn");
+        Menu menu = menus.updateMenu(owner, pathId(ctx, "menuId"), name, nameEn);
+        ctx.json(new MenuTitleResponse(menu.getId(), menu.getName(), menu.getNameEn()));
     }
 
     public void createProduct(Context ctx) {

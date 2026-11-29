@@ -16,9 +16,9 @@ import java.util.UUID;
 public class DeliveryController {
     private final DeliveryService deliveryService;
 
-    public record RestaurantResponse(UUID id, String name, String address) {
+    public record RestaurantResponse(UUID id, String name, String address, String nameEn) {
         private static RestaurantResponse from(Restaurant restaurant) {
-            return new RestaurantResponse(restaurant.getId(), restaurant.getName(), restaurant.getAddress());
+            return new RestaurantResponse(restaurant.getId(), restaurant.getName(), restaurant.getAddress(), restaurant.getNameEn());
         }
     }
 

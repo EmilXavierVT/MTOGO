@@ -25,11 +25,11 @@ public class OrderController {
             BigDecimal acceptedTotal,
             PaymentResult simulatedPaymentResult
     ) {}
-    public record RestaurantResponse(UUID id, String name, String address) {}
-    public record LineResponse(UUID productId, String productName, int quantity,
+    public record RestaurantResponse(UUID id, String name, String address, String nameEn) {}
+    public record LineResponse(UUID productId, String productName, String productNameEn, int quantity,
                                BigDecimal unitPrice, BigDecimal lineTotal) {
         private static LineResponse from(OrderLine line) {
-            return new LineResponse(line.getProductId(), line.getProductName(), line.getQuantity(),
+            return new LineResponse(line.getProductId(), line.getProductName(), line.getProductNameEn(), line.getQuantity(),
                     line.getUnitPrice(), line.getLineTotal());
         }
     }
@@ -41,7 +41,7 @@ public class OrderController {
             var restaurant = order.getRestaurant();
             return new OrderResponse(order.getId(), order.getStatus(), order.getTotalPrice(),
                     order.getOrderTime().toString(),
-                    new RestaurantResponse(restaurant.getId(), restaurant.getName(), restaurant.getAddress()),
+                    new RestaurantResponse(restaurant.getId(), restaurant.getName(), restaurant.getAddress(), restaurant.getNameEn()),
                     order.getCustomerName(), order.getCustomerPhone(), order.getDeliveryAddress(),
                     order.getLines().stream().map(LineResponse::from).toList(),
                     order.getRefundedAmount(),
