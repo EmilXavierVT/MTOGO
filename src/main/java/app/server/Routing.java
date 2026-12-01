@@ -35,6 +35,7 @@ public final class Routing {
         app.get("/api/customer/orders/{orderId}", orders::showConfirmation, Role.CUSTOMER);
         app.get("/api/customer/orders/{orderId}/feedback", feedback::show, Role.CUSTOMER);
         app.post("/api/customer/orders/{orderId}/feedback", feedback::submit, Role.CUSTOMER);
+        app.get("/api/owner/orders", orders::listRestaurantOrders, Role.RESTAURANT_OWNER);
         app.post("/api/owner/orders/{orderId}/accept", orders::acceptRestaurantOrder, Role.RESTAURANT_OWNER);
         app.post("/api/owner/orders/{orderId}/reject", orders::rejectRestaurantOrder, Role.RESTAURANT_OWNER);
         app.post("/api/owner/orders/{orderId}/ready", orders::readyRestaurantOrder, Role.RESTAURANT_OWNER);
@@ -45,5 +46,3 @@ public final class Routing {
         app.post("/api/courier/orders/{orderId}/delivery/delivered", deliveries::handleDelivered, Role.COURIER);
     }
 }
-
-

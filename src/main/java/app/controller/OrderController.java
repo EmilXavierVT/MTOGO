@@ -88,6 +88,12 @@ public class OrderController {
         ctx.json(orderService.findCustomerOrders(customer).stream().map(OrderResponse::from).toList());
     }
 
+    public void listRestaurantOrders(Context ctx) {
+        SecurityController.CurrentUser owner = ctx.attribute("user");
+        ctx.header("Cache-Control", "no-store");
+        ctx.json(orderService.findRestaurantOrders(owner).stream().map(OrderResponse::from).toList());
+    }
+
     public void acceptRestaurantOrder(Context ctx) {
         transition(ctx, Status.ACCEPTED);
     }

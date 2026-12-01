@@ -119,6 +119,21 @@ public class OrderService {
         }
     }
 
+    public List<Order> findRestaurantOrders(SecurityController.CurrentUser user) {
+        requireRestaurantOwnerActor(user);
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery("""
+                    select distinct o from Order o
+                    join fetch o.restaurant
+                    left join fetch o.lines
+                    where o.restaurant.owner.id = :ownerId
+                    order by o.orderTime desc, o.id desc
+                    """, Order.class)
+                    .setParameter("ownerId", user.id())
+                    .getResultList();
+        }
+    }
+
     public Order transitionRestaurantOrder(SecurityController.CurrentUser user, UUID orderId, Status target) {
         requireRestaurantTransition(user, orderId, target);
         return emf.callInTransaction(em -> {

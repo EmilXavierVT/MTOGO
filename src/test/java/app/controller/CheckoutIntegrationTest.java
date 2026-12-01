@@ -205,6 +205,42 @@ class CheckoutIntegrationTest {
     }
 
     @Test
+    void restaurantOwnerListsOnlyOwnRestaurantOrdersNewestFirst() throws Exception {
+        String customer = login("customer@example.test");
+        JsonNode older = json(201, request("POST", ORDERS, customer, checkout("100.00", "APPROVED")));
+        JsonNode newer = json(201, request("POST", ORDERS, customer, checkout("100.00", "APPROVED")));
+        UUID olderId = UUID.fromString(older.get("id").asText());
+        UUID newerId = UUID.fromString(newer.get("id").asText());
+        emf.runInTransaction(em -> {
+            em.find(Order.class, olderId).setOrderTime(LocalDateTime.of(2026, 1, 1, 12, 0));
+            em.find(Order.class, newerId).setOrderTime(LocalDateTime.of(2026, 1, 2, 12, 0));
+        });
+
+        HttpResponse<String> response = request("GET", "/api/owner/orders", login("restaurant_owner@example.test"), null);
+        JsonNode list = json(200, response);
+        assertEquals("no-store", response.headers().firstValue("Cache-Control").orElseThrow());
+        assertEquals(2, list.size());
+        assertEquals(newer.get("id"), list.get(0).get("id"));
+        assertEquals(older.get("id"), list.get(1).get("id"));
+        assertEquals("PENDING", list.get(0).get("status").asText());
+        assertEquals("Customer at checkout", list.get(0).get("customerName").asText());
+        assertEquals("Burger", list.at("/0/lines/0/productName").asText());
+        assertEquals(0, new BigDecimal("100.00").compareTo(list.get(0).get("total").decimalValue()));
+
+        JsonNode otherOwnersList = json(200, request("GET", "/api/owner/orders", login("other-owner@example.test"), null));
+        assertEquals(0, otherOwnersList.size());
+    }
+
+    @Test
+    void onlyAuthenticatedRestaurantOwnersCanListOwnerOrders() throws Exception {
+        json(401, request("GET", "/api/owner/orders", null, null));
+        json(401, request("GET", "/api/owner/orders", "invalid-token", null));
+        for (String role : List.of("customer", "courier", "admin")) {
+            json(403, request("GET", "/api/owner/orders", login(role + "@example.test"), null));
+        }
+    }
+
+    @Test
     void historyIsEmptyAndRequiresCustomerAuthentication() throws Exception {
         String customer = login("customer@example.test");
         JsonNode empty = json(200, request("GET", ORDERS, customer, null));
