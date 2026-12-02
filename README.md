@@ -11,6 +11,7 @@ Semesterprojekt: en webapplikation til bestilling og levering af mad med en doku
 - [Kundens checkout og ordrebekræftelse](docs/customer-checkout-api.md)
 - [Buddets leveringsinterface](docs/courier-delivery-api.md)
 - [CI, deployment og gendannelse](docs/deployment.md)
+- [Automatiske og versionsstyrede databasemigrationer](docs/database-migrations.md)
 - [GitHub Projects](https://github.com/users/EmilXavierVT/projects/7)
 - [Skabelon til flow review](docs/flow-reviews/template.md)
 
@@ -18,6 +19,9 @@ Backend bruger Java 17 og Maven. Frontend vedligeholdes i [MTOGO-Front](https://
 CI kører tests og kvalitetskontroller. Docker/PostgreSQL-smoke er separat.
 Main-workflowet publicerer images til Docker Hub; Watchtower opdaterer de navngivne containere på dropletten.
 Backend lytter internt på port 7070. Se deploymentvejledningen for miljøværdier, smoke checks og rollback.
+Flyway anvender og registrerer databasemigrationer før API-opstart; Hibernate validerer
+derefter strukturen. En eksisterende database kræver én eksplicit baseline efter backup,
+mens en tom database initialiseres automatisk. Se [migrationsvejledningen](docs/database-migrations.md).
 
 ## Lokale checks og Takt
 

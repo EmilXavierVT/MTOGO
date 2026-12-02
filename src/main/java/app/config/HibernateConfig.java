@@ -15,18 +15,22 @@ public final class HibernateConfig {
         if (emf == null) {
             synchronized (HibernateConfig.class) {
                 if (emf == null) {
-                    emf = HibernateEmfBuilder.build(buildProps());
+                    emf = createMigratedFactory(runtimeProperties());
                 }
             }
         }
         return emf;
     }
 
-    private static Properties buildProps() {
-        Properties props = HibernateBaseProperties.createBase();
+    static EntityManagerFactory createMigratedFactory(Properties database) {
+        DatabaseMigrations.migrate(database);
+        return HibernateEmfBuilder.build(DatabaseMigrations.validationProperties(database));
+    }
 
-        // Teaching-friendly default - change to update in production
-        props.put("hibernate.hbm2ddl.auto", "create");
+    static Properties runtimeProperties() {
+        Properties props = HibernateBaseProperties.createBase();
+        props.put("hibernate.hbm2ddl.auto", "validate");
+        props.put("jakarta.persistence.schema-generation.database.action", "validate");
 
         if (System.getenv("DEPLOYED") != null) {
             setDeployedProperties(props);

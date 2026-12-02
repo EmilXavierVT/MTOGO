@@ -23,12 +23,23 @@
         <postgresql.version>42.7.2</postgresql.version>
         <hibernate-version>7.1.0.Final</hibernate-version>
         <prometheus.version>1.10.0</prometheus.version>
+        <flyway.version>13.13.0</flyway.version>
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <repositories><repository><id>jitpack.io</id><url>https://jitpack.io</url></repository></repositories>
     <dependencies>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>${flyway.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>${flyway.version}</version>
+        </dependency>
         <dependency>
             <groupId>io.javalin</groupId>
             <artifactId>javalin</artifactId>

@@ -41,17 +41,21 @@ begrænset logrotation. Databasevolumen skal bevares ved almindelige deployments
 
 På den delte droplet ligger driftsfilen i `/home/jetty/deployment/docker-compose.yml`.
 Den indeholder også andre applikationer og en eksisterende database; erstat den
-ikke med repoets selvstændige Compose-fil. Backendens eksisterende schema-update
-og databaseforbindelse skal bevares. Versionsspecifikke migrationer vurderes før rollout.
+ikke med repoets selvstændige Compose-fil. Databaseforbindelsen skal bevares. Flyway
+anvender nu pakkede, versionsstyrede migrationer før API-opstart, hvorefter Hibernate
+validerer strukturen. Brug `-Djakarta.persistence.schema-generation.database.action=validate`
+og følg [migrationsvejledningen](database-migrations.md) for eksplicit førstegangs-baseline
+af en eksisterende database. Tomme databaser initialiseres automatisk.
 
 Eksisterende PostgreSQL-checks for enumværdier skal også vurderes: schema-update
 havde efterladt de oprindelige seks statusværdier i produktion, selv om Java-koden
 brugte `READY_FOR_DELIVERY` og `CLAIMED`. Det gav HTTP 500 ved klar til afhentning
 og ville blokere buddets tildeling. [Migrationen for #115](migrations/issue-115-status-constraints.sql)
-udvider begge status-checks atomisk uden at ændre ordrer eller leveringer. Kør den
-med `psql -v ON_ERROR_STOP=1` efter en verificeret privat databasebackup; den
-afbryder ved ukendte eksisterende statusværdier eller en låseventetid over fem
-sekunder. Image-opdatering anvender ikke denne SQL-fil automatisk.
+var den manuelle produktionsreparation. Den og #119's rettelser af leveringstid og
+buddets historik indgår nu i Flyways V1/V2. Nye schemaændringer skal have en ny SQL-fil
+under `src/main/resources/db/migration`; historiske filer i `docs/migrations` anvendes
+ikke automatisk. Ukendte eksisterende statusværdier stopper V2, og låseventetiden er
+begrænset til fem sekunder.
 
 Watchtower følger de faktiske container-navne:
 

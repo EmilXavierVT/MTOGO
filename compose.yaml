@@ -40,8 +40,8 @@ services:
       CONNECTION_STR: jdbc:postgresql://db:5432/
       SECRET_KEY: "${MTOGO_SECRET_KEY:?Set MTOGO_SECRET_KEY in .env}"
       MTOGO_FEATURE_CUSTOMER_FEEDBACK: "${MTOGO_FEATURE_CUSTOMER_FEEDBACK:-false}"
-      # The JPA setting overrides the app's development schema reset.
-      JAVA_TOOL_OPTIONS: -Djakarta.persistence.schema-generation.database.action=update
+      # Flyway applies migrations before Hibernate validates the resulting schema.
+      JAVA_TOOL_OPTIONS: -Djakarta.persistence.schema-generation.database.action=validate
     ports:
       - "${MTOGO_BIND_IP:-127.0.0.1}:${MTOGO_BACKEND_PORT:-7070}:7070"
     healthcheck:

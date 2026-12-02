@@ -29,7 +29,12 @@ Send `Content-Type: application/json` med oprettelser og ændringer. En ret har 
 
 ## Opgradering af en eksisterende PostgreSQL-database
 
-Kør transaktionen mod den eksisterende database inden opstart af den opdaterede backend. Behold schema-update-indstillingen fra Compose (`-Djakarta.persistence.schema-generation.database.action=update`), så eksisterende data bevares ved opstart. På en tom database opretter Hibernate den nye struktur.
+Den oprindelige manuelle opgradering er vist nedenfor som historik. Disse kolonner
+indgår nu i Flyways V1. Normale opstarter kører versionsstyrede migrationer og derefter
+Hibernate-validation, med Compose-indstillingen
+`-Djakarta.persistence.schema-generation.database.action=validate`. Se
+[migrationsvejledningen](database-migrations.md) før førstegangs-baseline af en eksisterende
+database; en tom database initialiseres automatisk.
 
 ```sql
 BEGIN;

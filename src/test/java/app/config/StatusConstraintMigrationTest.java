@@ -108,6 +108,39 @@ class StatusConstraintMigrationTest {
     }
 
     @Test
+    void legacyCompletionTimeDoesNotBlockClaimPickupAndCompletion() throws Exception {
+        migrate();
+        sql.execute("alter table deliveries alter column deliverytime set not null");
+        sql.execute("alter table deliveries add constraint legacy_one_delivery_per_courier unique (courier_id)");
+        String owner = login("restaurant_owner@example.test");
+        json(200, request("/api/owner/orders/" + orderId + "/ready", owner));
+        String courier = login("migration-courier@example.test");
+        String path = "/api/courier/orders/" + orderId + "/delivery/";
+        assertEquals(500, request(path + "accept", courier).statusCode());
+        assertEquals("0", scalar("select count(*) from deliveries"));
+
+        sql.execute(Files.readString(Path.of("docs/migrations/issue-119-delivery-completion-time.sql")));
+
+        JsonNode claimed = json(201, request(path + "accept", courier));
+        assertEquals("CLAIMED", claimed.get("status").asText());
+        assertTrue(claimed.get("deliveryTime").isNull());
+        assertTrue(claimed.get("pickupTime").isNull());
+        String saved = rows();
+        sql.execute(Files.readString(Path.of("docs/migrations/issue-119-delivery-completion-time.sql")));
+        assertEquals(saved, rows());
+        assertEquals("UNDER_DELIVERY", json(200, request(path + "pickup", courier)).get("status").asText());
+        JsonNode completed = json(200, request(path + "delivered", courier));
+        assertEquals("DELIVERED", completed.get("status").asText());
+        assertFalse(completed.get("deliveryTime").isNull());
+        sql.execute(Files.readString(Path.of("docs/migrations/issue-119-courier-delivery-history.sql")));
+        UUID secondOrder = acceptedOrder();
+        json(200, request("/api/owner/orders/" + secondOrder + "/ready", owner));
+        String secondPath = "/api/courier/orders/" + secondOrder + "/delivery/";
+        assertEquals("CLAIMED", json(201, request(secondPath + "accept", courier)).get("status").asText());
+        assertEquals("2", scalar("select count(*) from deliveries"));
+    }
+
+    @Test
     void migrationPreservesLegacyRowsAndAllowsExactlyTheApplicationStatuses() throws Exception {
         UUID deliveryId = legacyDelivery();
         String saved = rows();
