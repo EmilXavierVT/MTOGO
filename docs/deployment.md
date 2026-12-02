@@ -44,6 +44,15 @@ Den indeholder også andre applikationer og en eksisterende database; erstat den
 ikke med repoets selvstændige Compose-fil. Backendens eksisterende schema-update
 og databaseforbindelse skal bevares. Versionsspecifikke migrationer vurderes før rollout.
 
+Eksisterende PostgreSQL-checks for enumværdier skal også vurderes: schema-update
+havde efterladt de oprindelige seks statusværdier i produktion, selv om Java-koden
+brugte `READY_FOR_DELIVERY` og `CLAIMED`. Det gav HTTP 500 ved klar til afhentning
+og ville blokere buddets tildeling. [Migrationen for #115](migrations/issue-115-status-constraints.sql)
+udvider begge status-checks atomisk uden at ændre ordrer eller leveringer. Kør den
+med `psql -v ON_ERROR_STOP=1` efter en verificeret privat databasebackup; den
+afbryder ved ukendte eksisterende statusværdier eller en låseventetid over fem
+sekunder. Image-opdatering anvender ikke denne SQL-fil automatisk.
+
 Watchtower følger de faktiske container-navne:
 
 ```text
