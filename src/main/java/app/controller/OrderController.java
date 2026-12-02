@@ -22,9 +22,15 @@ public class OrderController {
             String name,
             String phone,
             String address,
+            String addressId,
             BigDecimal acceptedTotal,
             PaymentResult simulatedPaymentResult
-    ) {}
+    ) {
+        public CheckoutRequest(UUID restaurantId, List<OrderItemRequest> products, String name, String phone,
+                               String address, BigDecimal acceptedTotal, PaymentResult simulatedPaymentResult) {
+            this(restaurantId, products, name, phone, address, null, acceptedTotal, simulatedPaymentResult);
+        }
+    }
     public record RestaurantResponse(UUID id, String name, String address, String nameEn) {}
     public record LineResponse(UUID productId, String productName, String productNameEn, int quantity,
                                BigDecimal unitPrice, BigDecimal lineTotal) {

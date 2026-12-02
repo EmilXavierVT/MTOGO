@@ -10,6 +10,7 @@ import app.entities.restaurant.Restaurant;
 import app.entities.users.User;
 import app.exceptions.ApiException;
 import app.security.SecurityController.CurrentUser;
+import app.support.AddressRegistryStub;
 import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,11 +28,13 @@ class OrderServiceTest {
     private CurrentUser customer;
     private UUID restaurantId;
     private UUID productId;
+    private AddressRegistryStub registry;
 
     @BeforeEach
     void setup() {
         emf = H2TestDatabase.create();
-        service = new OrderService(emf);
+        registry = new AddressRegistryStub();
+        service = new OrderService(emf, new app.dao.OrderDao(), registry.client());
         emf.runInTransaction(em -> {
             User owner = new User("Owner", "test-password", "owner@test.local");
             owner.setRole(Role.RESTAURANT_OWNER);
@@ -61,10 +64,11 @@ class OrderServiceTest {
     @AfterEach
     void close() {
         if (emf != null) emf.close();
+        if (registry != null) registry.close();
     }
 
     private CheckoutRequest request(UUID restaurant, List<OrderItemRequest> items) {
-        return new CheckoutRequest(restaurant, items, "Customer", "12345678", "Test address", new BigDecimal("100.00"), PaymentSimulator.PaymentResult.APPROVED);
+        return new CheckoutRequest(restaurant, items, "Customer", "12345678", AddressRegistryStub.LABEL, new BigDecimal("100.00"), PaymentSimulator.PaymentResult.APPROVED);
     }
 
     @Test
@@ -84,7 +88,7 @@ class OrderServiceTest {
         try (var em = emf.createEntityManager()) {
             var saved = em.find(app.entities.orderFlow.Order.class, order.getId());
             assertNotNull(saved);
-            assertEquals("Test address", saved.getDeliveryAddress());
+            assertEquals(AddressRegistryStub.LABEL, saved.getDeliveryAddress());
             assertEquals(new BigDecimal("4.80"), saved.getCommission());
             assertEquals(1, saved.getLines().size());
             assertEquals(0, new BigDecimal("100.00").compareTo(saved.getLines().get(0).getLineTotal()));
@@ -97,7 +101,7 @@ class OrderServiceTest {
                 .setPrice(new BigDecimal("156.25")));
         CheckoutRequest accepted = new CheckoutRequest(restaurantId,
                 List.of(new OrderItemRequest(productId, 2)), "Customer", "12345678",
-                "Test address", new BigDecimal("312.50"), PaymentSimulator.PaymentResult.APPROVED);
+                AddressRegistryStub.LABEL, new BigDecimal("312.50"), PaymentSimulator.PaymentResult.APPROVED);
 
         var order = service.checkout(customer, accepted);
         emf.runInTransaction(em -> em.find(Product.class, productId)
@@ -119,7 +123,7 @@ class OrderServiceTest {
                 .setPrice(new BigDecimal("0.31")));
         CheckoutRequest accepted = new CheckoutRequest(restaurantId,
                 List.of(new OrderItemRequest(productId, 1)), "Customer", "12345678",
-                "Test address", new BigDecimal("0.31"), PaymentSimulator.PaymentResult.APPROVED);
+                AddressRegistryStub.LABEL, new BigDecimal("0.31"), PaymentSimulator.PaymentResult.APPROVED);
 
         var order = service.checkout(customer, accepted);
 
@@ -144,7 +148,7 @@ class OrderServiceTest {
     void declinedPaymentStopsOrderCreation() {
         CheckoutRequest declined = new CheckoutRequest(restaurantId,
                 List.of(new OrderItemRequest(productId, 2)), "Customer", "12345678",
-                "Test address", new BigDecimal("100.00"), PaymentSimulator.PaymentResult.DECLINED);
+                AddressRegistryStub.LABEL, new BigDecimal("100.00"), PaymentSimulator.PaymentResult.DECLINED);
         assertCode(402, declined);
         assertNoOrders();
     }
@@ -159,7 +163,7 @@ class OrderServiceTest {
                 throw new IllegalStateException("Simulated persistence failure");
             }
         };
-        var failingService = new OrderService(emf, failingDao);
+        var failingService = new OrderService(emf, failingDao, registry.client());
         assertThrows(IllegalStateException.class, () -> failingService.checkout(customer,
                 request(restaurantId, List.of(new OrderItemRequest(productId, 2)))));
         assertNoOrders();

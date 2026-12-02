@@ -10,6 +10,7 @@ import app.entities.restaurant.Product;
 import app.entities.restaurant.Restaurant;
 import app.entities.users.User;
 import app.support.SecurityTestData;
+import app.support.AddressRegistryStub;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.javalin.Javalin;
@@ -41,6 +42,7 @@ class CheckoutIntegrationTest {
     private Javalin server;
     private SecurityTestData.Fixtures fixtures;
     private UUID productId;
+    private AddressRegistryStub registry;
 
     @BeforeEach
     void start() {
@@ -61,7 +63,8 @@ class CheckoutIntegrationTest {
             em.persist(product);
             productId = product.getId();
         });
-        server = App.createApp(emf, "checkout-test-only-secret-at-least-32-bytes").start("127.0.0.1", 0);
+        registry = new AddressRegistryStub();
+        server = App.createApp(emf, "checkout-test-only-secret-at-least-32-bytes", registry.client()).start("127.0.0.1", 0);
     }
 
     @AfterEach
@@ -70,7 +73,124 @@ class CheckoutIntegrationTest {
             if (server != null) server.stop();
         } finally {
             if (emf != null) emf.close();
+            if (registry != null) registry.close();
         }
+    }
+
+    @Test
+    void invalidDirectApiAddressesLeaveTheCustomersOrderListEmpty() throws Exception {
+        String customer = login("customer@example.test");
+        for (String address : List.of("", "   ", "Sortemosevej", "Invented Street 999, 9999 Nowhere")) {
+            var body = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(checkout("100.00", "APPROVED"));
+            body.put("address", address);
+            JsonNode failure = json(400, request("POST", ORDERS, customer, body.toString()));
+            assertEquals("ADDRESS_INVALID", failure.get("code").asText());
+        }
+        for (String id : List.of("", "not-an-id", "1-1-1-1-1", UUID.randomUUID().toString())) {
+            var body = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(checkout("100.00", "APPROVED"));
+            body.put("addressId", id);
+            assertEquals("ADDRESS_INVALID", json(400, request("POST", ORDERS, customer, body.toString())).get("code").asText());
+        }
+        var missing = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(checkout("100.00", "APPROVED"));
+        missing.remove("address");
+        assertEquals("ADDRESS_INVALID", json(400, request("POST", ORDERS, customer, missing.toString())).get("code").asText());
+        assertEquals(0, json(200, request("GET", ORDERS, customer, null)).size());
+        missing.put("addressId", AddressRegistryStub.ID);
+        assertEquals(AddressRegistryStub.LABEL,
+                json(201, request("POST", ORDERS, customer, missing.toString())).get("deliveryAddress").asText());
+    }
+
+    @Test
+    void unavailableRegistryAndInvalidJsonFailClosedAndAllowRetry() throws Exception {
+        String customer = login("customer@example.test");
+        var body = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(checkout("100.00", "APPROVED"));
+        body.put("addressId", AddressRegistryStub.ID);
+        for (int status : List.of(503, 429, 200)) {
+            registry.respondWith(status, "not valid JSON");
+            JsonNode failure = json(503, request("POST", ORDERS, customer, body.toString()));
+            assertEquals("ADDRESS_LOOKUP_UNAVAILABLE", failure.get("code").asText());
+            assertEquals("ADDRESS_LOOKUP_UNAVAILABLE", json(503,
+                    request("GET", "/api/customer/addresses?q=Bjertvej", customer, null)).get("code").asText());
+            assertEquals(0, json(200, request("GET", ORDERS, customer, null)).size());
+        }
+        registry.restore();
+        json(201, request("POST", ORDERS, customer, body.toString()));
+        assertEquals(1, json(200, request("GET", ORDERS, customer, null)).size());
+    }
+
+    @Test
+    void provisionalRetiredOrIncompleteAddressesAreRejectedAtCheckout() throws Exception {
+        String customer = login("customer@example.test");
+        var body = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(checkout("100.00", "APPROVED"));
+        body.put("addressId", AddressRegistryStub.ID);
+        for (String status : List.of("2", "4", "5")) {
+            var response = mapper.readTree(AddressRegistryStub.addressJson());
+            ((com.fasterxml.jackson.databind.node.ObjectNode) response.path("adresse")).put("status", status);
+            registry.respondWith(200, response.toString());
+            assertEquals("ADDRESS_INVALID", json(400, request("POST", ORDERS, customer, body.toString())).get("code").asText());
+        }
+        var response = mapper.readTree(AddressRegistryStub.addressJson());
+        var house = (com.fasterxml.jackson.databind.node.ObjectNode) response.at("/adresse/husnummer");
+        house.put("status", "4");
+        registry.respondWith(200, response.toString());
+        json(400, request("POST", ORDERS, customer, body.toString()));
+        house.put("status", "3").put("husnummertekst", "");
+        registry.respondWith(200, response.toString());
+        json(400, request("POST", ORDERS, customer, body.toString()));
+        assertEquals(0, json(200, request("GET", ORDERS, customer, null)).size());
+    }
+
+    @Test
+    void emptySearchAndDisconnectedRegistryAreDifferentOutcomes() throws Exception {
+        String customer = login("customer@example.test");
+        registry.respondWith(200, "{\"status\":\"ok\",\"fund\":[]}");
+        assertEquals(0, json(200, request("GET", "/api/customer/addresses?q=Invented", customer, null)).size());
+        registry.close();
+        assertEquals("ADDRESS_LOOKUP_UNAVAILABLE", json(503,
+                request("GET", "/api/customer/addresses?q=Bjertvej", customer, null)).get("code").asText());
+        assertEquals("ADDRESS_LOOKUP_UNAVAILABLE", json(503,
+                request("POST", ORDERS, customer, checkout("100.00", "APPROVED"))).get("code").asText());
+        assertEquals(0, json(200, request("GET", ORDERS, customer, null)).size());
+    }
+
+    @Test
+    void addressSearchSeparatesCompleteAddressesFromStreetRefinements() throws Exception {
+        String customer = login("customer@example.test");
+        HttpResponse<String> found = request("GET", "/api/customer/addresses?q=Bjertvej", customer, null);
+        JsonNode addresses = json(200, found);
+        assertEquals("no-store", found.headers().firstValue("Cache-Control").orElseThrow());
+        assertEquals(AddressRegistryStub.ID, addresses.at("/0/id").asText());
+        assertEquals(AddressRegistryStub.LABEL, addresses.at("/0/label").asText());
+        assertTrue(addresses.at("/0/selectable").asBoolean());
+        JsonNode streets = json(200, request("GET", "/api/customer/addresses?q=Sortemosevej", customer, null));
+        assertFalse(streets.at("/0/selectable").asBoolean());
+        assertEquals(0, json(200, request("GET", "/api/customer/addresses?q=", customer, null)).size());
+        json(400, request("GET", "/api/customer/addresses?q=" + "a".repeat(74), customer, null));
+        json(401, request("GET", "/api/customer/addresses?q=Bjertvej", null, null));
+        json(403, request("GET", "/api/customer/addresses?q=Bjertvej", login("courier@example.test"), null));
+    }
+
+    @Test
+    void selectedAddressIdUsesRegistrySnapshotEvenWhenClientTextIsForged() throws Exception {
+        String customer = login("customer@example.test");
+        var body = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(checkout("100.00", "APPROVED"));
+        body.put("addressId", AddressRegistryStub.ID.toUpperCase(java.util.Locale.ROOT)).put("address", "Invented Street 999");
+        JsonNode created = json(201, request("POST", ORDERS, customer, mapper.writeValueAsString(body)));
+        assertEquals(AddressRegistryStub.LABEL, created.get("deliveryAddress").asText());
+        registry.close();
+        JsonNode saved = customerOrder(customer, created.get("id").asText());
+        assertEquals(AddressRegistryStub.LABEL, saved.get("deliveryAddress").asText());
+        assertEquals(saved, json(200, request("GET", ORDERS, customer, null)).get(0));
+    }
+
+    @Test
+    void streetNameAloneCannotCreateAnOrderThroughTheApi() throws Exception {
+        String customer = login("customer@example.test");
+        var body = mapper.readTree(checkout("100.00", "APPROVED"));
+        ((com.fasterxml.jackson.databind.node.ObjectNode) body).put("address", "Sortemosevej");
+        JsonNode failure = json(400, request("POST", ORDERS, customer, mapper.writeValueAsString(body)));
+        assertEquals("ADDRESS_INVALID", failure.get("code").asText());
+        assertEquals(0, json(200, request("GET", ORDERS, customer, null)).size());
     }
 
     @Test
@@ -81,7 +201,7 @@ class CheckoutIntegrationTest {
         assertEquals("Checkout restaurant", created.at("/restaurant/name").asText());
         assertEquals("Customer at checkout", created.get("customerName").asText());
         assertEquals("12345678", created.get("customerPhone").asText());
-        assertEquals("Delivery address", created.get("deliveryAddress").asText());
+        assertEquals(AddressRegistryStub.LABEL, created.get("deliveryAddress").asText());
         assertEquals(2, created.at("/lines/0/quantity").asInt());
         assertFalse(created.has("customer"));
         assertFalse(created.has("commission"));
@@ -360,7 +480,7 @@ class CheckoutIntegrationTest {
     private String checkout(String total, String paymentResult) throws Exception {
         return mapper.writeValueAsString(Map.of("restaurantId", fixtures.restaurant(),
                 "products", List.of(Map.of("productId", productId, "quantity", 2)),
-                "name", "Customer at checkout", "phone", "12345678", "address", "Delivery address",
+                "name", "Customer at checkout", "phone", "12345678", "address", AddressRegistryStub.LABEL,
                 "acceptedTotal", new BigDecimal(total), "simulatedPaymentResult", paymentResult));
     }
 

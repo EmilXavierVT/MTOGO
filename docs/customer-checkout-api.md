@@ -14,13 +14,18 @@ Webappen bruger sin eksisterende samme-origin `/api`-proxy til backend. Branchen
   "products": [{ "productId": "rettens UUID", "quantity": 2 }],
   "name": "Kundens navn",
   "phone": "12345678",
-  "address": "Leveringsadresse",
+  "addressId": "verificeret adresse-UUID fra adresseopslaget",
   "acceptedTotal": 100.00,
   "simulatedPaymentResult": "APPROVED"
 }
 ```
 
 Priser og accepteret total er DKK inklusive moms. Frontend summerer i hele øre. Backend kontrollerer fortsat restaurant, antal, tilgængelighed og aktuelle priser før den lokale betalingssimulation.
+
+Leveringsadressen verificeres i adresseregistret ved hver bestilling. Se
+[adressekontrakten](delivery-addresses.md) for søgning, valg, fejl og den midlertidige
+kompatibilitet med ældre klienters `address`-felt. Ordresnapshottets `deliveryAddress`
+indeholder registrets adressebetegnelse.
 
 `201` returnerer `id`, `status`, `total`, `orderTime`, `restaurant` (`id`, `name`, `address`), `customerName`, `customerPhone`, `deliveryAddress` og `lines`. Hver linje indeholder `productId`, `productName`, `quantity`, `unitPrice` og `lineTotal`. Succes giver `PENDING` (afventer restaurant), tømmer kurven og åbner ordrebekræftelsen. Ingen reel betaling foretages.
 

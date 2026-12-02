@@ -1,6 +1,7 @@
 package app.server;
 
 import app.controller.DeliveryController;
+import app.controller.AddressController;
 import app.controller.FeatureController;
 import app.controller.FeedbackController;
 import app.controller.OrderController;
@@ -16,7 +17,7 @@ public final class Routing {
 
     public static void registerRoutes(Javalin app, SecurityController security, OwnerMenuController ownerMenus,
                                       RestaurantController restaurant, OrderController orders, DeliveryController deliveries,
-                                      FeatureController features, FeedbackController feedback) {
+                                      FeatureController features, FeedbackController feedback, AddressController addresses) {
         SystemController.addRoutes(app);
         app.post("/api/auth/login", security::login);
         app.post("/api/auth/register", security::register);
@@ -31,6 +32,7 @@ public final class Routing {
         app.get("/api/restaurants", restaurant :: displayRestaurants, Role.CUSTOMER);
         app.get("/api/restaurants/{restaurantId}/menus", restaurant :: displayRestaurantMenus, Role.CUSTOMER);
         app.post("/api/customer/orders", orders :: handleCheckout, Role.CUSTOMER);
+        app.get("/api/customer/addresses", addresses::search, Role.CUSTOMER);
         app.get("/api/customer/orders", orders::listCustomerOrders, Role.CUSTOMER);
         app.get("/api/customer/orders/{orderId}", orders::showConfirmation, Role.CUSTOMER);
         app.get("/api/customer/orders/{orderId}/feedback", feedback::show, Role.CUSTOMER);

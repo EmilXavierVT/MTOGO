@@ -31,6 +31,7 @@ import java.util.UUID;
 public class OrderService {
     private final EntityManagerFactory emf;
     private final OrderDao orderDao;
+    private final AddressRegistry addresses;
     private final PricingService pricingService = new PricingService();
     private final PaymentSimulator paymentSimulator = new PaymentSimulator();
 
@@ -39,13 +40,21 @@ public class OrderService {
     }
 
     public OrderService(EntityManagerFactory emf, OrderDao orderDao) {
+        this(emf, orderDao, AddressRegistry.fromEnvironment());
+    }
+
+    public OrderService(EntityManagerFactory emf, OrderDao orderDao, AddressRegistry addresses) {
         this.emf = emf;
         this.orderDao = orderDao;
+        this.addresses = addresses;
     }
 
     public Order checkout(SecurityController.CurrentUser user, OrderController.CheckoutRequest request){
         requireCustomer(user);
         validateRequest(request);
+        // Resolve before opening a transaction or taking product locks.
+        String deliveryAddress = request.addressId() == null
+                ? addresses.verifyText(request.address()) : addresses.verifyId(request.addressId());
 
         // Any exception rolls back the order and every order line.
         return emf.callInTransaction(em -> {
@@ -75,7 +84,7 @@ public class OrderService {
                 throw new ApiException(402, "Simulated payment declined. No order was created.");
             }
 
-            Order order = buildOrder(customer, restaurant, request, pricing);
+            Order order = buildOrder(customer, restaurant, request, pricing, deliveryAddress);
 
             for (OrderController.OrderItemRequest item : request.products()) {
                 Product product = validatedProducts.get(item.productId());
@@ -248,9 +257,8 @@ public class OrderService {
 
     private static void validateContactDetails(OrderController.CheckoutRequest request) {
         if (request.name() == null || request.name().isBlank()
-                || request.phone() == null || request.phone().isBlank()
-                || request.address() == null || request.address().isBlank()) {
-            throw new ApiException(400, "Name, phone and delivery address are required");
+                || request.phone() == null || request.phone().isBlank()) {
+            throw new ApiException(400, "Name and phone are required");
         }
     }
 
@@ -264,7 +272,8 @@ public class OrderService {
             User customer,
             Restaurant restaurant,
             OrderController.CheckoutRequest request,
-            PricingService.PricingResult pricing
+            PricingService.PricingResult pricing,
+            String deliveryAddress
     ) {
         Order order = new Order();
 
@@ -276,7 +285,7 @@ public class OrderService {
         // Kundeoplysninger ved bestillingen
         order.setCustomerName(request.name());
         order.setCustomerPhone(request.phone());
-        order.setDeliveryAddress(request.address());
+        order.setDeliveryAddress(deliveryAddress);
 
         // Priser ved bestillingen
         order.setTotalPrice(pricing.total());
