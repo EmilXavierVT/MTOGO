@@ -131,7 +131,9 @@ def summarize(samples, end, profile):
             "warnings": ["Histogram percentiles are server-side estimates; do not average percentiles.",
                          "Grafana 5m rates overlap load levels except the last five minutes of the final hold.",
                          "The first rolling window can include setup/healthcheck traffic absent from client measurements.",
+                         "New counter series lack a pre-increment sample; initial requests can be absent from rate estimates.",
                          "An endpoint with fewer than 100 samples has a weak p99 estimate.",
+                         "Timeouts censor the slow tail at thirty seconds; server work may continue after a client timeout.",
                          "One-second think time, thirty-second timeout and shared-host contention bound interpretation."]}
 
 

@@ -67,6 +67,12 @@ def validate_container(container, state, service):
         raise ValueError("Refusing a container without matching issue/run/project/service ownership")
     if set(container["NetworkSettings"]["Networks"]) != {project + "_default"}:
         raise ValueError("Test container is attached to an unexpected network")
+    memory_mib, nano_cpus = {"backend": (384, 500000000), "db": (128, 250000000),
+                             "address": (32, 100000000)}[service]
+    limits = container["HostConfig"]
+    if limits.get("Memory") != memory_mib * MIB or limits.get("MemorySwap") != memory_mib * MIB \
+            or limits.get("NanoCpus") != nano_cpus:
+        raise ValueError("Managed test resource limits differ from the agreed caps")
     env = dict(item.split("=", 1) for item in config.get("Env", []) if "=" in item)
     if service == "db":
         if env.get("POSTGRES_DB") != "mtogo_loadtest" or env.get("POSTGRES_USER") != "loadtest":

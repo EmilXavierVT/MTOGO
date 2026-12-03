@@ -7,7 +7,8 @@ Ordrer gentages og kan overstige 1000. Ingen almindelige driftsdata indgår.
 
 ## Forudsætninger og gentagelse
 
-Brug Python 3.11+, Docker Compose v2 og backendens normale Java/Maven-buildmiljø.
+Runner og monitoring afvikles på Mac'en med Docker Desktop, Python 3.11+ og
+Docker Compose v2. Backendens normale Java/Maven-buildmiljø bruges til kodechecks.
 Runneren bygger med den eksisterende Dockerfile og bruger k6 **2.4.0**.
 Den understøtter kun de administrerede teststacks; en vilkårlig API-URL eller
 databaseforbindelse kan ikke angives. Fuld måling kræver en ren, committet checkout.
@@ -160,6 +161,8 @@ af de individuelle samples med lineær interpolation. Klientens vægtidsmåling
 inkluderer forbindelsesoprettelse; timeouts og fejlsvar er med. Succesfordelingen
 vises separat. Rå `api_latency_ms` er k6's HTTP-varighed uden forbindelsesoprettelse.
 Ingen fejlede 200-svar skjules som succeser. Under 100 samples markeres p99 som svag.
+Timeout censurerer den langsomme hale omkring 30s; requests kan stadig arbejde på
+serveren efter klientens timeout. Det er ikke evidens for en maksimal serversvartid.
 
 Prometheus scraper samme testbackend hvert 15. sekund. `prometheus.json` gemmer
 status-rater, p50/p95/p99 og target-status ved hvert nået holds afslutning.
@@ -167,6 +170,8 @@ status-rater, p50/p95/p99 og target-status ved hvert nået holds afslutning.
 De første vinduer kan også omfatte klargøring/healthchecks uden klientsamples;
 de korte holds servervinduer overlapper tidligere niveauer. De sidste fem minutter
 af det afsluttende seksminutters hold er et rent 1000-VU-vindue.
+Nye endpoint-serier kræver mindst to scrapes. Deres første requests kan mangle i
+rate-estimater, fordi Prometheus ikke har en sample fra før tællerens første stigning.
 
 Serverhistogrammer er bucket-estimater for afsluttede kald i backendens request
 logger. De indeholder ikke klientens netværk, forbindelse eller SSH-overhead;

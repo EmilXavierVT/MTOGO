@@ -133,12 +133,14 @@ class IsolationTests(unittest.TestCase):
     def container(self, service):
         labels = {"io.mtogo.loadtest": "118", "io.mtogo.loadtest.run": self.state["run_id"],
                   "com.docker.compose.project": self.project, "com.docker.compose.service": service}
+        memory, cpu = {"backend": (384, 500000000), "db": (128, 250000000)}[service]
         return {"Image": self.state["image_id"], "Config": {"Labels": labels, "Env": [
             "DB_NAME=mtogo_loadtest", "DB_USERNAME=loadtest", "CONNECTION_STR=jdbc:postgresql://db:5432/",
             "MTOGO_ADDRESS_BASE_URL=http://address/", "POSTGRES_DB=mtogo_loadtest", "POSTGRES_USER=loadtest"]},
             "NetworkSettings": {"Networks": {self.project + "_default": {}}},
             "Mounts": [{"Type": "volume", "Name": self.project + "_data", "Destination": "/var/lib/postgresql/data"}],
-            "HostConfig": {"PortBindings": {"7070/tcp": [{"HostIp": "127.0.0.1", "HostPort": "17070"}],
+            "HostConfig": {"Memory": memory * MIB, "MemorySwap": memory * MIB, "NanoCpus": cpu,
+                           "PortBindings": {"7070/tcp": [{"HostIp": "127.0.0.1", "HostPort": "17070"}],
                                            "9464/tcp": [{"HostIp": "127.0.0.1", "HostPort": "19464"}]}}}
 
     def test_managed_backend_and_database_are_accepted(self):
@@ -149,7 +151,7 @@ class IsolationTests(unittest.TestCase):
         bad_state = {**self.state, "project": "mtogo"}
         with self.assertRaises(ValueError):
             validate_state(bad_state)
-        for mutation in ("network", "database", "port", "owner", "image"):
+        for mutation in ("network", "database", "port", "owner", "image", "limits"):
             container = self.container("backend")
             if mutation == "network":
                 container["NetworkSettings"]["Networks"]["deployment"] = {}
@@ -159,8 +161,10 @@ class IsolationTests(unittest.TestCase):
                 container["HostConfig"]["PortBindings"]["7070/tcp"][0]["HostIp"] = "0.0.0.0"
             elif mutation == "owner":
                 container["Config"]["Labels"]["io.mtogo.loadtest.run"] = "other"
-            else:
+            elif mutation == "image":
                 container["Image"] = "sha256:production"
+            else:
+                container["HostConfig"]["Memory"] = 0
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 validate_container(container, self.state, "backend")
 

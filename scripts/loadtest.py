@@ -332,14 +332,21 @@ def wait_monitoring():
 
 def runtime_environment(state):
     info = json.loads(target(state, ["docker", "info", "--format", "{{json .}}"]))
+    client = json.loads(command(["docker", "info", "--format", "{{json .}}"]))
     image = inspect(state, "image", state["image"])
+    generator = json.loads(command(["docker", "image", "inspect", K6_IMAGE]))[0]
     services = owned(state)
     return {"environment": state["environment"], "run_id": state["run_id"], "source": state["source"],
             "application_image": {"id": image["Id"], "repo_digests": image.get("RepoDigests"),
                                   "architecture": image["Architecture"], "os": image["Os"]},
             "docker_host": {k: info.get(k) for k in ("Architecture", "NCPU", "MemTotal", "ServerVersion", "OperatingSystem")},
+            "generator_host": {k: client.get(k) for k in ("Architecture", "NCPU", "MemTotal", "ServerVersion", "OperatingSystem")},
             "emulated_backend": info["Architecture"] in {"aarch64", "arm64"} and image["Architecture"] == "amd64",
             "k6_image": K6_IMAGE,
+            "k6_image_id": generator["Id"], "k6_repo_digests": generator.get("RepoDigests"),
+            "k6_limits": {"memory_bytes": 3 * 1024**3, "cpus": 4},
+            "java": target(state, ["docker", "exec", services["backend"]["Id"],
+                                   "sh", "-c", "java -version 2>&1"]),
             "limits": {name: {"memory_bytes": c["HostConfig"]["Memory"], "nano_cpus": c["HostConfig"]["NanoCpus"],
                               "image": c["Image"]} for name, c in services.items()},
             "configuration": {"think_seconds": 1, "request_timeout_seconds": 30, "max_vus": 1000,
@@ -404,6 +411,7 @@ def run(args):
     owned(state)
     preflight(state, "preflight-run.json")
     environment_file(state)
+    command(["docker", "pull", K6_IMAGE], timeout=180, log=directory / "k6-image.log")
     save(directory / "environment.json", runtime_environment(state))
     guard, previous, stop_reason = ResourceGuard(), None, None
     k6_name = state["project"] + "-k6"
@@ -436,6 +444,12 @@ def run(args):
                     stats = target(state, ["docker", "stats", "--no-stream", "--format", "{{json .}}",
                                           *[c["Id"] for c in containers.values()]], timeout=20)
                     sample["containers"] = [json.loads(line) for line in stats.splitlines() if line]
+                    try:
+                        generator_stats = command(["docker", "stats", "--no-stream", "--format",
+                                                   "{{json .}}", k6_name], timeout=15)
+                        sample["generator"] = json.loads(generator_stats) if generator_stats else None
+                    except (RuntimeError, ValueError):
+                        sample["generator"] = {"unavailable": True, "k6_running": process.poll() is None}
                     sample["production_ok"] = healthy
                     resources.write(json.dumps(sample) + "\n")
                     resources.flush()

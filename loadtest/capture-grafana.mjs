@@ -17,7 +17,7 @@ const summary = JSON.parse(await fs.readFile(path.join(directory, 'summary.json'
 const browser = await chromium.launch({headless: true});
 const evidence = [];
 try {
-  const context = await browser.newContext({viewport: {width: 1440, height: 1100}, timezoneId: 'UTC'});
+  const context = await browser.newContext({viewport: {width: 1800, height: 1100}, timezoneId: 'UTC'});
   const login = await context.request.post('http://127.0.0.1:13001/login', {
     data: {user: 'admin', password: state.grafana_password},
   });
@@ -45,7 +45,8 @@ try {
     await page.screenshot({path: path.join(directory, endpoints), fullPage: true});
     evidence.push({phase: window.phase, from_utc: new Date(window.from * 1000).toISOString(),
       to_utc: new Date(window.to * 1000).toISOString(), url: url.href,
-      overview, endpoints, captured_utc: new Date().toISOString(), browser: browser.version()});
+      overview, endpoints, captured_utc: new Date().toISOString(), browser: browser.version(),
+      viewport: {width: 1800, height: 1100}});
   }
   await fs.writeFile(path.join(directory, 'grafana-evidence.json'), JSON.stringify(evidence, null, 2) + '\n');
   console.log('Saved Grafana evidence for ' + evidence.length + ' windows.');
