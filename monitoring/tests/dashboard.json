@@ -1,0 +1,983 @@
+{
+  "evaluation_interval": "15s",
+  "tests": [
+    {
+      "name": "Fresh successful scrapes mean the backend is up",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x8"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "eval_time": "2m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A failed scrape is downtime",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x3 0+0x4"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "eval_time": "2m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "An old successful scrape must not look healthy",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x4"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "eval_time": "2m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "An absent target is missing data rather than downtime",
+      "interval": "15s",
+      "input_series": [],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "eval_time": "2m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Endpoint and method filters isolate 5 req/s with 20 percent server errors",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"1\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"+Inf\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"1\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"+Inf\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"1\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"+Inf\"}",
+          "values": "0+150x20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 5
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 6,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 20
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 9,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 950
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 3,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 500
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 3,
+          "ref": "B",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 950
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 3,
+          "ref": "C",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 990
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 10,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{method=\"GET\",route=\"/api/orders/{orderId}\"}",
+              "value": 500
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 10,
+          "ref": "B",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{method=\"GET\",route=\"/api/orders/{orderId}\"}",
+              "value": 950
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 10,
+          "ref": "C",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{method=\"GET\",route=\"/api/orders/{orderId}\"}",
+              "value": 990
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 10,
+          "ref": "D",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{method=\"GET\",route=\"/api/orders/{orderId}\"}",
+              "value": 5
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        },
+        {
+          "panel": 10,
+          "ref": "E",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{method=\"GET\",route=\"/api/orders/{orderId}\"}",
+              "value": 20
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/orders/\\\\{orderId\\\\}",
+            "${method}": "GET"
+          }
+        }
+      ]
+    },
+    {
+      "name": "A route without a 5xx series has zero errors",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"1\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"+Inf\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"1\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"+Inf\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"1\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"+Inf\"}",
+          "values": "0+150x20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 10
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/restaurants",
+            "${method}": "POST"
+          }
+        },
+        {
+          "panel": 6,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 0
+            }
+          ],
+          "variables": {
+            "${endpoint}": "/api/restaurants",
+            "${method}": "POST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Healthy target with no HTTP series has no traffic",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "panel": 6,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "panel": 3,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 3,
+          "ref": "B",
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 3,
+          "ref": "C",
+          "eval_time": "5m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "Existing counters without increases are idle rather than missing",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"1\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"+Inf\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"1\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"+Inf\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"1\"}",
+          "values": "100+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"+Inf\"}",
+          "values": "100+0x20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "panel": 6,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Failed scrape hides old HTTP traffic and percentiles",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x16 0+0x3"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"1\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"+Inf\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"1\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"+Inf\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"1\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"+Inf\"}",
+          "values": "0+150x20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 6,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 3,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "Stale samples hide old HTTP traffic and percentiles",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x16"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"1\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"200\",le=\"+Inf\"}",
+          "values": "0+60x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"1\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/orders/{orderId}\",method=\"GET\",status=\"500\",le=\"+Inf\"}",
+          "values": "0+15x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"1\"}",
+          "values": "0+150x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/api/restaurants\",method=\"POST\",status=\"201\",le=\"+Inf\"}",
+          "values": "0+150x20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "panel": 8,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 60
+            }
+          ]
+        },
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 6,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 3,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "No target is missing data rather than zero traffic",
+      "interval": "15s",
+      "input_series": [],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 6,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 7,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 8,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "Scrape availability counts successful and failed scrapes in the selected range",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x16 0+0x3"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 7,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 50
+            }
+          ]
+        },
+        {
+          "panel": 8,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Counter resets do not produce negative traffic",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=\"/\",method=\"GET\",status=\"200\"}",
+          "values": "0+60x10 60+60x9"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 5,
+          "ref": "A",
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "One scrape is still collecting data, not confirmed zero traffic",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 1,
+          "eval_time": "0s",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "panel": 5,
+          "eval_time": "0s",
+          "exp_samples": []
+        },
+        {
+          "panel": 6,
+          "eval_time": "0s",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "eval_time": "0s",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "First positive HTTP sample is collecting data, not zero traffic",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/new\",method=\"GET\",status=\"200\"}",
+          "values": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 5,
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 6,
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 3,
+          "eval_time": "5m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "An idle established series does not hide a newly observed HTTP series",
+      "interval": "15s",
+      "input_series": [
+        {
+          "series": "up{job=\"mtogo-backend\",instance=\"backend:9464\"}",
+          "values": "1+0x20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/new\",method=\"GET\",status=\"200\"}",
+          "values": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 20"
+        },
+        {
+          "series": "mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",instance=\"backend:9464\",route=\"/old\",method=\"GET\",status=\"200\"}",
+          "values": "100+0x20"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "panel": 5,
+          "eval_time": "5m",
+          "exp_samples": []
+        },
+        {
+          "panel": 6,
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 9,
+          "eval_time": "5m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "panel": 3,
+          "eval_time": "5m",
+          "exp_samples": []
+        }
+      ]
+    }
+  ],
+  "fuzzy_compare": true
+}

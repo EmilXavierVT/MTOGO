@@ -2,85 +2,1079 @@
   "title": "MTOGO Backend",
   "uid": "mtogo-backend",
   "schemaVersion": 39,
+  "version": 2,
+  "description": "A compact backend overview with endpoint and JVM details on demand. HTTP rates and percentiles use rolling 5m windows. Health and freshness distinguish idle traffic, downtime, stale data and missing targets.",
+  "tags": [
+    "MTOGO",
+    "operations"
+  ],
+  "editable": false,
   "refresh": "15s",
+  "timezone": "browser",
   "time": {
     "from": "now-30m",
     "to": "now"
   },
+  "timepicker": {
+    "refresh_intervals": [
+      "15s",
+      "30s",
+      "1m",
+      "5m"
+    ]
+  },
+  "links": [
+    {
+      "title": "How to read this dashboard",
+      "url": "https://github.com/EmilXavierVT/MTOGO/blob/main/docs/monitoring.md",
+      "type": "link",
+      "targetBlank": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "endpoint",
+        "label": "Endpoint",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "mtogo-prometheus"
+        },
+        "definition": "label_values(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\"}, route)",
+        "query": {
+          "query": "label_values(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\"}, route)",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "method",
+        "label": "HTTP method",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "mtogo-prometheus"
+        },
+        "definition": "label_values(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\"}, method)",
+        "query": {
+          "query": "label_values(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\"}, method)",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  },
   "panels": [
+    {
+      "id": 11,
+      "type": "text",
+      "title": "",
+      "transparent": true,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 2
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**HTTP: rolling 5m** \u00b7 Availability/charts: selected range \u00b7 Refresh: **15s** \u00b7 Health and collection ignore endpoint filters."
+      }
+    },
     {
       "id": 1,
       "type": "stat",
-      "title": "Prometheus scrape status",
-      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "mtogo-prometheus" },
+      "title": "Backend health",
+      "description": "At the end of the selected range. Up = metrics target reachable; Down = latest scrape failed; Stale data = no scrape for over 45s; No data = target absent. Target reachability is not an end-to-end availability probe.",
+      "gridPos": {
+        "x": 0,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
       "targets": [
         {
           "refId": "A",
-          "expr": "up{job=\"mtogo-backend\"}",
+          "expr": "(min(up{job=\"mtogo-backend\"}) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45)) or (vector(2) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) > 45)) or vector(-1)",
           "instant": true,
           "range": false
         }
       ],
       "fieldConfig": {
         "defaults": {
+          "unit": "short",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 1,
           "mappings": [
             {
               "type": "value",
               "options": {
-                "0": { "text": "Down", "color": "red" },
-                "1": { "text": "Up", "color": "green" }
+                "-1": {
+                  "text": "No data",
+                  "color": "gray"
+                },
+                "0": {
+                  "text": "Down",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Up",
+                  "color": "green"
+                },
+                "2": {
+                  "text": "Stale data",
+                  "color": "orange"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "No data",
+                  "color": "gray"
+                }
               }
             }
           ]
-        }
+        },
+        "overrides": []
       },
-      "options": { "graphMode": "none", "colorMode": "value" }
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
     },
     {
-      "id": 2,
-      "type": "timeseries",
-      "title": "HTTP requests by status",
-      "gridPos": { "x": 6, "y": 0, "w": 18, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "mtogo-prometheus" },
+      "id": 7,
+      "type": "stat",
+      "title": "Availability",
+      "description": "Percentage of observed scrapes that succeeded in the selected time range, across backend targets. Gaps without scrape samples are unknown, not counted as successful. This is metrics-target reachability, not an external uptime SLA.",
+      "gridPos": {
+        "x": 4,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (status) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\"}[$__rate_interval]))",
-          "legendFormat": "{{status}}"
+          "expr": "(100 * avg(avg_over_time(up{job=\"mtogo-backend\"}[$__range]))) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45)",
+          "instant": true,
+          "range": false
         }
       ],
-      "fieldConfig": { "defaults": { "unit": "reqps", "min": 0 } }
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 1,
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "No data",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Collection age",
+      "description": "Age in seconds of the latest scrape attempt, including failed attempts, at the end of the selected range. Collection every 15s; over 45s is stale. Backend health shows whether that attempt succeeded.",
+      "gridPos": {
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - min(timestamp(up{job=\"mtogo-backend\"}))",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 45.001
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "No data",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Traffic",
+      "description": "Completed requests per second, averaged over the last 5m for the selected endpoint/method. Zero means no traffic while collection is healthy. Missing/stale/down targets show No data. At least two scrapes of each observed HTTP series are required; new series show No data while collecting samples.",
+      "gridPos": {
+        "x": 12,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) or (0 * (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 1,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "No traffic",
+                  "color": "gray"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "No data",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Server errors",
+      "description": "HTTP 5xx requests as a percentage of all completed requests over the last 5m, using the endpoint/method filters. 4xx responses are visible in the traffic chart. No traffic has no error percentage.",
+      "gridPos": {
+        "x": 16,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(100 * (sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\",status=~\"5..\"}[5m])) or (0 * sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) / sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) and on() (sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0))) or (vector(-1) and on() (((sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) or (0 * (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0))) == 0)) or vector(-2)",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "noValue": "No data",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "No traffic",
+                  "color": "gray"
+                },
+                "-2": {
+                  "text": "No data",
+                  "color": "gray"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "No data",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 0.001
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "p95 response",
+      "description": "95% of completed requests were at or below this estimated duration in the rolling 5m window. Histogram estimate in milliseconds for the selected endpoint/method. No requests = No traffic; unhealthy collection = No data.",
+      "gridPos": {
+        "x": 20,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((1000 * histogram_quantile(0.95, sum by (le) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) and on() (sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0))) or (vector(-1) and on() (((sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) or (0 * (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0))) == 0)) or vector(-2)",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 1,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "No traffic",
+                  "color": "gray"
+                },
+                "-2": {
+                  "text": "No data",
+                  "color": "gray"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "No data",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
     },
     {
       "id": 3,
       "type": "timeseries",
-      "title": "HTTP request latency (p95)",
-      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "mtogo-prometheus" },
+      "title": "Response time \u00b7 p50 / p95 / p99 \u00b7 rolling 5m",
+      "description": "Estimated duration of completed HTTP requests in milliseconds. Each point uses the preceding 5m. All three percentiles use the endpoint/method filters. Select one endpoint or expand Endpoint details to compare individual routes. Gaps mean no requests or unavailable collection; use the status cards to distinguish them.",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 14,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
       "targets": [
         {
           "refId": "A",
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\"}[$__rate_interval])))",
-          "legendFormat": "p95"
+          "expr": "((1000 * histogram_quantile(0.5, sum by (le) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) and on() (sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "p50 \u00b7 typical"
+        },
+        {
+          "refId": "B",
+          "expr": "((1000 * histogram_quantile(0.95, sum by (le) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) and on() (sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "p95 \u00b7 95% below"
+        },
+        {
+          "refId": "C",
+          "expr": "((1000 * histogram_quantile(0.99, sum by (le) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) and on() (sum(rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "p99 \u00b7 99% below"
         }
       ],
-      "fieldConfig": { "defaults": { "unit": "s", "min": 0 } }
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
     },
     {
-      "id": 4,
+      "id": 2,
       "type": "timeseries",
-      "title": "JVM heap used",
-      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "mtogo-prometheus" },
+      "title": "Traffic by HTTP status \u00b7 rolling 5m",
+      "description": "Completed requests per second by HTTP status, averaged over the preceding 5m. Uses the endpoint/method filters. 4xx are client errors; 5xx are server errors. Gaps during failed or stale collection are not zero traffic.",
+      "gridPos": {
+        "x": 14,
+        "y": 6,
+        "w": 10,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mtogo-prometheus"
+      },
       "targets": [
         {
           "refId": "A",
-          "expr": "jvm_memory_used_bytes{job=\"mtogo-backend\",area=\"heap\"}",
-          "legendFormat": "Heap used"
+          "expr": "sum by (status) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "HTTP {{status}}"
         }
       ],
-      "fieldConfig": { "defaults": { "unit": "bytes", "min": 0 } }
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^HTTP 2..$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^HTTP 3..$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^HTTP 4..$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^HTTP 5..$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "row",
+      "title": "Endpoint details",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 10,
+          "type": "table",
+          "title": "Endpoints \u00b7 rolling 5m",
+          "description": "One row per registered route pattern and HTTP method. All latency estimates are milliseconds; traffic is requests/s; errors are 5xx %. Filter above to narrow the list. Idle routes have no percentile or error percentage.",
+          "gridPos": {
+            "x": 0,
+            "y": 15,
+            "w": 24,
+            "h": 10
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "mtogo-prometheus"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "((1000 * histogram_quantile(0.5, sum by (le, route, method) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) and on(route, method) (sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))",
+              "instant": true,
+              "range": false,
+              "format": "table"
+            },
+            {
+              "refId": "B",
+              "expr": "((1000 * histogram_quantile(0.95, sum by (le, route, method) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) and on(route, method) (sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))",
+              "instant": true,
+              "range": false,
+              "format": "table"
+            },
+            {
+              "refId": "C",
+              "expr": "((1000 * histogram_quantile(0.99, sum by (le, route, method) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) and on(route, method) (sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0)))",
+              "instant": true,
+              "range": false,
+              "format": "table"
+            },
+            {
+              "refId": "D",
+              "expr": "sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0))",
+              "instant": true,
+              "range": false,
+              "format": "table"
+            },
+            {
+              "refId": "E",
+              "expr": "(100 * (sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\",status=~\"5..\"}[5m])) or (0 * sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])))) / sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m]))) and on(route, method) (sum by (route, method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0) and on() (((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2)) unless on() (count(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"} unless rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\",route=~\"${endpoint}\",method=~\"${method}\"}[5m])) > 0))",
+              "instant": true,
+              "range": false,
+              "format": "table"
+            }
+          ],
+          "transformations": [
+            {
+              "id": "merge",
+              "options": {}
+            },
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "Time": true
+                },
+                "indexByName": {
+                  "route": 0,
+                  "method": 1,
+                  "Value #D": 2,
+                  "Value #E": 3,
+                  "Value #A": 4,
+                  "Value #B": 5,
+                  "Value #C": 6
+                },
+                "renameByName": {
+                  "route": "Endpoint",
+                  "method": "Method",
+                  "Value #A": "p50",
+                  "Value #B": "p95",
+                  "Value #C": "p99",
+                  "Value #D": "Traffic",
+                  "Value #E": "Server errors"
+                }
+              }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "No traffic",
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                }
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "p50"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "ms"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "p95"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "ms"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "p99"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "ms"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Traffic"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "reqps"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Server errors"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "percent"
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Endpoint"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 440
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Method"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 90
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Traffic"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 150
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Server errors"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 160
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "p50"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 120
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "p95"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 120
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "p99"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 120
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "sortBy": [
+              {
+                "displayName": "Traffic",
+                "desc": true
+              }
+            ],
+            "footer": {
+              "show": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "row",
+      "title": "JVM memory",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 4,
+          "type": "timeseries",
+          "title": "JVM heap used",
+          "description": "Existing JVM heap measurement, independent of endpoint/method filters. Unavailable or stale collection is shown as a gap.",
+          "gridPos": {
+            "x": 0,
+            "y": 16,
+            "w": 24,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "mtogo-prometheus"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "jvm_memory_used_bytes{job=\"mtogo-backend\",area=\"heap\"} and on() ((min(up{job=\"mtogo-backend\"}) == 1) and on() (time() - min(timestamp(up{job=\"mtogo-backend\"})) <= 45) and on() (min(count_over_time(up{job=\"mtogo-backend\"}[5m])) >= 2))",
+              "instant": false,
+              "range": true,
+              "legendFormat": "{{instance}} \u00b7 heap used"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "min": 0,
+              "noValue": "No data",
+              "custom": {
+                "drawStyle": "line",
+                "lineWidth": 2,
+                "fillOpacity": 5,
+                "spanNulls": false
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        }
+      ]
     }
   ]
 }

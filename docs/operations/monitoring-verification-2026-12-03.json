@@ -1,0 +1,300 @@
+{
+  "environment": "local Mac Docker stack; no production traffic",
+  "start_utc": "2026-12-03T10:34:07.285942+00:00",
+  "end_utc": "2026-12-03T10:34:48.677241+00:00",
+  "requests": {
+    "GET / -> 200": 20,
+    "GET /api/restaurants/1170001/menus -> 401": 20,
+    "POST /api/auth/login -> 401": 20
+  },
+  "before_counts": [
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "/",
+        "status": "200"
+      },
+      "value": [
+        1796294032.286,
+        "45919"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "/api/auth/me",
+        "status": "401"
+      },
+      "value": [
+        1796294032.286,
+        "8"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "/api/restaurants/{restaurantId}/menus",
+        "status": "401"
+      },
+      "value": [
+        1796294032.286,
+        "8"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "unmatched",
+        "status": "404"
+      },
+      "value": [
+        1796294032.286,
+        "16"
+      ]
+    }
+  ],
+  "after_counts": [
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "/",
+        "status": "200"
+      },
+      "value": [
+        1796294108.677,
+        "45946"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "/api/auth/me",
+        "status": "401"
+      },
+      "value": [
+        1796294108.677,
+        "8"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "/api/restaurants/{restaurantId}/menus",
+        "status": "401"
+      },
+      "value": [
+        1796294108.677,
+        "28"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "GET",
+        "route": "unmatched",
+        "status": "404"
+      },
+      "value": [
+        1796294108.677,
+        "16"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "mtogo_http_request_duration_seconds_count",
+        "instance": "backend:9464",
+        "job": "mtogo-backend",
+        "method": "POST",
+        "route": "/api/auth/login",
+        "status": "401"
+      },
+      "value": [
+        1796294108.677,
+        "20"
+      ]
+    }
+  ],
+  "percentiles_ms": {
+    "0.5": [
+      {
+        "metric": {
+          "method": "GET",
+          "route": "unmatched"
+        },
+        "value": [
+          1796294108.677,
+          "NaN"
+        ]
+      },
+      {
+        "metric": {
+          "method": "POST",
+          "route": "/api/auth/login"
+        },
+        "value": [
+          1796294108.677,
+          "2.8580282864544544"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/"
+        },
+        "value": [
+          1796294108.677,
+          "2.5"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/api/auth/me"
+        },
+        "value": [
+          1796294108.677,
+          "NaN"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/api/restaurants/{restaurantId}/menus"
+        },
+        "value": [
+          1796294108.677,
+          "2.631578947368421"
+        ]
+      }
+    ],
+    "0.95": [
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/"
+        },
+        "value": [
+          1796294108.677,
+          "4.75"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/api/auth/me"
+        },
+        "value": [
+          1796294108.677,
+          "NaN"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/api/restaurants/{restaurantId}/menus"
+        },
+        "value": [
+          1796294108.677,
+          "4.999999999999999"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "unmatched"
+        },
+        "value": [
+          1796294108.677,
+          "NaN"
+        ]
+      },
+      {
+        "metric": {
+          "method": "POST",
+          "route": "/api/auth/login"
+        },
+        "value": [
+          1796294108.677,
+          "19.03462299162198"
+        ]
+      }
+    ],
+    "0.99": [
+      {
+        "metric": {
+          "method": "POST",
+          "route": "/api/auth/login"
+        },
+        "value": [
+          1796294108.677,
+          "42.017311495810965"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/"
+        },
+        "value": [
+          1796294108.677,
+          "4.95"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/api/auth/me"
+        },
+        "value": [
+          1796294108.677,
+          "NaN"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "/api/restaurants/{restaurantId}/menus"
+        },
+        "value": [
+          1796294108.677,
+          "21.999999999999996"
+        ]
+      },
+      {
+        "metric": {
+          "method": "GET",
+          "route": "unmatched"
+        },
+        "value": [
+          1796294108.677,
+          "NaN"
+        ]
+      }
+    ]
+  },
+  "observed_at_utc": "2026-12-03T10:38:18.523076+00:00",
+  "note": "GET / includes background healthchecks. Counter differences for POST /api/auth/login and GET /api/restaurants/{restaurantId}/menus isolate the 20 test requests each. Histogram percentiles are server-side estimates in rolling 5m windows."
+}

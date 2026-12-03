@@ -56,7 +56,10 @@ docker compose -f compose.yaml -f compose.monitoring.yaml up -d --build grafana
   første oprettelse af Grafana-volumenet; en senere ændring i `.env` ændrer ikke
   en eksisterende Grafana-brugers adgangskode.
 - Kald `curl http://localhost:7070/` flere gange over mindst 30 sekunder.
-  Dashboardet viser scrape-status, HTTP-kald pr. status, p95-svartid og JVM-heap.
+  Overblikket viser backend-status, tilgængelighed, datofriskhed, trafik, fejlprocent
+  og p95. Graferne viser p50/p95/p99 og trafik fordelt på HTTP-status.
+  Endpoint- og metodefiltre gælder HTTP-målingerne; fold **Endpoint details** eller
+  **JVM memory** ud efter behov. HTTP-tal bruger rullende femminuttersvinduer.
   Ved andre porte i `.env` bruges de tilsvarende adresser.
 - Kontrollér indsamlingen direkte med
   `curl -G http://localhost:9090/api/v1/query --data-urlencode 'query=up{job="mtogo-backend"}'`.
@@ -73,7 +76,9 @@ Prometheus og Grafana er bundet til localhost, også hvis appens `MTOGO_BIND_IP`
 ændres. Volumenerne `prometheus-data` og `grafana-data` bevarer målinger,
 dashboards og brugere ved genstart; Prometheus gemmer som standard 15 dages data.
 Det provisionerede dashboard styres af JSON-filen i `monitoring/grafana/dashboards`;
-gem ændringer dér, da Grafana genindlæser filen ved opstart.
+gem ændringer dér; Grafana kontrollerer filerne hvert 30. sekund.
+Se [dashboardets driftsvejledning](docs/monitoring.md) for statustolkning,
+adgang til produktion, kontrol af seneste indsamling og reproducerbar verifikation.
 Stop med `docker compose -f compose.yaml -f compose.monitoring.yaml down`.
 Undlad `down -v`, hvis data skal bevares, da det også sletter databasevolumenet.
 
