@@ -1,0 +1,191 @@
+import gzip
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import loadtest
+from loadtest_report import aggregate, quantile, read_samples, summarize
+from loadtest_support import (MIB, ResourceGuard, fixtures, preflight_reason,
+                              validate_container, validate_state, validate_volume)
+
+
+class ReportTests(unittest.TestCase):
+    def row(self, at, ms, ok=True, **extra):
+        return {"at": at, "ms": ms, "ok": str(ok).lower(), "http_ok": str(ok).lower(),
+                "status": "200" if ok else "0", "error_kind": "none" if ok else "timeout",
+                "method": "POST", "endpoint": "/api/customer/orders", **extra}
+
+    def test_percentiles_are_computed_from_samples_and_errors_remain_visible(self):
+        rows = [self.row(1, 10), self.row(2, 20), self.row(3, 30000, False)]
+        result = aggregate(rows, 60)
+        self.assertEqual(result["p50_ms"], 20)
+        self.assertEqual(result["success_latency"]["p50_ms"], 15)
+        self.assertEqual(result["rps"], 3 / 60)
+        self.assertEqual(result["error_rate"], 1 / 3)
+        self.assertEqual(result["error_kinds"], {"timeout": 1})
+        self.assertTrue(result["tail_sample_warning"])
+        self.assertIsNone(quantile([], 0.99))
+
+    def test_http_200_with_wrong_body_is_a_failure(self):
+        result = aggregate([self.row(1, 1, False, http_ok="true", status="200", error_kind="validation")], 1)
+        self.assertEqual(result["errors"], 1)
+        self.assertEqual(result["http_errors"], 0)
+        self.assertEqual(result["successful_samples"], 0)
+        self.assertIsNone(result["success_latency"]["p99_ms"])
+
+    def test_rolling_window_is_rebuilt_from_raw_requests_across_levels(self):
+        samples = {"anchor": 1000, "requests": [self.row(1100, 10), self.row(1190, 20),
+                   self.row(1359, 100), self.row(1360, 999)], "concurrency": [{"at": 1250, "vus": 10}],
+                   "counters": {"journeys_started": {"hold_1": 4}, "journeys_completed": {"hold_10": 2},
+                                "journeys_incomplete": {"hold_1": 1}}, "truncated": False}
+        result = summarize(samples, 1360, "full")
+        window = next(w for w in result["rolling_5m"] if w["phase"] == "hold_10")
+        self.assertEqual((window["from"], window["to"]), (1060, 1360))
+        self.assertEqual(window["client"][0]["samples"], 3)
+        self.assertEqual(window["client"][0]["p50_ms"], 20)
+        self.assertFalse(window["entirely_in_hold"])
+        self.assertEqual(result["unfinished_journeys"], 1)
+        self.assertFalse(next(s for s in result["stages"] if s["phase"] == "hold_1000")["reached"])
+
+    def test_json_reader_keeps_wall_time_and_request_failures(self):
+        points = [
+            {"type": "Point", "metric": "loadtest_start_ms", "data": {"value": 1000000}},
+            {"type": "Point", "metric": "api_wall_ms", "data": {
+                "time": "1970-01-01T00:16:41.123456789Z", "value": 30000,
+                "tags": {"ok": "false", "status": "0", "endpoint": "/", "method": "GET"}}},
+            {"type": "Point", "metric": "api_latency_ms", "data": {
+                "time": "1970-01-01T00:16:41Z", "value": 0, "tags": {}}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "samples.json.gz"
+            with gzip.open(path, "wt") as stream:
+                stream.write("\n".join(json.dumps(p) for p in points) + "\nINVALID\n")
+            result = read_samples(path)
+        self.assertEqual(result["requests"][0]["ms"], 30000)
+        self.assertEqual(result["http_times"][0]["ms"], 0)
+        self.assertEqual(result["anchor"], 1000)
+        self.assertTrue(result["truncated"])
+
+    def test_unstarted_workload_cannot_be_reported_as_success(self):
+        with self.assertRaises(ValueError):
+            summarize({"anchor": None}, 100, "full")
+
+
+class GuardTests(unittest.TestCase):
+    def sample(self, seconds, *, memory=1024, busy=20):
+        return {"elapsed": seconds, "total": seconds * 100, "idle": seconds * (100 - busy),
+                "available_bytes": memory * MIB}
+
+    def test_preflight_observes_full_minute_and_both_limits(self):
+        self.assertIsNone(preflight_reason([self.sample(0), self.sample(60)]))
+        self.assertIsNotNone(preflight_reason([self.sample(0), self.sample(59)]))
+        self.assertIsNotNone(preflight_reason([self.sample(0), self.sample(60, memory=895)]))
+        self.assertIsNotNone(preflight_reason([self.sample(0), self.sample(60, busy=40)]))
+
+    def test_unreachable_host_is_saved_as_blocked_without_starting_resources(self):
+        state = {"environment": "droplet", "status": "new"}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(loadtest, "state_directory", return_value=Path(directory)), \
+                patch.object(loadtest, "host_sample", side_effect=RuntimeError("SSH refused")), \
+                patch.object(loadtest, "save_state"), patch.object(loadtest, "compose") as compose:
+            with self.assertRaises(RuntimeError):
+                loadtest.preflight(state)
+            result = json.loads((Path(directory) / "preflight.json").read_text())
+            self.assertFalse(result["allowed"])
+            self.assertIn("SSH refused", result["reason"])
+            self.assertEqual(state["status"], "blocked")
+            compose.assert_not_called()
+
+    def test_memory_spike_recovers_but_sustained_low_memory_stops(self):
+        guard = ResourceGuard()
+        self.assertIsNone(guard.observe(self.sample(0, memory=255)))
+        self.assertIsNone(guard.observe(self.sample(14, memory=255)))
+        self.assertIsNone(guard.observe(self.sample(15, memory=300)))
+        self.assertIsNone(guard.observe(self.sample(20, memory=255)))
+        self.assertIn("RAM", guard.observe(self.sample(35, memory=255)))
+
+    def test_sustained_cpu_and_failed_health_probes_stop(self):
+        guard = ResourceGuard()
+        prior = self.sample(0, busy=95)
+        for seconds in (5, 15, 25):
+            current = self.sample(seconds, busy=95)
+            self.assertIsNone(guard.observe(current, prior))
+            prior = current
+        self.assertIn("CPU", guard.observe(self.sample(35, busy=95), prior))
+        guard = ResourceGuard()
+        self.assertIsNone(guard.observe(self.sample(0), production_ok=False))
+        self.assertIsNone(guard.observe(self.sample(5), production_ok=False))
+        self.assertIn("health", guard.observe(self.sample(10), production_ok=False))
+        self.assertIn("OOM", ResourceGuard().observe(self.sample(0), oom=True))
+
+
+class IsolationTests(unittest.TestCase):
+    def setUp(self):
+        self.state = {"run_id": "abcdef123456", "environment": "local", "image_id": "sha256:test",
+                      "project": "mtogo-loadtest-118-local-abcdef123456",
+                      "remote_dir": "/var/tmp/mtogo-loadtest-118-local-abcdef123456"}
+        self.project = self.state["project"]
+
+    def container(self, service):
+        labels = {"io.mtogo.loadtest": "118", "io.mtogo.loadtest.run": self.state["run_id"],
+                  "com.docker.compose.project": self.project, "com.docker.compose.service": service}
+        return {"Image": self.state["image_id"], "Config": {"Labels": labels, "Env": [
+            "DB_NAME=mtogo_loadtest", "DB_USERNAME=loadtest", "CONNECTION_STR=jdbc:postgresql://db:5432/",
+            "MTOGO_ADDRESS_BASE_URL=http://address/", "POSTGRES_DB=mtogo_loadtest", "POSTGRES_USER=loadtest"]},
+            "NetworkSettings": {"Networks": {self.project + "_default": {}}},
+            "Mounts": [{"Type": "volume", "Name": self.project + "_data", "Destination": "/var/lib/postgresql/data"}],
+            "HostConfig": {"PortBindings": {"7070/tcp": [{"HostIp": "127.0.0.1", "HostPort": "17070"}],
+                                           "9464/tcp": [{"HostIp": "127.0.0.1", "HostPort": "19464"}]}}}
+
+    def test_managed_backend_and_database_are_accepted(self):
+        for service in ("backend", "db"):
+            validate_container(self.container(service), self.state, service)
+
+    def test_production_projects_credentials_ports_and_networks_are_rejected(self):
+        bad_state = {**self.state, "project": "mtogo"}
+        with self.assertRaises(ValueError):
+            validate_state(bad_state)
+        for mutation in ("network", "database", "port", "owner", "image"):
+            container = self.container("backend")
+            if mutation == "network":
+                container["NetworkSettings"]["Networks"]["deployment"] = {}
+            elif mutation == "database":
+                container["Config"]["Env"][0] = "DB_NAME=mtogo"
+            elif mutation == "port":
+                container["HostConfig"]["PortBindings"]["7070/tcp"][0]["HostIp"] = "0.0.0.0"
+            elif mutation == "owner":
+                container["Config"]["Labels"]["io.mtogo.loadtest.run"] = "other"
+            else:
+                container["Image"] = "sha256:production"
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                validate_container(container, self.state, "backend")
+
+    def test_foreign_volume_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_volume({"Name": "mtogo_postgres-data", "Labels": {}}, self.state)
+
+    def test_dataset_has_unique_role_pairs_and_spreads_products(self):
+        rows, owners, _ = fixtures(self.state["run_id"])
+        self.assertEqual(len(rows), 1000)
+        self.assertEqual(len({r["customer"]["id"] for r in rows}), 1000)
+        self.assertEqual(len({r["courier"]["id"] for r in rows}), 1000)
+        self.assertEqual(len(owners), 10)
+        self.assertEqual(len({r["product"] for r in rows}), 150)
+        self.assertTrue(all(r["customer"]["email"].endswith("@loadtest.invalid") for r in rows))
+
+    def test_dataset_marker_failure_prevents_all_cleanup_commands(self):
+        with patch.object(loadtest, "load_state", return_value=self.state), \
+                patch.object(loadtest, "state_directory", return_value=Path("/tmp/unused")), \
+                patch.object(loadtest, "owned", side_effect=ValueError("marker mismatch")), \
+                patch.object(loadtest, "compose") as compose:
+            with self.assertRaises(ValueError):
+                loadtest.clean(type("Args", (), {"state": "unused"})())
+            compose.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -35,9 +35,25 @@ public final class AddressRegistry {
 
     public static AddressRegistry fromEnvironment() {
         String configured = System.getenv("MTOGO_ADDRESS_TOKEN");
-        return new AddressRegistry(URI.create("https://adressevaelger.dk/"),
+        return new AddressRegistry(configuredBase(System.getenv("MTOGO_ADDRESS_BASE_URL")),
                 configured == null || configured.isBlank() ? "adressevaelger123" : configured,
                 Duration.ofSeconds(4));
+    }
+
+    static URI configuredBase(String configured) {
+        if (configured == null || configured.isBlank()) return URI.create("https://adressevaelger.dk/");
+        String text = configured.strip();
+        URI base = URI.create(text.endsWith("/") ? text : text + "/");
+        if (!supportedBase(base)) {
+            throw new IllegalArgumentException("MTOGO_ADDRESS_BASE_URL must be an absolute HTTP(S) base URL");
+        }
+        return base;
+    }
+
+    private static boolean supportedBase(URI base) {
+        return ("http".equals(base.getScheme()) || "https".equals(base.getScheme()))
+                && base.getHost() != null && base.getUserInfo() == null
+                && base.getQuery() == null && base.getFragment() == null;
     }
 
     public String verifyText(String address) {

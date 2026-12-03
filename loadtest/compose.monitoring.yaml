@@ -1,0 +1,24 @@
+name: ${LOADTEST_PROJECT:?}-metrics
+x-labels: &labels
+  io.mtogo.loadtest: "118"
+  io.mtogo.loadtest.run: "${LOADTEST_RUN_ID:?}"
+services:
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    labels: *labels
+    mem_limit: 192m
+    ports: ["127.0.0.1:19090:9090"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ${LOADTEST_SOURCE:?}/loadtest/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  grafana:
+    image: grafana/grafana:13.3.2
+    labels: *labels
+    mem_limit: 384m
+    ports: ["127.0.0.1:13001:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${LOADTEST_GRAFANA_PASSWORD:?}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ${LOADTEST_SOURCE:?}/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ${LOADTEST_SOURCE:?}/monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
