@@ -4,6 +4,8 @@ Testen måler API'et med rigtige login-, kunde-, restaurantejer- og budhandlinge
 En virtuel bruger styrer én komplet ordrejourney med sit eget kunde-/bud-par og
 en af ti restaurantejere. Ved 1000 VU'er findes derfor **2010 syntetiske konti**.
 Ordrer gentages og kan overstige 1000. Ingen almindelige driftsdata indgår.
+Scenariet måler den autentificerede ordreflow; gæstecheckout fra #120 er ikke et
+selvstændigt belastningsscenarie her.
 
 ## Forudsætninger og gentagelse
 
