@@ -54,6 +54,10 @@ def validate_state(state):
         raise ValueError("Refusing an unmanaged Docker project")
     if state.get("remote_dir") != f"/var/tmp/{expected}":
         raise ValueError("Refusing an unmanaged remote directory")
+    if "ssh_target" in state and not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*@[a-zA-Z0-9][a-zA-Z0-9.-]*", state["ssh_target"]):
+        raise ValueError("SSH target must be an existing user@host")
+    if not isinstance(state.get("ssh_port", 22), int) or not 1 <= state.get("ssh_port", 22) <= 65535:
+        raise ValueError("Invalid SSH port")
     return expected
 
 

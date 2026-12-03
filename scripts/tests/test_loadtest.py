@@ -147,6 +147,25 @@ class IsolationTests(unittest.TestCase):
         for service in ("backend", "db"):
             validate_container(self.container(service), self.state, service)
 
+    def test_platform_follows_the_target_host_without_forcing_emulation(self):
+        self.assertEqual(loadtest.native_platform("aarch64"), "linux/arm64")
+        self.assertEqual(loadtest.native_platform("arm64"), "linux/arm64")
+        self.assertEqual(loadtest.native_platform("x86_64"), "linux/amd64")
+        self.assertEqual(loadtest.native_platform("amd64"), "linux/amd64")
+        with self.assertRaises(ValueError):
+            loadtest.native_platform("unknown")
+
+    def test_ssh_settings_keep_strict_host_keys_and_reject_option_injection(self):
+        state = {**self.state, "ssh_target": "root@128.199.42.25", "ssh_port": 2222}
+        validate_state(state)
+        argv = loadtest.ssh_args(state)
+        self.assertIn("StrictHostKeyChecking=yes", argv)
+        self.assertIn("HostKeyAlias=128.199.42.25", argv)
+        self.assertEqual(argv[argv.index("-p") + 1], "2222")
+        for bad in ({**state, "ssh_target": "-oProxyCommand=bad"}, {**state, "ssh_port": 0}):
+            with self.assertRaises(ValueError):
+                validate_state(bad)
+
     def test_production_projects_credentials_ports_and_networks_are_rejected(self):
         bad_state = {**self.state, "project": "mtogo"}
         with self.assertRaises(ValueError):

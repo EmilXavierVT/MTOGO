@@ -43,8 +43,14 @@ def command(args, *, data=None, timeout=120, log=None):
     return result.stdout.strip()
 
 
+def ssh_args(state):
+    destination = state.get("ssh_target", HOST)
+    return SSH + ["-p", str(state.get("ssh_port", 22)), "-o", "HostKeyAlias=" + destination.split("@")[-1]]
+
+
 def target(state, args, **kwargs):
-    return command(SSH + [HOST, shlex.join(args)] if state["environment"] == "droplet" else args, **kwargs)
+    return command(ssh_args(state) + [state.get("ssh_target", HOST), shlex.join(args)]
+                   if state["environment"] == "droplet" else args, **kwargs)
 
 
 def save(path, value):
@@ -84,7 +90,7 @@ def source_info():
             "dirty": bool(command(["git", "-C", str(ROOT), "status", "--porcelain"]))}
 
 
-def new_state(environment):
+def new_state(environment, ssh_target=HOST, ssh_port=22):
     run_id = secrets.token_hex(6)
     project = f"mtogo-loadtest-118-{environment}-{run_id}"
     directory = PRIVATE / (environment + "-" + run_id)
@@ -95,7 +101,7 @@ def new_state(environment):
              "source": source_info(), "created_utc": utc(), "status": "new",
              "db_password": secrets.token_hex(24), "secret": secrets.token_hex(32),
              "grafana_password": secrets.token_hex(24), "image": "mtogo-loadtest:118-" + run_id,
-             "platform": "linux/amd64"}
+             "platform": "linux/amd64", "ssh_target": ssh_target, "ssh_port": ssh_port}
     save_state(state)
     return state
 
@@ -214,34 +220,44 @@ def audit(state):
     return result
 
 
+def native_platform(architecture):
+    if architecture in {"aarch64", "arm64"}:
+        return "linux/arm64"
+    if architecture in {"x86_64", "amd64"}:
+        return "linux/amd64"
+    raise ValueError("Unsupported native Docker architecture: " + architecture)
+
+
 def prepare(args):
-    state = new_state(args.environment)
+    state = new_state(args.environment, args.ssh_target, args.ssh_port)
     directory = state_directory(state)
     print("Private run state: " + str(directory / "state.json"), flush=True)
-    if args.image_state:
-        previous = load_state(args.image_state)
+    previous = load_state(args.image_state) if args.image_state else None
+    if previous:
         if previous["environment"] != "local" or previous["source"] != state["source"]:
-            raise ValueError("Reuse requires the same clean application source and a local image")
-        state["image"], state["image_id"], state["source"] = previous["image"], previous["image_id"], previous["source"]
+            raise ValueError("Reuse requires the same application source and a local preparation")
     elif state["environment"] == "droplet":
-        raise ValueError("Prepare local first; droplet requires --image-state to use the exact same image")
-    save_state(state)
+        raise ValueError("Prepare local first; droplet requires --image-state to use the same application commit")
     # Do this before creating any remote directory, image, container or test data.
     if state["environment"] == "droplet":
         preflight(state)
-    elif args.image_state:
-        preflight(state)
-    if not args.image_state:
-        print("Building the application image (linux/amd64)...", flush=True)
+    host_info = json.loads(target(state, ["docker", "info", "--format", "{{json .}}"]))
+    state["platform"] = native_platform(host_info["Architecture"])
+    reuse = previous is not None and previous["platform"] == state["platform"]
+    if reuse:
+        state["image"], state["image_id"] = previous["image"], previous["image_id"]
+    else:
+        print("Building the native application image (" + state["platform"] + ")...", flush=True)
         command(["docker", "build", "--platform", state["platform"], "--label",
                  "org.opencontainers.image.revision=" + state["source"]["commit"], "--label",
                  "io.mtogo.loadtest.source-tree=" + state["source"]["tree_sha256"],
                  "-t", state["image"], str(ROOT)], timeout=900, log=directory / "build.log")
         state["image_id"] = json.loads(command(["docker", "image", "inspect", state["image"]]))[0]["Id"]
-        save_state(state)
+    save_state(state)
+    if state["environment"] == "local" or not reuse:
         preflight(state)
     if state["environment"] == "droplet":
-        print("Uploading the same application image and tracked test configuration...", flush=True)
+        print("Uploading the native image for the same application commit and test configuration...", flush=True)
         target(state, ["mkdir", "-m", "700", state["remote_dir"]])
         target(state, ["mkdir", "-m", "700", state["remote_dir"] + "/source"])
         archive = directory / "source.tar"
@@ -251,7 +267,7 @@ def prepare(args):
                 if (ROOT / name).is_file():
                     stream.add(ROOT / name, arcname=name, recursive=False)
         with archive.open("rb") as stream:
-            subprocess.run(SSH + [HOST, shlex.join(["tar", "-xf", "-", "-C", state["remote_dir"] + "/source"])],
+            subprocess.run(ssh_args(state) + [state["ssh_target"], shlex.join(["tar", "-xf", "-", "-C", state["remote_dir"] + "/source"])],
                            stdin=stream, check=True, timeout=120)
         env = environment_file(state, remote=True)
         target(state, ["sh", "-c", "umask 077; cat > " + shlex.quote(state["remote_dir"] + "/private.env")],
@@ -259,7 +275,7 @@ def prepare(args):
         with (directory / "upload.log").open("w") as log:
             export = subprocess.Popen(["docker", "image", "save", state["image"]], stdout=subprocess.PIPE, stderr=log)
             try:
-                subprocess.run(SSH + [HOST, "docker image load"], stdin=export.stdout, stdout=log,
+                subprocess.run(ssh_args(state) + [state["ssh_target"], "docker image load"], stdin=export.stdout, stdout=log,
                                stderr=log, check=True, timeout=300)
             finally:
                 export.stdout.close()
@@ -296,9 +312,9 @@ def tunnel(state):
     process = None
     with (state_directory(state) / "tunnel.log").open("a") as log:
         if state["environment"] == "droplet":
-            process = subprocess.Popen(SSH + ["-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15",
+            process = subprocess.Popen(ssh_args(state) + ["-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15",
                 "-o", "ServerAliveCountMax=2", "-N", "-L", "17070:127.0.0.1:17070",
-                "-L", "19464:127.0.0.1:19464", HOST], stdout=log, stderr=log)
+                "-L", "19464:127.0.0.1:19464", state.get("ssh_target", HOST)], stdout=log, stderr=log)
             time.sleep(1)
             if process.poll() is not None:
                 raise RuntimeError("Could not establish exclusive loopback SSH tunnels")
@@ -341,7 +357,7 @@ def runtime_environment(state):
                                   "architecture": image["Architecture"], "os": image["Os"]},
             "docker_host": {k: info.get(k) for k in ("Architecture", "NCPU", "MemTotal", "ServerVersion", "OperatingSystem")},
             "generator_host": {k: client.get(k) for k in ("Architecture", "NCPU", "MemTotal", "ServerVersion", "OperatingSystem")},
-            "emulated_backend": info["Architecture"] in {"aarch64", "arm64"} and image["Architecture"] == "amd64",
+            "emulated_backend": native_platform(info["Architecture"]).split("/")[-1] != image["Architecture"],
             "k6_image": K6_IMAGE,
             "k6_image_id": generator["Id"], "k6_repo_digests": generator.get("RepoDigests"),
             "k6_limits": {"memory_bytes": 3 * 1024**3, "cpus": 4},
@@ -371,6 +387,7 @@ def prom_evidence(directory, result):
         "up": 'up{job="mtogo-backend"}',
         "rps": f"sum by (route,method) (rate({metric}_count{selector}[5m]))",
         "status_rps": f"sum by (route,method,status) (rate({metric}_count{selector}[5m]))",
+        "bucket_rps": f"sum by (route,method,le) (rate({metric}_bucket{selector}[5m]))",
     }
     for p in (0.50, 0.95, 0.99):
         queries[f"p{int(p*100)}_seconds"] = (
@@ -534,6 +551,9 @@ def main():
         sub.add_argument("--state", type=Path, required=True)
     observation = commands.add_parser("preflight")
     observation.add_argument("--environment", choices=("local", "droplet"), required=True)
+    for sub in (preparation, observation):
+        sub.add_argument("--ssh-target", default=HOST, help="Existing SSH user@host for the isolated droplet stack")
+        sub.add_argument("--ssh-port", type=int, default=22)
     args = parser.parse_args()
     try:
         if args.action == "prepare":
@@ -547,7 +567,7 @@ def main():
         elif args.action == "clean":
             clean(args)
         else:
-            state = new_state(args.environment)
+            state = new_state(args.environment, args.ssh_target, args.ssh_port)
             print(state_directory(state) / "state.json", flush=True)
             preflight(state)
         return 0

@@ -48,14 +48,20 @@ python3 scripts/loadtest.py run --state <droplet-state-fil> --profile full
 python3 scripts/loadtest.py clean --state <droplet-state-fil>
 ```
 
-Droplet-forberedelsen genbruger præcis det lokale application-image og samme
-applikationscommit. Den kræver den eksisterende SSH-nøgle og kendte host key.
+Droplet-forberedelsen bruger samme applikationscommit og konfiguration som den
+lokale forberedelse. Images bygges til hver værts native arkitektur; ved samme
+arkitektur genbruges det lokale image direkte. Den kræver den eksisterende SSH-nøgle og kendte host key.
 Den afvikler headroom-kontrollen **før** upload eller oprettelse på serveren.
 En afvist forberedelse efterlader kun lokal preflight-evidens. Til selvstændig kontrol:
 
 ```sh
 python3 scripts/loadtest.py preflight --environment droplet
 ```
+
+Hvis den eksisterende SSH-adgang har et andet brugernavn/værtsnavn eller en anden
+port, kan `--ssh-target user@host --ssh-port 2222` angives ved preflight/prepare.
+Host key skal allerede være kendt; HostKeyAlias peger på værtsnavnet, og strict
+host-key-kontrol bevares. API-URL og database kan stadig ikke vælges frit.
 
 Bygning, headroom-observation, databaseoprettelse og monitoring-opstart ligger
 uden for de ca. 20 minutters måling. Fuld belastning køres manuelt.
@@ -178,14 +184,20 @@ logger. De indeholder ikke klientens netværk, forbindelse eller SSH-overhead;
 transportfejl uden serversvar ses kun på klienten. Grafanas 5xx-kort tæller ikke
 4xx eller fejl i JSON/forretningskontrol. GET / indeholder healthchecks.
 Percentiler må ikke gennemsnitsberegnes mellem endpoints eller perioder.
+Det aktuelle classic histogram har sidste endelige bucket ved 10s. Ligger en
+percentil i +Inf-bucket, returnerer histogram_quantile grænsen 10s; det er ikke en
+bevist maksimal svartid. De rå bucket-rater gemmes sammen med query-resultaterne.
 
 Miljørapporten registrerer commit, source-hash, image-ID'er, CPU/RAM, arkitektur,
-Docker-version og emulering. Samme linux/amd64-image på en ARM-Mac bruger emulering;
-de to værter giver derfor ikke en ren sammenligning af hardwarekapacitet.
+Docker-version og emulering. Runneren vælger native ARM64 på Mac og native AMD64
+på en x86-droplet. Den første emulerede AMD64-kørsel blev OOM-stoppet ved seks VU'er
+under den aftalte RAM-grænse og gemmes som separat fejlforsøg. Værterne giver
+fortsat ikke en ren sammenligning af hardwarekapacitet.
 Containerressourcer, host-RAM/CPU, order states og ufuldstændige journeys bruges
 til at finde mulige flaskehalse. Årsager kræver evidens og beskrives ellers som hypoteser.
 
 Kilder: [k6 ramping VUs](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-vus/),
 [k6 HTTP-målinger](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/),
 [lukkede workloads](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/),
+[Prometheus histogram_quantile](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile),
 [MTOGO monitoring](monitoring.md).

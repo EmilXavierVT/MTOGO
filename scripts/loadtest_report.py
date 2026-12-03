@@ -129,6 +129,7 @@ def summarize(samples, end, profile):
             "http_duration": "api_latency_ms in the raw samples excludes connection setup; api_wall_ms is the report latency.",
             "model": "Closed workload: 1000 virtual journeys use 1000 customers, 1000 couriers and 10 owners. Slow responses reduce throughput. Failed mutations quarantine a lane to observation reads without retrying writes.",
             "warnings": ["Histogram percentiles are server-side estimates; do not average percentiles.",
+                         "Classic histograms cannot resolve quantiles beyond their largest finite bucket; inspect the saved bucket rates.",
                          "Grafana 5m rates overlap load levels except the last five minutes of the final hold.",
                          "The first rolling window can include setup/healthcheck traffic absent from client measurements.",
                          "New counter series lack a pre-increment sample; initial requests can be absent from rate estimates.",
