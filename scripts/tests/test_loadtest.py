@@ -163,6 +163,7 @@ class IsolationTests(unittest.TestCase):
         for change in ({"application_sha256": "changed"}, {"workload_sha256": "changed"}, {"dirty": True}):
             self.assertFalse(loadtest.same_test_source(source, {**docs_only, **change}))
         self.assertFalse(loadtest.same_test_source({"commit": "legacy"}, docs_only))
+        self.assertFalse(loadtest.same_test_source({**source, "dirty": True}, docs_only))
 
     def test_ssh_settings_keep_strict_host_keys_and_reject_option_injection(self):
         state = {**self.state, "ssh_target": "root@128.199.42.25", "ssh_port": 2222}

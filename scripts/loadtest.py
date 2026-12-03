@@ -98,7 +98,7 @@ def source_info():
 
 
 def same_test_source(expected, current):
-    return not current["dirty"] and all(expected.get(key) and expected.get(key) == current.get(key)
+    return not expected.get("dirty", True) and not current["dirty"] and all(expected.get(key) and expected.get(key) == current.get(key)
                for key in ("application_sha256", "workload_sha256"))
 
 
