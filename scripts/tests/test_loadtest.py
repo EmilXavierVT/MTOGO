@@ -155,6 +155,15 @@ class IsolationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             loadtest.native_platform("unknown")
 
+    def test_evidence_only_commits_allow_reuse_but_code_drift_does_not(self):
+        source = {"commit": "old", "tree_sha256": "old-tree", "application_sha256": "app",
+                  "workload_sha256": "workload", "dirty": False}
+        docs_only = {**source, "commit": "report-commit", "tree_sha256": "new-tree"}
+        self.assertTrue(loadtest.same_test_source(source, docs_only))
+        for change in ({"application_sha256": "changed"}, {"workload_sha256": "changed"}, {"dirty": True}):
+            self.assertFalse(loadtest.same_test_source(source, {**docs_only, **change}))
+        self.assertFalse(loadtest.same_test_source({"commit": "legacy"}, docs_only))
+
     def test_ssh_settings_keep_strict_host_keys_and_reject_option_injection(self):
         state = {**self.state, "ssh_target": "root@128.199.42.25", "ssh_port": 2222}
         validate_state(state)

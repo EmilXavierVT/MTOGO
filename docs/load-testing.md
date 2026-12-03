@@ -53,6 +53,8 @@ python3 scripts/loadtest.py clean --state <droplet-state-fil>
 Droplet-forberedelsen bruger samme applikationscommit og konfiguration som den
 lokale forberedelse. Images bygges til hver værts native arkitektur; ved samme
 arkitektur genbruges det lokale image direkte. Den kræver den eksisterende SSH-nøgle og kendte host key.
+Applikations- og workload-fingerprints skal være identiske; efterfølgende commits
+med kun rapport/billeder forhindrer ikke genbrug af den målte applikationsversion.
 Den afvikler headroom-kontrollen **før** upload eller oprettelse på serveren.
 En afvist forberedelse efterlader kun lokal preflight-evidens. Til selvstændig kontrol:
 

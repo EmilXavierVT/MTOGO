@@ -80,14 +80,26 @@ def save_state(state):
 
 def source_info():
     files = command(["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard", "-z"]).split("\0")
-    digest = hashlib.sha256()
+    digest, application, workload = hashlib.sha256(), hashlib.sha256(), hashlib.sha256()
     for name in sorted(set(filter(None, files))):
         path = ROOT / name
         if path.is_file():
-            digest.update(name.encode() + b"\0" + path.read_bytes())
+            content = name.encode() + b"\0" + path.read_bytes()
+            digest.update(content)
+            if name in {"Dockerfile", "pom.xml", "checkstyle.xml"} or name.startswith("src/"):
+                application.update(content)
+            if name.startswith("loadtest/") or name in {"compose.loadtest.yaml", "scripts/loadtest.py",
+                    "scripts/loadtest_support.py", "scripts/loadtest_report.py"}:
+                workload.update(content)
     return {"commit": command(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
             "tree_sha256": digest.hexdigest(),
+            "application_sha256": application.hexdigest(), "workload_sha256": workload.hexdigest(),
             "dirty": bool(command(["git", "-C", str(ROOT), "status", "--porcelain"]))}
+
+
+def same_test_source(expected, current):
+    return not current["dirty"] and all(expected.get(key) and expected.get(key) == current.get(key)
+               for key in ("application_sha256", "workload_sha256"))
 
 
 def new_state(environment, ssh_target=HOST, ssh_port=22):
@@ -234,8 +246,10 @@ def prepare(args):
     print("Private run state: " + str(directory / "state.json"), flush=True)
     previous = load_state(args.image_state) if args.image_state else None
     if previous:
-        if previous["environment"] != "local" or previous["source"] != state["source"]:
+        if previous["environment"] != "local" or not same_test_source(previous["source"], state["source"]):
             raise ValueError("Reuse requires the same application source and a local preparation")
+        state["preparation_checkout"] = state["source"]
+        state["source"] = previous["source"]
     elif state["environment"] == "droplet":
         raise ValueError("Prepare local first; droplet requires --image-state to use the same application commit")
     # Do this before creating any remote directory, image, container or test data.
@@ -353,6 +367,7 @@ def runtime_environment(state):
     generator = json.loads(command(["docker", "image", "inspect", K6_IMAGE]))[0]
     services = owned(state)
     return {"environment": state["environment"], "run_id": state["run_id"], "source": state["source"],
+            "preparation_checkout": state.get("preparation_checkout", state["source"]),
             "application_image": {"id": image["Id"], "repo_digests": image.get("RepoDigests"),
                                   "architecture": image["Architecture"], "os": image["Os"]},
             "docker_host": {k: info.get(k) for k in ("Architecture", "NCPU", "MemTotal", "ServerVersion", "OperatingSystem")},
@@ -423,7 +438,7 @@ def run(args):
     directory = state_directory(state)
     if (directory / "run.json").exists():
         raise ValueError("This dataset already has a measured run; prepare a fresh dataset for each profile")
-    if args.profile == "full" and (source_info() != state["source"] or state["source"]["dirty"]):
+    if args.profile == "full" and not same_test_source(state["source"], source_info()):
         raise ValueError("Full measurements require a clean committed source matching the built image")
     owned(state)
     preflight(state, "preflight-run.json")
