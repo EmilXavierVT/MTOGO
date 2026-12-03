@@ -119,8 +119,9 @@ class RestaurantIntegrationTest {
     }
 
     @Test
-    void requestsWithoutValidTokenGive401() throws Exception {
-        json(401, request("GET", RESTAURANTS, null, null));
+    void guestsCanBrowseAndInvalidTokensGive401() throws Exception {
+        json(200, request("GET", RESTAURANTS, null, null));
+        json(200, request("GET", menusPath(fixtures.restaurant()), null, null));
         json(401, request("GET", menusPath(fixtures.restaurant()), "invalid-token", null));
     }
 

@@ -54,6 +54,7 @@ public class SecurityController implements ISecurityController {
     public void authenticate(Context ctx) {
         if (isPublic(ctx)) return;
         String header = ctx.header("Authorization");
+        if (header == null && allowsGuest(ctx)) return;
         if (header == null || !header.matches("Bearer [^\\s]+")) throw new ApiException(401, "Bearer token required");
         ctx.attribute("user", authenticateToken(header.substring(7)));
     }
@@ -66,6 +67,16 @@ public class SecurityController implements ISecurityController {
             if (user == null) throw new IllegalArgumentException();
             return view(user);
         } catch (Exception e) { throw new ApiException(401, "Invalid or expired token"); }
+    }
+
+    private boolean allowsGuest(Context ctx) {
+        String route = ctx.matchedPath();
+        return switch (ctx.method()) {
+            case GET -> java.util.Set.of("/api/restaurants", "/api/restaurants/{restaurantId}/menus",
+                    "/api/customer/addresses").contains(route);
+            case POST -> route.equals("/api/customer/orders");
+            default -> false;
+        };
     }
 
     private boolean isPublic(Context ctx) {

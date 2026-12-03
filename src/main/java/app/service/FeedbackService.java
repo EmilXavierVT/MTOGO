@@ -63,7 +63,7 @@ public final class FeedbackService {
 
     private void requireAccess(CurrentUser customer, Order order) {
         if (order == null) throw new ApiException(404, "Order not found");
-        Ownership.requireCustomer(customer, order.getCustomer().getId());
+        Ownership.requireCustomer(customer, order.getCustomer() == null ? null : order.getCustomer().getId());
         flags.requireEnabled(FeatureCatalog.CUSTOMER_FEEDBACK);
     }
 

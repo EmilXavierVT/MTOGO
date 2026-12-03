@@ -2,7 +2,7 @@
 
 [Backend #116](https://github.com/EmilXavierVT/MTOGO/issues/116) supplies the address
 contract for [frontend #22](https://github.com/EmilXavierVT/MTOGO-Front/issues/22).
-All endpoints below require the customer's bearer token and return `Cache-Control: no-store`.
+Guests can search and check out without an Authorization header. Responses return `Cache-Control: no-store`.
 
 ## Search and selection
 

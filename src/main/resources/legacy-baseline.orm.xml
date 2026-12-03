@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm" version="3.1">
+    <!-- The pre-Flyway schema predates the V3 order email snapshot. -->
+    <entity class="app.entities.orderFlow.Order">
+        <attributes>
+            <transient name="customerEmail"/>
+        </attributes>
+    </entity>
+</entity-mappings>

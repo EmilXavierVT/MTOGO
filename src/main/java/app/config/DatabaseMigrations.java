@@ -38,7 +38,7 @@ public final class DatabaseMigrations {
     public static void baselineExisting(Properties database) {
         requireKnownExistingSchema(database);
         // Validate mappings without generating DDL before recording the operator's baseline.
-        try (EntityManagerFactory validated = HibernateEmfBuilder.build(validationProperties(database))) {
+        try (EntityManagerFactory validated = HibernateEmfBuilder.build(validationProperties(database), true)) {
             configuration(database).load().baseline();
         }
     }

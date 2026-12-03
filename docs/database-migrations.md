@@ -19,6 +19,7 @@ The initial chain is:
 | --- | --- | --- |
 | V1 — initial schema | Creates the nine application tables, columns, keys and checks | Represented by an explicit BASELINE history row |
 | V2 — legacy delivery constraints | Records the same reconciliation as a normal migration | Updates legacy status checks, permits an unknown completion time at claim, and removes obsolete courier uniqueness |
+| V3 — guest checkout | Makes orders.customer_id nullable and adds nullable customer_email | Keeps existing foreign keys and historical rows |
 
 One delivery per order remains enforced. A courier may have multiple completed deliveries;
 the service still enforces only one active delivery per courier under its existing locks.
@@ -55,7 +56,7 @@ executing V1 or modifying existing application rows. It refuses empty, unrelated
 and already tracked schemas. Earlier installations missing other mapped columns require
 investigation before enrollment.
 
-The next normal application startup applies V2 automatically. For a first cutover where
+The next normal application startup applies V2 and V3 automatically. For a first cutover where
 the old running image has no migration class, the operator can copy the verified
 migration-capable JAR/dependencies into a temporary maintenance directory and run the
 same command with that classpath. Keep the existing API running during this baseline

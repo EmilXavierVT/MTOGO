@@ -20,11 +20,9 @@ import jakarta.persistence.EntityManagerFactory;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.HashSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 
@@ -50,18 +48,15 @@ public class OrderService {
     }
 
     public Order checkout(SecurityController.CurrentUser user, OrderController.CheckoutRequest request){
-        requireCustomer(user);
-        validateRequest(request);
+        if (user != null) requireCustomer(user);
+        CheckoutValidator.validate(request, user == null);
         // Resolve before opening a transaction or taking product locks.
         String deliveryAddress = request.addressId() == null
                 ? addresses.verifyText(request.address()) : addresses.verifyId(request.addressId());
 
         // Any exception rolls back the order and every order line.
         return emf.callInTransaction(em -> {
-            User customer = em.find(User.class, user.id());
-            if (customer == null || customer.getRole() != Role.CUSTOMER) {
-                throw new ApiException(403, "Customer account not found or no longer a customer");
-            }
+            User customer = checkoutCustomer(em, user);
             Restaurant restaurant = em.find(Restaurant.class, request.restaurantId());
             if (restaurant == null) {
                 throw new ApiException(404, "Restaurant not found");
@@ -225,49 +220,15 @@ public class OrderService {
         return products;
     }
 
-    private static void validateRequest(OrderController.CheckoutRequest request) {
-        if (request == null || request.restaurantId() == null) {
-            throw new ApiException(400, "Restaurant ID is required");
+    private static User checkoutCustomer(EntityManager em, SecurityController.CurrentUser user) {
+        if (user == null) return null;
+        User customer = em.find(User.class, user.id());
+        if (customer == null || customer.getRole() != Role.CUSTOMER) {
+            throw new ApiException(403, "Customer account not found or no longer a customer");
         }
-        if (request.products() == null || request.products().isEmpty()) {
-            throw new ApiException(400, "Cart must contain at least one product");
-        }
-        if (request.simulatedPaymentResult() == null) {
-            throw new ApiException(400, "simulatedPaymentResult must be APPROVED or DECLINED");
-        }
-        validateItems(request.products());
-        validateContactDetails(request);
-        validateAcceptedTotal(request.acceptedTotal());
+        return customer;
     }
 
-    private static void validateItems(java.util.List<OrderController.OrderItemRequest> items) {
-        Set<UUID> productIds = new HashSet<>();
-        for (OrderController.OrderItemRequest item : items) {
-            if (item == null || item.productId() == null) {
-                throw new ApiException(400, "Each item must have a product ID");
-            }
-            if (item.quantity() <= 0) {
-                throw new ApiException(400, "Quantity must be positive");
-            }
-            if (!productIds.add(item.productId())) {
-                throw new ApiException(400, "Duplicate product IDs are not allowed");
-            }
-        }
-    }
-
-    private static void validateContactDetails(OrderController.CheckoutRequest request) {
-        if (request.name() == null || request.name().isBlank()
-                || request.phone() == null || request.phone().isBlank()) {
-            throw new ApiException(400, "Name and phone are required");
-        }
-    }
-
-    private static void validateAcceptedTotal(BigDecimal acceptedTotal) {
-        if (acceptedTotal == null || acceptedTotal.signum() < 0
-                || acceptedTotal.stripTrailingZeros().scale() > 2) {
-            throw new ApiException(400, "Accepted total must be a non-negative amount in whole øre");
-        }
-    }
     private Order buildOrder(
             User customer,
             Restaurant restaurant,
@@ -284,6 +245,7 @@ public class OrderService {
 
         // Kundeoplysninger ved bestillingen
         order.setCustomerName(request.name());
+        order.setCustomerEmail(customer != null && request.email() == null ? customer.getEmail() : request.email());
         order.setCustomerPhone(request.phone());
         order.setDeliveryAddress(deliveryAddress);
 

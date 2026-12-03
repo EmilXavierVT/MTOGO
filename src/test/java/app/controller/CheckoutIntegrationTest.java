@@ -166,7 +166,7 @@ class CheckoutIntegrationTest {
         assertFalse(streets.at("/0/selectable").asBoolean());
         assertEquals(0, json(200, request("GET", "/api/customer/addresses?q=", customer, null)).size());
         json(400, request("GET", "/api/customer/addresses?q=" + "a".repeat(74), customer, null));
-        json(401, request("GET", "/api/customer/addresses?q=Bjertvej", null, null));
+        json(200, request("GET", "/api/customer/addresses?q=Bjertvej", null, null));
         json(403, request("GET", "/api/customer/addresses?q=Bjertvej", login("courier@example.test"), null));
     }
 
@@ -197,6 +197,11 @@ class CheckoutIntegrationTest {
     void confirmationReloadUsesSavedOrderAndNeverCreatesAnotherOrder() throws Exception {
         String token = login("customer@example.test");
         JsonNode created = json(201, request("POST", ORDERS, token, checkout("100.00", "APPROVED")));
+        try (var em = emf.createEntityManager()) {
+            Order order = em.find(Order.class, UUID.fromString(created.get("id").asText()));
+            assertEquals(fixtures.accounts().get(Role.CUSTOMER), order.getCustomer().getId());
+            assertEquals("customer@example.test", order.getCustomerEmail());
+        }
         assertEquals("PENDING", created.get("status").asText());
         assertEquals("Checkout restaurant", created.at("/restaurant/name").asText());
         assertEquals("Customer at checkout", created.get("customerName").asText());
@@ -281,7 +286,8 @@ class CheckoutIntegrationTest {
 
     @Test
     void missingOrInvalidAuthenticationIsRejected() throws Exception {
-        json(401, request("POST", ORDERS, null, checkout("100.00", "APPROVED")));
+        json(400, request("POST", ORDERS, null, checkout("100.00", "APPROVED")));
+        json(401, request("POST", ORDERS, "invalid-token", checkout("100.00", "APPROVED")));
         json(401, request("GET", ORDERS + "/" + UUID.randomUUID(), "invalid-token", null));
     }
 
@@ -475,6 +481,38 @@ class CheckoutIntegrationTest {
 
     private JsonNode customerOrder(String token, String orderId) throws Exception {
         return json(200, request("GET", ORDERS + "/" + orderId, token, null));
+    }
+
+    @Test
+    void guestOrderStoresSnapshotAndStaysOutsideMatchingAccount() throws Exception {
+        var body = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(checkout("100.00", "APPROVED"));
+        String email = "customer@example.test";
+        body.put("email", email);
+        for (String field : List.of("name", "phone", "address", "email")) {
+            var incomplete = body.deepCopy();
+            incomplete.remove(field);
+            json(400, request("POST", ORDERS, null, incomplete.toString()));
+        }
+        for (String field : List.of("phone", "email")) {
+            var invalid = body.deepCopy().put(field, "invalid");
+            json(400, request("POST", ORDERS, null, invalid.toString()));
+        }
+        var confirmation = json(201, request("POST", ORDERS, null, body.toString()));
+        UUID id = UUID.fromString(confirmation.get("id").asText());
+        try (var em = emf.createEntityManager()) {
+            var order = em.find(Order.class, id);
+            org.junit.jupiter.api.Assertions.assertNull(order.getCustomer());
+            assertEquals(email, order.getCustomerEmail());
+            assertEquals(body.get("name").asText(), order.getCustomerName());
+            assertEquals(body.get("phone").asText(), order.getCustomerPhone());
+            assertEquals(AddressRegistryStub.LABEL, order.getDeliveryAddress());
+        }
+        String token = login(email);
+        assertEquals(0, json(200, request("GET", ORDERS, token, null)).size());
+        json(404, request("GET", ORDERS + "/" + id, token, null));
+        json(403, request("GET", ORDERS + "/" + id + "/feedback", token, null));
+        json(200, request("POST", "/api/owner/orders/" + id + "/accept",
+                login("restaurant_owner@example.test"), null));
     }
 
     private String checkout(String total, String paymentResult) throws Exception {

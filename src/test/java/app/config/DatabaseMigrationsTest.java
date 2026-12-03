@@ -87,8 +87,8 @@ class DatabaseMigrationsTest {
         emf = HibernateConfig.createMigratedFactory(database);
         populate();
         acceptedOrder();
-        assertEquals("1,2", scalar("select string_agg(version, ',' order by installed_rank) from flyway_schema_history"));
-        assertEquals("2", scalar("select count(*) from flyway_schema_history where success and checksum is not null"));
+        assertEquals("1,2,3", scalar("select string_agg(version, ',' order by installed_rank) from flyway_schema_history"));
+        assertEquals("3", scalar("select count(*) from flyway_schema_history where success and checksum is not null"));
         String records = records();
         String history = history();
         emf.close();
@@ -101,7 +101,7 @@ class DatabaseMigrationsTest {
     @Test
     void explicitlyBaselinedLegacySchemaUpgradesWithoutRewritingHistoryAndSupportsRepeatDeliveries() throws Exception {
         installLegacySchema();
-        emf = HibernateEmfBuilder.build(DatabaseMigrations.validationProperties(database));
+        emf = HibernateEmfBuilder.build(DatabaseMigrations.validationProperties(database), true);
         populate();
         UUID historicalOrder = acceptedOrder();
         emf.runInTransaction(em -> {
@@ -119,10 +119,11 @@ class DatabaseMigrationsTest {
         assertNull(scalar("select to_regclass('public.flyway_schema_history')::text"));
 
         DatabaseMigrations.baselineExisting(database);
-        assertEquals(1, DatabaseMigrations.migrate(database).migrationsExecuted);
+        assertEquals(2, DatabaseMigrations.migrate(database).migrationsExecuted);
 
         assertEquals(records, records());
-        assertEquals("BASELINE,SQL", scalar("select string_agg(type, ',' order by installed_rank) from flyway_schema_history"));
+        assertNull(scalar("select customer_email from orders"));
+        assertEquals("BASELINE,SQL,SQL", scalar("select string_agg(type, ',' order by installed_rank) from flyway_schema_history"));
         assertEquals("YES", scalar("select is_nullable from information_schema.columns where table_schema='public' "
                 + "and table_name='deliveries' and column_name='deliverytime'"));
         assertEquals("0", scalar("select count(*) from pg_constraint where conrelid='public.deliveries'::regclass "
@@ -177,7 +178,7 @@ class DatabaseMigrationsTest {
         String history = history();
         Path changed = temporary.resolve("V2__align_legacy_delivery_constraints.sql");
         Files.writeString(changed, Files.readString(changed) + "\nSELECT 42;\n");
-        Files.writeString(temporary.resolve("V3__must_not_run.sql"), "create table must_not_run (id integer);");
+        Files.writeString(temporary.resolve("V4__must_not_run.sql"), "create table must_not_run (id integer);");
         assertThrows(FlywayException.class, flyway::migrate);
         assertNull(scalar("select to_regclass('public.must_not_run')::text"));
         assertEquals(history, history());
@@ -189,7 +190,7 @@ class DatabaseMigrationsTest {
         var flyway = DatabaseMigrations.configuration(database).locations("filesystem:" + temporary).load();
         flyway.migrate();
         String history = history();
-        Files.writeString(temporary.resolve("V3__fails_atomically.sql"), """
+        Files.writeString(temporary.resolve("V4__fails_atomically.sql"), """
                 create table must_rollback (id integer);
                 alter table deliveries alter column nonexistent_column drop not null;
                 """);
@@ -282,7 +283,7 @@ class DatabaseMigrationsTest {
     private String records() throws Exception {
         StringBuilder saved = new StringBuilder();
         for (String table : List.of("users", "restaurants", "orders", "deliveries")) {
-            saved.append(scalar("select coalesce(jsonb_agg(to_jsonb(t) order by t.id)::text,'[]') from " + table + " t"));
+            saved.append(scalar("select coalesce(jsonb_agg((to_jsonb(t) - 'customer_email') order by t.id)::text,'[]') from " + table + " t"));
         }
         return saved.toString();
     }

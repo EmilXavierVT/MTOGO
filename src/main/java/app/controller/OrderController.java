@@ -23,12 +23,13 @@ public class OrderController {
             String phone,
             String address,
             String addressId,
+            String email,
             BigDecimal acceptedTotal,
             PaymentResult simulatedPaymentResult
     ) {
         public CheckoutRequest(UUID restaurantId, List<OrderItemRequest> products, String name, String phone,
                                String address, BigDecimal acceptedTotal, PaymentResult simulatedPaymentResult) {
-            this(restaurantId, products, name, phone, address, null, acceptedTotal, simulatedPaymentResult);
+            this(restaurantId, products, name, phone, address, null, null, acceptedTotal, simulatedPaymentResult);
         }
     }
     public record RestaurantResponse(UUID id, String name, String address, String nameEn) {}

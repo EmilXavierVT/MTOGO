@@ -15,12 +15,17 @@ final class HibernateEmfBuilder {
     private HibernateEmfBuilder() {}
 
     static EntityManagerFactory build(Properties props) {
+        return build(props, false);
+    }
+
+    static EntityManagerFactory build(Properties props, boolean legacyBaseline) {
         try {
             Configuration configuration = new Configuration();
             configuration.setProperties(props);
 
             // Register entities to make Hibernate aware
             EntityRegistry.registerEntities(configuration);
+            if (legacyBaseline) configuration.addResource("legacy-baseline.orm.xml");
 
             ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder()
                     .applySettings(configuration.getProperties())

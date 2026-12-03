@@ -40,6 +40,9 @@ public class Order {
     @Column(name = "customer_name", nullable = false)
     private String customerName;
 
+    @Column(name = "customer_email")
+    private String customerEmail;
+
     @Column(name = "customer_phone", nullable = false)
     private String customerPhone;
 
@@ -60,8 +63,8 @@ public class Order {
     @Column(name = "refunded_at")
     private LocalDateTime refundedAt;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
     private User customer;
 
     @ManyToOne(optional = false)

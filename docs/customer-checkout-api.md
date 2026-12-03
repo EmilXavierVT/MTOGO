@@ -1,6 +1,6 @@
 # Kundens checkout og ordrebekræftelse
 
-B18 / [issue #52](https://github.com/EmilXavierVT/MTOGO/issues/52). Frontend starter checkout fra kurven og viser efter succes `/customer/orders/{orderId}`. Alle nedenstående API-kald kræver kundens bearer-token.
+B18 / [issue #52](https://github.com/EmilXavierVT/MTOGO/issues/52). Gæster udelader Authorization-headeren ved checkout og viser bekræftelsen fra 201-svaret direkte. En indlogget kunde sender sit CUSTOMER-token og kan genindlæse ordren fra sin historik.
 
 Webappen bruger sin eksisterende samme-origin `/api`-proxy til backend. Branchens appkonfiguration følger den aktuelle CORS-konfiguration fra `main`. Integrationstestene sender en realistisk `Origin`-header gennem login og checkout.
 
@@ -14,11 +14,14 @@ Webappen bruger sin eksisterende samme-origin `/api`-proxy til backend. Branchen
   "products": [{ "productId": "rettens UUID", "quantity": 2 }],
   "name": "Kundens navn",
   "phone": "12345678",
+  "email": "kunde@example.com",
   "addressId": "verificeret adresse-UUID fra adresseopslaget",
   "acceptedTotal": 100.00,
   "simulatedPaymentResult": "APPROVED"
 }
 ```
+
+Gæster skal sende navn, e-mail, telefon og leveringsadresse. For indloggede kunder bruges kontoens e-mail, hvis feltet udelades.
 
 Priser og accepteret total er DKK inklusive moms. Frontend summerer i hele øre. Backend kontrollerer fortsat restaurant, antal, tilgængelighed og aktuelle priser før den lokale betalingssimulation.
 
