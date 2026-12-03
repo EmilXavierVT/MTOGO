@@ -1,0 +1,17 @@
+{
+  "captured_utc": "2026-12-03T12:34:26.961072+00:00",
+  "observed_pool_timeouts": [
+    "org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 20096ms (total=10, active=10, idle=0, waiting=236)] [n/a]",
+    "Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 20096ms (total=10, active=10, idle=0, waiting=236)",
+    "WARN: HikariPool-1 - Connection is not available, request timed out after 20097ms (total=10, active=10, idle=0, waiting=236)",
+    "org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 20097ms (total=10, active=10, idle=0, waiting=236)] [n/a]",
+    "Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 20097ms (total=10, active=10, idle=0, waiting=236)",
+    "WARN: HikariPool-1 - Connection is not available, request timed out after 20103ms (total=10, active=10, idle=0, waiting=236)",
+    "org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 20103ms (total=10, active=10, idle=0, waiting=236)] [n/a]",
+    "Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 20103ms (total=10, active=10, idle=0, waiting=236)"
+  ],
+  "frames": [
+    "at app.security.SecurityDao.getVerifiedUser(SecurityDao.java:18)",
+    "at app.security.SecurityController.login(SecurityController.java:34)"
+  ]
+}

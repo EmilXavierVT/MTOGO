@@ -1,0 +1,913 @@
+[
+  {
+    "phase": "hold_1",
+    "from_utc": "2026-12-03T12:01:25.080Z",
+    "to_utc": "2026-12-03T12:06:25.080Z",
+    "responses": {
+      "up": {
+        "query": "up{job=\"mtogo-backend\"}",
+        "response": {
+          "status": "success",
+          "data": {
+            "resultType": "vector",
+            "result": [
+              {
+                "metric": {
+                  "__name__": "up",
+                  "instance": "host.docker.internal:19464",
+                  "job": "mtogo-backend"
+                },
+                "value": [
+                  1796299585.08,
+                  "1"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "rps": {
+        "query": "sum by (route,method) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\"}[5m]))",
+        "response": {
+          "status": "success",
+          "data": {
+            "resultType": "vector",
+            "result": [
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.13346704273504273"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/addresses"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants/{restaurantId}/menus"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/auth/login"
+                },
+                "value": [
+                  1796299585.08,
+                  "0"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/delivery/active"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.06418760000000001"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/orders/available"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03565977777777778"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders/{orderId}"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.06418760000000001"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/owner/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/delivered"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/pickup"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/ready"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status_rps": {
+        "query": "sum by (route,method,status) (rate(mtogo_http_request_duration_seconds_count{job=\"mtogo-backend\"}[5m]))",
+        "response": {
+          "status": "success",
+          "data": {
+            "resultType": "vector",
+            "result": [
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.13346704273504273"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/addresses",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants/{restaurantId}/menus",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/auth/login",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/customer/orders",
+                  "status": "201"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03544828282828283"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/delivery/active",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/delivery/active",
+                  "status": "204"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/orders/available",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03565977777777778"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders/{orderId}",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.06418760000000001"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/owner/orders",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/accept",
+                  "status": "201"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/delivered",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/pickup",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/accept",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/ready",
+                  "status": "200"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.032093800000000006"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "p50_seconds": {
+        "query": "histogram_quantile(0.5,sum by (le,route,method) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\"}[5m])))",
+        "response": {
+          "status": "success",
+          "data": {
+            "resultType": "vector",
+            "result": [
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/addresses"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.010669766444998778"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/auth/login"
+                },
+                "value": [
+                  1796299585.08,
+                  "NaN"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/orders/available"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.0083718806705"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/pickup"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.015484213943281241"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.0025675675675675682"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants/{restaurantId}/menus"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.01305813870416565"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/delivery/active"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.009459475871536343"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders/{orderId}"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.008836939035181818"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/owner/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.009720632938699998"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.014301582346749997"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/ready"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.011986577080417378"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.01783488322249939"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.01783488322249939"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.010735443128999995"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.0169761867600625"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/delivered"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.01400689780110706"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "p95_seconds": {
+        "query": "histogram_quantile(0.95,sum by (le,route,method) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\"}[5m])))",
+        "response": {
+          "status": "success",
+          "data": {
+            "resultType": "vector",
+            "result": [
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.004878378378378379"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/addresses"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024772556245497675"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.02488627812274884"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants/{restaurantId}/menus"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.02481046353791473"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/delivered"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.023900689780110704"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/ready"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.023698657708041738"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/auth/login"
+                },
+                "value": [
+                  1796299585.08,
+                  "NaN"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/delivery/active"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.02406855326974245"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024923006458824993"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/orders/available"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024769019376474983"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders/{orderId}"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.022942341667189076"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.02488627812274884"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.02489734194509999"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/owner/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.023405646137043403"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024942254844118744"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/pickup"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024048421394328126"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "p99_seconds": {
+        "query": "histogram_quantile(0.99,sum by (le,route,method) (rate(mtogo_http_request_duration_seconds_bucket{job=\"mtogo-backend\"}[5m])))",
+        "response": {
+          "status": "success",
+          "data": {
+            "resultType": "vector",
+            "result": [
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.21790620000000005"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.44651033333333345"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/ready"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.02473973154160835"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/orders/available"
+                },
+                "value": [
+                  1796299585.08,
+                  "2.1790620000000005"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/orders/{orderId}"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024588468333437818"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.4415103333333331"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/restaurants/{restaurantId}/menus"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.4415103333333331"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/owner/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.02468112922740868"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/delivered"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024780137956022144"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/owner/orders/{orderId}/accept"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.0893020666666667"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.08100000000000007"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/auth/login"
+                },
+                "value": [
+                  1796299585.08,
+                  "NaN"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/customer/orders"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.21490619999999988"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "POST",
+                  "route": "/api/courier/orders/{orderId}/delivery/pickup"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.024809684278865627"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/customer/addresses"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.21490619999999988"
+                ]
+              },
+              {
+                "metric": {
+                  "method": "GET",
+                  "route": "/api/courier/delivery/active"
+                },
+                "value": [
+                  1796299585.08,
+                  "0.03930206666666667"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+]

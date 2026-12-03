@@ -4,7 +4,7 @@ Testen måler API'et med rigtige login-, kunde-, restaurantejer- og budhandlinge
 En virtuel bruger styrer én komplet ordrejourney med sit eget kunde-/bud-par og
 en af ti restaurantejere. Ved 1000 VU'er findes derfor **2010 syntetiske konti**.
 Ordrer gentages og kan overstige 1000. Ingen almindelige driftsdata indgår.
-Scenariet måler den autentificerede ordreflow; gæstecheckout fra #120 er ikke et
+Scenariet måler det autentificerede ordreflow; gæstecheckout fra #120 er ikke et
 selvstændigt belastningsscenarie her.
 
 ## Forudsætninger og gentagelse
@@ -199,6 +199,9 @@ under den aftalte RAM-grænse og gemmes som separat fejlforsøg. Værterne giver
 fortsat ikke en ren sammenligning af hardwarekapacitet.
 Containerressourcer, host-RAM/CPU, order states og ufuldstændige journeys bruges
 til at finde mulige flaskehalse. Årsager kræver evidens og beskrives ellers som hypoteser.
+
+[Målingen fra 3. december 2026](operations/loadtest-2026-12-03.md) indeholder
+resultater, Grafana-billeder, pool-timeouts, audit og den afviste remote-preflight.
 
 Kilder: [k6 ramping VUs](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-vus/),
 [k6 HTTP-målinger](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/),

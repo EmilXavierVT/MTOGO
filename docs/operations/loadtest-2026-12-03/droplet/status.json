@@ -1,0 +1,14 @@
+{
+  "status": "blocked",
+  "source": {
+    "commit": "d02680c287cd50cb5583db0cda23376c73d9bf49",
+    "tree_sha256": "7bb1a076ac4d9338d3b50d77c520220780fdd5c5b7f7b44ab4e7c2bc75bd1d00",
+    "application_sha256": "b97c34e7b4f0343b647d25ad01b79230f9c4a4f62369b9b9f5a7f3817a595998",
+    "workload_sha256": "15e02ab9807c2db090b7e2090c945dfae8745312f5ba5cc68740a3d25d9bc41a",
+    "dirty": false
+  },
+  "ssh_target": "root@128.199.42.25",
+  "ssh_port": 22,
+  "remote_setup_started": false,
+  "reason": "Host observation unavailable: ssh failed (255): ssh: connect to host 128.199.42.25 port 22: Connection refused\n"
+}
