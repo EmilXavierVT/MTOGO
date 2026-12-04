@@ -1,0 +1,78 @@
+{
+  "instrumented-40-cpu05": {
+    "bcrypt": {
+      "threads": 3,
+      "example_frames": [
+        "java.lang.Thread.State: RUNNABLE",
+        "at org.mindrot.jbcrypt.BCrypt.crypt_raw(BCrypt.java:625)",
+        "at org.mindrot.jbcrypt.BCrypt.hashpw(BCrypt.java:684)",
+        "at org.mindrot.jbcrypt.BCrypt.checkpw(BCrypt.java:764)",
+        "at app.services.security.PasswordService.verify(PasswordService.java:12)",
+        "at app.entities.users.User.verifyPassword(User.java:71)",
+        "at app.security.SecurityDao.getVerifiedUser(SecurityDao.java:19)"
+      ]
+    },
+    "pool_wait": {
+      "threads": 31,
+      "example_frames": [
+        "java.lang.Thread.State: TIMED_WAITING (parking)",
+        "at com.zaxxer.hikari.util.ConcurrentBag.borrow(ConcurrentBag.java:148)",
+        "at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:164)",
+        "at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:146)",
+        "at app.security.SecurityDao.getVerifiedUser(SecurityDao.java:18)"
+      ]
+    },
+    "postgres_activity": [
+      {
+        "state": "idle",
+        "wait_event_type": "Client",
+        "wait_event": "ClientRead",
+        "connections": 5
+      }
+    ],
+    "pool_timeout_examples": [
+      "HikariPool-1 - Connection is not available, request timed out after 20006ms (total=10, active=10, idle=0, waiting=9)",
+      "HikariPool-1 - Connection is not available, request timed out after 20000ms (total=10, active=10, idle=0, waiting=0)",
+      "HikariPool-1 - Connection is not available, request timed out after 20327ms (total=10, active=10, idle=0, waiting=1)",
+      "HikariPool-1 - Connection is not available, request timed out after 20104ms (total=10, active=10, idle=0, waiting=2)"
+    ]
+  },
+  "pool-occupied-40-cpu05": {
+    "bcrypt": {
+      "threads": 10,
+      "example_frames": [
+        "java.lang.Thread.State: RUNNABLE",
+        "at org.mindrot.jbcrypt.BCrypt.crypt_raw(BCrypt.java:625)",
+        "at org.mindrot.jbcrypt.BCrypt.hashpw(BCrypt.java:684)",
+        "at org.mindrot.jbcrypt.BCrypt.checkpw(BCrypt.java:764)",
+        "at app.services.security.PasswordService.verify(PasswordService.java:12)",
+        "at app.entities.users.User.verifyPassword(User.java:71)",
+        "at app.security.SecurityDao.getVerifiedUser(SecurityDao.java:19)"
+      ]
+    },
+    "pool_wait": {
+      "threads": 29,
+      "example_frames": [
+        "java.lang.Thread.State: TIMED_WAITING (parking)",
+        "at com.zaxxer.hikari.util.ConcurrentBag.borrow(ConcurrentBag.java:148)",
+        "at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:164)",
+        "at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:146)",
+        "at app.security.SecurityDao.getVerifiedUser(SecurityDao.java:18)"
+      ]
+    },
+    "postgres_activity": [
+      {
+        "state": "idle",
+        "wait_event_type": "Client",
+        "wait_event": "ClientRead",
+        "connections": 10
+      }
+    ],
+    "pool_timeout_examples": [
+      "HikariPool-1 - Connection is not available, request timed out after 20196ms (total=10, active=10, idle=0, waiting=2)",
+      "HikariPool-1 - Connection is not available, request timed out after 20201ms (total=10, active=10, idle=0, waiting=1)",
+      "HikariPool-1 - Connection is not available, request timed out after 20194ms (total=10, active=10, idle=0, waiting=3)",
+      "HikariPool-1 - Connection is not available, request timed out after 20001ms (total=10, active=10, idle=0, waiting=4)"
+    ]
+  }
+}

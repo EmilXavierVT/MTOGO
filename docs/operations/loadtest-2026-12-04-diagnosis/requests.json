@@ -1,0 +1,2900 @@
+{
+  "baseline-200-cpu05": [
+    {
+      "index": 0,
+      "status": 500,
+      "valid": false,
+      "ms": 22967.310291947797
+    },
+    {
+      "index": 1,
+      "status": 500,
+      "valid": false,
+      "ms": 24260.96129207872
+    },
+    {
+      "index": 2,
+      "status": 500,
+      "valid": false,
+      "ms": 20968.09812495485
+    },
+    {
+      "index": 3,
+      "status": 500,
+      "valid": false,
+      "ms": 26159.258499974385
+    },
+    {
+      "index": 4,
+      "status": 500,
+      "valid": false,
+      "ms": 22364.385165972635
+    },
+    {
+      "index": 5,
+      "status": 0,
+      "valid": false,
+      "ms": 30024.109583813697
+    },
+    {
+      "index": 6,
+      "status": 500,
+      "valid": false,
+      "ms": 22268.279167125
+    },
+    {
+      "index": 7,
+      "status": 500,
+      "valid": false,
+      "ms": 28049.28912501782
+    },
+    {
+      "index": 8,
+      "status": 500,
+      "valid": false,
+      "ms": 27663.26891700737
+    },
+    {
+      "index": 9,
+      "status": 500,
+      "valid": false,
+      "ms": 28964.751791907474
+    },
+    {
+      "index": 10,
+      "status": 500,
+      "valid": false,
+      "ms": 26865.16670905985
+    },
+    {
+      "index": 11,
+      "status": 500,
+      "valid": false,
+      "ms": 27156.205666949973
+    },
+    {
+      "index": 12,
+      "status": 500,
+      "valid": false,
+      "ms": 22465.46316705644
+    },
+    {
+      "index": 13,
+      "status": 500,
+      "valid": false,
+      "ms": 22071.727416012436
+    },
+    {
+      "index": 14,
+      "status": 500,
+      "valid": false,
+      "ms": 27557.821792084724
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "valid": true,
+      "ms": 16462.707832921296
+    },
+    {
+      "index": 16,
+      "status": 500,
+      "valid": false,
+      "ms": 25158.453249838203
+    },
+    {
+      "index": 17,
+      "status": 500,
+      "valid": false,
+      "ms": 22866.32024985738
+    },
+    {
+      "index": 18,
+      "status": 500,
+      "valid": false,
+      "ms": 24467.23520802334
+    },
+    {
+      "index": 19,
+      "status": 0,
+      "valid": false,
+      "ms": 30023.11583282426
+    },
+    {
+      "index": 20,
+      "status": 0,
+      "valid": false,
+      "ms": 30018.878750037402
+    },
+    {
+      "index": 21,
+      "status": 500,
+      "valid": false,
+      "ms": 24256.596708204597
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "valid": true,
+      "ms": 11569.598707836121
+    },
+    {
+      "index": 23,
+      "status": 500,
+      "valid": false,
+      "ms": 27156.728458823636
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "valid": true,
+      "ms": 9363.812833093107
+    },
+    {
+      "index": 25,
+      "status": 500,
+      "valid": false,
+      "ms": 29261.28845778294
+    },
+    {
+      "index": 26,
+      "status": 500,
+      "valid": false,
+      "ms": 28146.61774993874
+    },
+    {
+      "index": 27,
+      "status": 500,
+      "valid": false,
+      "ms": 24560.56737480685
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "valid": true,
+      "ms": 18966.99170814827
+    },
+    {
+      "index": 29,
+      "status": 0,
+      "valid": false,
+      "ms": 30008.688292000443
+    },
+    {
+      "index": 30,
+      "status": 200,
+      "valid": true,
+      "ms": 9565.76562486589
+    },
+    {
+      "index": 31,
+      "status": 500,
+      "valid": false,
+      "ms": 21063.097334001213
+    },
+    {
+      "index": 32,
+      "status": 500,
+      "valid": false,
+      "ms": 22751.92829198204
+    },
+    {
+      "index": 33,
+      "status": 500,
+      "valid": false,
+      "ms": 22757.67433294095
+    },
+    {
+      "index": 34,
+      "status": 500,
+      "valid": false,
+      "ms": 23565.067999996245
+    },
+    {
+      "index": 35,
+      "status": 200,
+      "valid": true,
+      "ms": 18458.94645806402
+    },
+    {
+      "index": 36,
+      "status": 500,
+      "valid": false,
+      "ms": 26164.154459023848
+    },
+    {
+      "index": 37,
+      "status": 200,
+      "valid": true,
+      "ms": 16162.982749985531
+    },
+    {
+      "index": 38,
+      "status": 500,
+      "valid": false,
+      "ms": 24766.719999955967
+    },
+    {
+      "index": 39,
+      "status": 500,
+      "valid": false,
+      "ms": 22152.620416833088
+    },
+    {
+      "index": 40,
+      "status": 500,
+      "valid": false,
+      "ms": 22758.133082883433
+    },
+    {
+      "index": 41,
+      "status": 500,
+      "valid": false,
+      "ms": 26564.687832957134
+    },
+    {
+      "index": 42,
+      "status": 500,
+      "valid": false,
+      "ms": 24165.22629209794
+    },
+    {
+      "index": 43,
+      "status": 0,
+      "valid": false,
+      "ms": 30022.93329196982
+    },
+    {
+      "index": 44,
+      "status": 0,
+      "valid": false,
+      "ms": 30018.166582798585
+    },
+    {
+      "index": 45,
+      "status": 200,
+      "valid": true,
+      "ms": 7167.405667016283
+    },
+    {
+      "index": 46,
+      "status": 500,
+      "valid": false,
+      "ms": 25560.422208160162
+    },
+    {
+      "index": 47,
+      "status": 500,
+      "valid": false,
+      "ms": 25965.30179097317
+    },
+    {
+      "index": 48,
+      "status": 500,
+      "valid": false,
+      "ms": 22861.079249996692
+    },
+    {
+      "index": 49,
+      "status": 500,
+      "valid": false,
+      "ms": 27866.95083300583
+    },
+    {
+      "index": 50,
+      "status": 500,
+      "valid": false,
+      "ms": 24261.13066682592
+    },
+    {
+      "index": 51,
+      "status": 500,
+      "valid": false,
+      "ms": 22961.33870817721
+    },
+    {
+      "index": 52,
+      "status": 500,
+      "valid": false,
+      "ms": 25660.87883315049
+    },
+    {
+      "index": 53,
+      "status": 200,
+      "valid": true,
+      "ms": 24170.51758314483
+    },
+    {
+      "index": 54,
+      "status": 500,
+      "valid": false,
+      "ms": 24252.143792109564
+    },
+    {
+      "index": 55,
+      "status": 500,
+      "valid": false,
+      "ms": 25863.056000089273
+    },
+    {
+      "index": 56,
+      "status": 500,
+      "valid": false,
+      "ms": 27265.31008281745
+    },
+    {
+      "index": 57,
+      "status": 500,
+      "valid": false,
+      "ms": 27152.610250050202
+    },
+    {
+      "index": 58,
+      "status": 500,
+      "valid": false,
+      "ms": 29358.362040948123
+    },
+    {
+      "index": 59,
+      "status": 500,
+      "valid": false,
+      "ms": 21062.046708073467
+    },
+    {
+      "index": 60,
+      "status": 500,
+      "valid": false,
+      "ms": 24971.327082952484
+    },
+    {
+      "index": 61,
+      "status": 500,
+      "valid": false,
+      "ms": 26458.092832937837
+    },
+    {
+      "index": 62,
+      "status": 200,
+      "valid": true,
+      "ms": 16561.552708037198
+    },
+    {
+      "index": 63,
+      "status": 500,
+      "valid": false,
+      "ms": 25859.310291940346
+    },
+    {
+      "index": 64,
+      "status": 500,
+      "valid": false,
+      "ms": 22460.17083292827
+    },
+    {
+      "index": 65,
+      "status": 500,
+      "valid": false,
+      "ms": 26753.60095803626
+    },
+    {
+      "index": 66,
+      "status": 200,
+      "valid": true,
+      "ms": 23869.071041001007
+    },
+    {
+      "index": 67,
+      "status": 200,
+      "valid": true,
+      "ms": 26460.28804196976
+    },
+    {
+      "index": 68,
+      "status": 0,
+      "valid": false,
+      "ms": 30018.73470796272
+    },
+    {
+      "index": 69,
+      "status": 500,
+      "valid": false,
+      "ms": 24469.42170802504
+    },
+    {
+      "index": 70,
+      "status": 500,
+      "valid": false,
+      "ms": 27865.791083080694
+    },
+    {
+      "index": 71,
+      "status": 500,
+      "valid": false,
+      "ms": 21663.85395801626
+    },
+    {
+      "index": 72,
+      "status": 500,
+      "valid": false,
+      "ms": 27459.657500032336
+    },
+    {
+      "index": 73,
+      "status": 0,
+      "valid": false,
+      "ms": 30006.252832943574
+    },
+    {
+      "index": 74,
+      "status": 500,
+      "valid": false,
+      "ms": 26757.297500036657
+    },
+    {
+      "index": 75,
+      "status": 200,
+      "valid": true,
+      "ms": 17567.871832987294
+    },
+    {
+      "index": 76,
+      "status": 500,
+      "valid": false,
+      "ms": 20962.116540875286
+    },
+    {
+      "index": 77,
+      "status": 500,
+      "valid": false,
+      "ms": 24966.30208310671
+    },
+    {
+      "index": 78,
+      "status": 500,
+      "valid": false,
+      "ms": 21067.056042142212
+    },
+    {
+      "index": 79,
+      "status": 500,
+      "valid": false,
+      "ms": 28963.576749898493
+    },
+    {
+      "index": 80,
+      "status": 500,
+      "valid": false,
+      "ms": 25862.669665832072
+    },
+    {
+      "index": 81,
+      "status": 500,
+      "valid": false,
+      "ms": 28963.272667024285
+    },
+    {
+      "index": 82,
+      "status": 500,
+      "valid": false,
+      "ms": 25163.992709014565
+    },
+    {
+      "index": 83,
+      "status": 200,
+      "valid": true,
+      "ms": 9263.335958123207
+    },
+    {
+      "index": 84,
+      "status": 500,
+      "valid": false,
+      "ms": 21264.70166584477
+    },
+    {
+      "index": 85,
+      "status": 500,
+      "valid": false,
+      "ms": 27750.052917050198
+    },
+    {
+      "index": 86,
+      "status": 500,
+      "valid": false,
+      "ms": 27451.181542128325
+    },
+    {
+      "index": 87,
+      "status": 500,
+      "valid": false,
+      "ms": 21765.390333952382
+    },
+    {
+      "index": 88,
+      "status": 200,
+      "valid": true,
+      "ms": 23665.018999949098
+    },
+    {
+      "index": 89,
+      "status": 200,
+      "valid": true,
+      "ms": 8951.662875013426
+    },
+    {
+      "index": 90,
+      "status": 200,
+      "valid": true,
+      "ms": 23157.057208940387
+    },
+    {
+      "index": 91,
+      "status": 500,
+      "valid": false,
+      "ms": 21465.997458202764
+    },
+    {
+      "index": 92,
+      "status": 0,
+      "valid": false,
+      "ms": 1065.7919589430094
+    },
+    {
+      "index": 93,
+      "status": 500,
+      "valid": false,
+      "ms": 26660.240249941126
+    },
+    {
+      "index": 94,
+      "status": 500,
+      "valid": false,
+      "ms": 21369.79612498544
+    },
+    {
+      "index": 95,
+      "status": 200,
+      "valid": true,
+      "ms": 14857.052417006344
+    },
+    {
+      "index": 96,
+      "status": 500,
+      "valid": false,
+      "ms": 27455.09025012143
+    },
+    {
+      "index": 97,
+      "status": 200,
+      "valid": true,
+      "ms": 15960.704749915749
+    },
+    {
+      "index": 98,
+      "status": 200,
+      "valid": true,
+      "ms": 16056.137583917007
+    },
+    {
+      "index": 99,
+      "status": 0,
+      "valid": false,
+      "ms": 30016.082499874756
+    },
+    {
+      "index": 100,
+      "status": 500,
+      "valid": false,
+      "ms": 25454.52024997212
+    },
+    {
+      "index": 101,
+      "status": 200,
+      "valid": true,
+      "ms": 7656.799624906853
+    },
+    {
+      "index": 102,
+      "status": 200,
+      "valid": true,
+      "ms": 28563.64508299157
+    },
+    {
+      "index": 103,
+      "status": 500,
+      "valid": false,
+      "ms": 26058.142625028268
+    },
+    {
+      "index": 104,
+      "status": 500,
+      "valid": false,
+      "ms": 22557.468082988635
+    },
+    {
+      "index": 105,
+      "status": 500,
+      "valid": false,
+      "ms": 20870.365042006597
+    },
+    {
+      "index": 106,
+      "status": 0,
+      "valid": false,
+      "ms": 30008.26241611503
+    },
+    {
+      "index": 107,
+      "status": 500,
+      "valid": false,
+      "ms": 28265.71874995716
+    },
+    {
+      "index": 108,
+      "status": 500,
+      "valid": false,
+      "ms": 27761.169125093147
+    },
+    {
+      "index": 109,
+      "status": 200,
+      "valid": true,
+      "ms": 25566.60370901227
+    },
+    {
+      "index": 110,
+      "status": 200,
+      "valid": true,
+      "ms": 27063.548707868904
+    },
+    {
+      "index": 111,
+      "status": 500,
+      "valid": false,
+      "ms": 20958.74191704206
+    },
+    {
+      "index": 112,
+      "status": 500,
+      "valid": false,
+      "ms": 22159.088208107278
+    },
+    {
+      "index": 113,
+      "status": 500,
+      "valid": false,
+      "ms": 23147.914957953617
+    },
+    {
+      "index": 114,
+      "status": 500,
+      "valid": false,
+      "ms": 22563.64162499085
+    },
+    {
+      "index": 115,
+      "status": 500,
+      "valid": false,
+      "ms": 27457.347417017445
+    },
+    {
+      "index": 116,
+      "status": 500,
+      "valid": false,
+      "ms": 27151.527042035013
+    },
+    {
+      "index": 117,
+      "status": 0,
+      "valid": false,
+      "ms": 30015.79791586846
+    },
+    {
+      "index": 118,
+      "status": 500,
+      "valid": false,
+      "ms": 29356.770500075072
+    },
+    {
+      "index": 119,
+      "status": 500,
+      "valid": false,
+      "ms": 20958.579834084958
+    },
+    {
+      "index": 120,
+      "status": 0,
+      "valid": false,
+      "ms": 30016.056083142757
+    },
+    {
+      "index": 121,
+      "status": 500,
+      "valid": false,
+      "ms": 24654.44350009784
+    },
+    {
+      "index": 122,
+      "status": 200,
+      "valid": true,
+      "ms": 18567.10375007242
+    },
+    {
+      "index": 123,
+      "status": 500,
+      "valid": false,
+      "ms": 24161.0268750228
+    },
+    {
+      "index": 124,
+      "status": 500,
+      "valid": false,
+      "ms": 26759.32374992408
+    },
+    {
+      "index": 125,
+      "status": 0,
+      "valid": false,
+      "ms": 30014.515709131956
+    },
+    {
+      "index": 126,
+      "status": 0,
+      "valid": false,
+      "ms": 1076.9237910863012
+    },
+    {
+      "index": 127,
+      "status": 0,
+      "valid": false,
+      "ms": 30016.74091699533
+    },
+    {
+      "index": 128,
+      "status": 200,
+      "valid": true,
+      "ms": 8070.158374961466
+    },
+    {
+      "index": 129,
+      "status": 500,
+      "valid": false,
+      "ms": 21565.188583917916
+    },
+    {
+      "index": 130,
+      "status": 500,
+      "valid": false,
+      "ms": 24969.35616689734
+    },
+    {
+      "index": 131,
+      "status": 0,
+      "valid": false,
+      "ms": 30010.87620900944
+    },
+    {
+      "index": 132,
+      "status": 500,
+      "valid": false,
+      "ms": 28965.307583101094
+    },
+    {
+      "index": 133,
+      "status": 500,
+      "valid": false,
+      "ms": 25166.770666837692
+    },
+    {
+      "index": 134,
+      "status": 500,
+      "valid": false,
+      "ms": 26569.817499956116
+    },
+    {
+      "index": 135,
+      "status": 0,
+      "valid": false,
+      "ms": 30017.07458286546
+    },
+    {
+      "index": 136,
+      "status": 500,
+      "valid": false,
+      "ms": 26350.932125002146
+    },
+    {
+      "index": 137,
+      "status": 500,
+      "valid": false,
+      "ms": 22563.751167152077
+    },
+    {
+      "index": 138,
+      "status": 500,
+      "valid": false,
+      "ms": 21669.349916977808
+    },
+    {
+      "index": 139,
+      "status": 500,
+      "valid": false,
+      "ms": 25659.33591593057
+    },
+    {
+      "index": 140,
+      "status": 500,
+      "valid": false,
+      "ms": 29268.975290935487
+    },
+    {
+      "index": 141,
+      "status": 200,
+      "valid": true,
+      "ms": 28059.925166890025
+    },
+    {
+      "index": 142,
+      "status": 500,
+      "valid": false,
+      "ms": 21764.027000172064
+    },
+    {
+      "index": 143,
+      "status": 500,
+      "valid": false,
+      "ms": 23462.662833044305
+    },
+    {
+      "index": 144,
+      "status": 500,
+      "valid": false,
+      "ms": 25959.185332991183
+    },
+    {
+      "index": 145,
+      "status": 500,
+      "valid": false,
+      "ms": 22554.38750004396
+    },
+    {
+      "index": 146,
+      "status": 500,
+      "valid": false,
+      "ms": 25858.004624955356
+    },
+    {
+      "index": 147,
+      "status": 500,
+      "valid": false,
+      "ms": 29662.749374983832
+    },
+    {
+      "index": 148,
+      "status": 200,
+      "valid": true,
+      "ms": 25762.416624929756
+    },
+    {
+      "index": 149,
+      "status": 500,
+      "valid": false,
+      "ms": 22063.769708853215
+    },
+    {
+      "index": 150,
+      "status": 200,
+      "valid": true,
+      "ms": 10856.438165996224
+    },
+    {
+      "index": 151,
+      "status": 500,
+      "valid": false,
+      "ms": 24551.54920788482
+    },
+    {
+      "index": 152,
+      "status": 500,
+      "valid": false,
+      "ms": 29668.520583072677
+    },
+    {
+      "index": 153,
+      "status": 500,
+      "valid": false,
+      "ms": 27251.825166866183
+    },
+    {
+      "index": 154,
+      "status": 500,
+      "valid": false,
+      "ms": 24166.896709008142
+    },
+    {
+      "index": 155,
+      "status": 500,
+      "valid": false,
+      "ms": 22559.01908315718
+    },
+    {
+      "index": 156,
+      "status": 0,
+      "valid": false,
+      "ms": 30006.055917125195
+    },
+    {
+      "index": 157,
+      "status": 500,
+      "valid": false,
+      "ms": 28558.95349988714
+    },
+    {
+      "index": 158,
+      "status": 500,
+      "valid": false,
+      "ms": 21763.13183293678
+    },
+    {
+      "index": 159,
+      "status": 0,
+      "valid": false,
+      "ms": 30010.578542016447
+    },
+    {
+      "index": 160,
+      "status": 500,
+      "valid": false,
+      "ms": 26568.950957851484
+    },
+    {
+      "index": 161,
+      "status": 500,
+      "valid": false,
+      "ms": 29662.19879197888
+    },
+    {
+      "index": 162,
+      "status": 500,
+      "valid": false,
+      "ms": 23866.609750082716
+    },
+    {
+      "index": 163,
+      "status": 0,
+      "valid": false,
+      "ms": 30017.55408383906
+    },
+    {
+      "index": 164,
+      "status": 0,
+      "valid": false,
+      "ms": 30021.24762511812
+    },
+    {
+      "index": 165,
+      "status": 500,
+      "valid": false,
+      "ms": 21057.731499895453
+    },
+    {
+      "index": 166,
+      "status": 500,
+      "valid": false,
+      "ms": 27458.89574987814
+    },
+    {
+      "index": 167,
+      "status": 500,
+      "valid": false,
+      "ms": 25861.49354209192
+    },
+    {
+      "index": 168,
+      "status": 0,
+      "valid": false,
+      "ms": 30012.95083318837
+    },
+    {
+      "index": 169,
+      "status": 500,
+      "valid": false,
+      "ms": 23462.95224991627
+    },
+    {
+      "index": 170,
+      "status": 500,
+      "valid": false,
+      "ms": 26759.58020798862
+    },
+    {
+      "index": 171,
+      "status": 200,
+      "valid": true,
+      "ms": 10253.656832966954
+    },
+    {
+      "index": 172,
+      "status": 0,
+      "valid": false,
+      "ms": 30006.195790832862
+    },
+    {
+      "index": 173,
+      "status": 500,
+      "valid": false,
+      "ms": 23866.757499985397
+    },
+    {
+      "index": 174,
+      "status": 500,
+      "valid": false,
+      "ms": 24166.604375001043
+    },
+    {
+      "index": 175,
+      "status": 500,
+      "valid": false,
+      "ms": 22464.739250019193
+    },
+    {
+      "index": 176,
+      "status": 500,
+      "valid": false,
+      "ms": 24061.81912496686
+    },
+    {
+      "index": 177,
+      "status": 500,
+      "valid": false,
+      "ms": 23963.199041085318
+    },
+    {
+      "index": 178,
+      "status": 500,
+      "valid": false,
+      "ms": 25165.022999979556
+    },
+    {
+      "index": 179,
+      "status": 500,
+      "valid": false,
+      "ms": 29961.739416932687
+    },
+    {
+      "index": 180,
+      "status": 500,
+      "valid": false,
+      "ms": 20867.858584038913
+    },
+    {
+      "index": 181,
+      "status": 500,
+      "valid": false,
+      "ms": 27956.67445799336
+    },
+    {
+      "index": 182,
+      "status": 500,
+      "valid": false,
+      "ms": 24557.27891693823
+    },
+    {
+      "index": 183,
+      "status": 0,
+      "valid": false,
+      "ms": 30012.651749886572
+    },
+    {
+      "index": 184,
+      "status": 0,
+      "valid": false,
+      "ms": 30016.62562484853
+    },
+    {
+      "index": 185,
+      "status": 500,
+      "valid": false,
+      "ms": 28264.477499993518
+    },
+    {
+      "index": 186,
+      "status": 500,
+      "valid": false,
+      "ms": 27649.462666129693
+    },
+    {
+      "index": 187,
+      "status": 500,
+      "valid": false,
+      "ms": 20867.332583060488
+    },
+    {
+      "index": 188,
+      "status": 500,
+      "valid": false,
+      "ms": 25256.271499907598
+    },
+    {
+      "index": 189,
+      "status": 500,
+      "valid": false,
+      "ms": 26755.089957965538
+    },
+    {
+      "index": 190,
+      "status": 500,
+      "valid": false,
+      "ms": 22153.924999991432
+    },
+    {
+      "index": 191,
+      "status": 500,
+      "valid": false,
+      "ms": 22660.34824983217
+    },
+    {
+      "index": 192,
+      "status": 500,
+      "valid": false,
+      "ms": 27962.589874863625
+    },
+    {
+      "index": 193,
+      "status": 500,
+      "valid": false,
+      "ms": 29964.790207799524
+    },
+    {
+      "index": 194,
+      "status": 500,
+      "valid": false,
+      "ms": 28455.53308306262
+    },
+    {
+      "index": 195,
+      "status": 500,
+      "valid": false,
+      "ms": 21266.269041923806
+    },
+    {
+      "index": 196,
+      "status": 0,
+      "valid": false,
+      "ms": 30014.472791925073
+    },
+    {
+      "index": 197,
+      "status": 500,
+      "valid": false,
+      "ms": 22263.78241693601
+    },
+    {
+      "index": 198,
+      "status": 0,
+      "valid": false,
+      "ms": 30008.220999967307
+    },
+    {
+      "index": 199,
+      "status": 500,
+      "valid": false,
+      "ms": 23065.750874811783
+    }
+  ],
+  "counterfactual-40-cpu2": [
+    {
+      "index": 0,
+      "status": 200,
+      "valid": true,
+      "ms": 6719.40500009805
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "valid": true,
+      "ms": 6271.514790831134
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "valid": true,
+      "ms": 3172.5000420119613
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 2965.0375000201166
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 4359.184792032465
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 4365.085999947041
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 5265.877167228609
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 2759.5850829966366
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "valid": true,
+      "ms": 3677.143624983728
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 5374.040541937575
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 963.6219169478863
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "valid": true,
+      "ms": 5772.869874956086
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 1065.8103749155998
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "valid": true,
+      "ms": 6659.458583919331
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "valid": true,
+      "ms": 6763.202250003815
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "valid": true,
+      "ms": 6367.495874874294
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "valid": true,
+      "ms": 4268.48691701889
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 1755.5024579633027
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "valid": true,
+      "ms": 5975.135291926563
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 4970.533333020285
+    },
+    {
+      "index": 20,
+      "status": 200,
+      "valid": true,
+      "ms": 1274.1629998199642
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "valid": true,
+      "ms": 6668.563792016357
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "valid": true,
+      "ms": 1568.4232087805867
+    },
+    {
+      "index": 23,
+      "status": 200,
+      "valid": true,
+      "ms": 2367.775290971622
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "valid": true,
+      "ms": 4470.885709160939
+    },
+    {
+      "index": 25,
+      "status": 200,
+      "valid": true,
+      "ms": 2367.2842499800026
+    },
+    {
+      "index": 26,
+      "status": 200,
+      "valid": true,
+      "ms": 3767.6035838667303
+    },
+    {
+      "index": 27,
+      "status": 200,
+      "valid": true,
+      "ms": 5468.018250074238
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "valid": true,
+      "ms": 867.984915850684
+    },
+    {
+      "index": 29,
+      "status": 200,
+      "valid": true,
+      "ms": 6478.34329190664
+    },
+    {
+      "index": 30,
+      "status": 200,
+      "valid": true,
+      "ms": 1961.0745420213789
+    },
+    {
+      "index": 31,
+      "status": 200,
+      "valid": true,
+      "ms": 6671.004083938897
+    },
+    {
+      "index": 32,
+      "status": 200,
+      "valid": true,
+      "ms": 3363.688166020438
+    },
+    {
+      "index": 33,
+      "status": 200,
+      "valid": true,
+      "ms": 4867.91945900768
+    },
+    {
+      "index": 34,
+      "status": 200,
+      "valid": true,
+      "ms": 3060.8993750065565
+    },
+    {
+      "index": 35,
+      "status": 200,
+      "valid": true,
+      "ms": 6369.187582982704
+    },
+    {
+      "index": 36,
+      "status": 200,
+      "valid": true,
+      "ms": 2667.854624800384
+    },
+    {
+      "index": 37,
+      "status": 200,
+      "valid": true,
+      "ms": 4759.908917127177
+    },
+    {
+      "index": 38,
+      "status": 200,
+      "valid": true,
+      "ms": 5974.748624954373
+    },
+    {
+      "index": 39,
+      "status": 200,
+      "valid": true,
+      "ms": 2071.882582968101
+    }
+  ],
+  "counterfactual-read40-cpu05": [
+    {
+      "index": 0,
+      "status": 200,
+      "valid": true,
+      "ms": 7.310749962925911
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "valid": true,
+      "ms": 178.6828748881817
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "valid": true,
+      "ms": 183.27720812521875
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 275.1964998897165
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 77.63554179109633
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 80.92304086312652
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 80.85683407261968
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 7.906666956841946
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "valid": true,
+      "ms": 178.20295807905495
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 76.45204197615385
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 179.90491585806012
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "valid": true,
+      "ms": 274.32612515985966
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 78.56445806100965
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "valid": true,
+      "ms": 274.9591248575598
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "valid": true,
+      "ms": 8.9974170550704
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "valid": true,
+      "ms": 184.24241594038904
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "valid": true,
+      "ms": 183.1152499653399
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 179.30216598324478
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "valid": true,
+      "ms": 276.0095000267029
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 76.56670804135501
+    },
+    {
+      "index": 20,
+      "status": 200,
+      "valid": true,
+      "ms": 7.805208209902048
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "valid": true,
+      "ms": 182.85108311101794
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "valid": true,
+      "ms": 8.134417003020644
+    },
+    {
+      "index": 23,
+      "status": 200,
+      "valid": true,
+      "ms": 176.68820777907968
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "valid": true,
+      "ms": 182.59983393363655
+    },
+    {
+      "index": 25,
+      "status": 200,
+      "valid": true,
+      "ms": 175.89608300477266
+    },
+    {
+      "index": 26,
+      "status": 200,
+      "valid": true,
+      "ms": 8.764916099607944
+    },
+    {
+      "index": 27,
+      "status": 200,
+      "valid": true,
+      "ms": 79.55204090103507
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "valid": true,
+      "ms": 81.39291708357632
+    },
+    {
+      "index": 29,
+      "status": 200,
+      "valid": true,
+      "ms": 178.94179210998118
+    },
+    {
+      "index": 30,
+      "status": 200,
+      "valid": true,
+      "ms": 75.77666686847806
+    },
+    {
+      "index": 31,
+      "status": 200,
+      "valid": true,
+      "ms": 184.45562478154898
+    },
+    {
+      "index": 32,
+      "status": 200,
+      "valid": true,
+      "ms": 182.75912501849234
+    },
+    {
+      "index": 33,
+      "status": 200,
+      "valid": true,
+      "ms": 78.29750003293157
+    },
+    {
+      "index": 34,
+      "status": 200,
+      "valid": true,
+      "ms": 81.23670914210379
+    },
+    {
+      "index": 35,
+      "status": 200,
+      "valid": true,
+      "ms": 80.71708306670189
+    },
+    {
+      "index": 36,
+      "status": 200,
+      "valid": true,
+      "ms": 185.0540000014007
+    },
+    {
+      "index": 37,
+      "status": 200,
+      "valid": true,
+      "ms": 176.2666250579059
+    },
+    {
+      "index": 38,
+      "status": 200,
+      "valid": true,
+      "ms": 178.272666875273
+    },
+    {
+      "index": 39,
+      "status": 200,
+      "valid": true,
+      "ms": 7.138625020161271
+    }
+  ],
+  "instrumented-40-cpu05": [
+    {
+      "index": 0,
+      "status": 200,
+      "valid": true,
+      "ms": 10565.354333026335
+    },
+    {
+      "index": 1,
+      "status": 500,
+      "valid": false,
+      "ms": 21372.682166052982
+    },
+    {
+      "index": 2,
+      "status": 500,
+      "valid": false,
+      "ms": 21376.532125053927
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 13876.732333097607
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 10170.75395793654
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 23578.528249869123
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 9180.92424981296
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 18974.58887519315
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "valid": true,
+      "ms": 22675.564625067636
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 14677.779833087698
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 18271.74016693607
+    },
+    {
+      "index": 11,
+      "status": 500,
+      "valid": false,
+      "ms": 21373.34550009109
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 14483.380874851719
+    },
+    {
+      "index": 13,
+      "status": 500,
+      "valid": false,
+      "ms": 21376.093707978725
+    },
+    {
+      "index": 14,
+      "status": 500,
+      "valid": false,
+      "ms": 21374.513291055337
+    },
+    {
+      "index": 15,
+      "status": 500,
+      "valid": false,
+      "ms": 21471.213792217895
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "valid": true,
+      "ms": 6973.846375010908
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 23175.792624941096
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "valid": true,
+      "ms": 22473.1125831604
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 17865.357666974887
+    },
+    {
+      "index": 20,
+      "status": 200,
+      "valid": true,
+      "ms": 8980.705624911934
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "valid": true,
+      "ms": 24066.48958288133
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "valid": true,
+      "ms": 24064.715333050117
+    },
+    {
+      "index": 23,
+      "status": 200,
+      "valid": true,
+      "ms": 7576.328000053763
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "valid": true,
+      "ms": 13975.865750107914
+    },
+    {
+      "index": 25,
+      "status": 200,
+      "valid": true,
+      "ms": 15765.227207913995
+    },
+    {
+      "index": 26,
+      "status": 500,
+      "valid": false,
+      "ms": 21374.32379112579
+    },
+    {
+      "index": 27,
+      "status": 200,
+      "valid": true,
+      "ms": 6569.609208032489
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "valid": true,
+      "ms": 15575.134750222787
+    },
+    {
+      "index": 29,
+      "status": 200,
+      "valid": true,
+      "ms": 21875.158624956384
+    },
+    {
+      "index": 30,
+      "status": 200,
+      "valid": true,
+      "ms": 11173.705625114962
+    },
+    {
+      "index": 31,
+      "status": 200,
+      "valid": true,
+      "ms": 24077.44008395821
+    },
+    {
+      "index": 32,
+      "status": 200,
+      "valid": true,
+      "ms": 16874.69887500629
+    },
+    {
+      "index": 33,
+      "status": 200,
+      "valid": true,
+      "ms": 7878.7082091439515
+    },
+    {
+      "index": 34,
+      "status": 500,
+      "valid": false,
+      "ms": 21173.402374843135
+    },
+    {
+      "index": 35,
+      "status": 200,
+      "valid": true,
+      "ms": 22273.545250063762
+    },
+    {
+      "index": 36,
+      "status": 500,
+      "valid": false,
+      "ms": 21273.18433392793
+    },
+    {
+      "index": 37,
+      "status": 200,
+      "valid": true,
+      "ms": 21070.136042078957
+    },
+    {
+      "index": 38,
+      "status": 500,
+      "valid": false,
+      "ms": 21274.129000026733
+    },
+    {
+      "index": 39,
+      "status": 200,
+      "valid": true,
+      "ms": 6279.424250125885
+    }
+  ],
+  "minimize-20-cpu05": [
+    {
+      "index": 0,
+      "status": 200,
+      "valid": true,
+      "ms": 8373.823874862865
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "valid": true,
+      "ms": 12868.887041928247
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "valid": true,
+      "ms": 5673.807666869834
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 10264.00287495926
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 16175.807541934773
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 9771.908791037276
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 14871.118833078071
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 15772.855459013954
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "valid": true,
+      "ms": 16175.816375063732
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 7573.120707878843
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 9570.902292151004
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "valid": true,
+      "ms": 15677.091999910772
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 8876.128000207245
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "valid": true,
+      "ms": 16061.517165973783
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "valid": true,
+      "ms": 4475.233166944236
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "valid": true,
+      "ms": 14266.543499892578
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "valid": true,
+      "ms": 15773.577584186569
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 9461.683249799535
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "valid": true,
+      "ms": 14173.265167046338
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 11165.398583048955
+    }
+  ],
+  "minimize-40-cpu05": [
+    {
+      "index": 0,
+      "status": 500,
+      "valid": false,
+      "ms": 20960.16391599551
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "valid": true,
+      "ms": 10673.894958104938
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "valid": true,
+      "ms": 24863.284041173756
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 7460.699167102575
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 23062.01933301054
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 19660.305332858115
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 13068.505707895383
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 7166.4717921521515
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "valid": true,
+      "ms": 19269.65787517838
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 16273.552582832053
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 24867.42224986665
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "valid": true,
+      "ms": 8868.166540982202
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 9173.409958835691
+    },
+    {
+      "index": 13,
+      "status": 500,
+      "valid": false,
+      "ms": 20571.15187495947
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "valid": true,
+      "ms": 7577.296207891777
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "valid": true,
+      "ms": 18470.39141599089
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "valid": true,
+      "ms": 10671.998832840472
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 14172.8820418939
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "valid": true,
+      "ms": 25573.479915969074
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 24967.97120803967
+    },
+    {
+      "index": 20,
+      "status": 200,
+      "valid": true,
+      "ms": 9972.081332933158
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "valid": true,
+      "ms": 20063.529334031045
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "valid": true,
+      "ms": 16674.02679193765
+    },
+    {
+      "index": 23,
+      "status": 200,
+      "valid": true,
+      "ms": 17860.209125094116
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "valid": true,
+      "ms": 5772.1955419983715
+    },
+    {
+      "index": 25,
+      "status": 200,
+      "valid": true,
+      "ms": 25563.013499835506
+    },
+    {
+      "index": 26,
+      "status": 200,
+      "valid": true,
+      "ms": 25564.499832922593
+    },
+    {
+      "index": 27,
+      "status": 200,
+      "valid": true,
+      "ms": 24564.94262511842
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "valid": true,
+      "ms": 23172.146915923804
+    },
+    {
+      "index": 29,
+      "status": 500,
+      "valid": false,
+      "ms": 20960.544124944136
+    },
+    {
+      "index": 30,
+      "status": 500,
+      "valid": false,
+      "ms": 20267.631457885727
+    },
+    {
+      "index": 31,
+      "status": 500,
+      "valid": false,
+      "ms": 21071.2851670105
+    },
+    {
+      "index": 32,
+      "status": 200,
+      "valid": true,
+      "ms": 10466.583417030051
+    },
+    {
+      "index": 33,
+      "status": 200,
+      "valid": true,
+      "ms": 17369.27591683343
+    },
+    {
+      "index": 34,
+      "status": 200,
+      "valid": true,
+      "ms": 20572.4029999692
+    },
+    {
+      "index": 35,
+      "status": 200,
+      "valid": true,
+      "ms": 15068.345332983881
+    },
+    {
+      "index": 36,
+      "status": 500,
+      "valid": false,
+      "ms": 20668.76258305274
+    },
+    {
+      "index": 37,
+      "status": 500,
+      "valid": false,
+      "ms": 20471.316708019003
+    },
+    {
+      "index": 38,
+      "status": 500,
+      "valid": false,
+      "ms": 20472.226375015453
+    },
+    {
+      "index": 39,
+      "status": 200,
+      "valid": true,
+      "ms": 6871.802542125806
+    }
+  ],
+  "pool-occupied-40-cpu05": [
+    {
+      "index": 0,
+      "status": 200,
+      "valid": true,
+      "ms": 7577.787165995687
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "valid": true,
+      "ms": 4972.69383398816
+    },
+    {
+      "index": 2,
+      "status": 500,
+      "valid": false,
+      "ms": 21371.934375027195
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 21376.33041688241
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 12076.025916961953
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 9077.789624920115
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 16382.719499990344
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 21677.152125164866
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "valid": true,
+      "ms": 22276.97137510404
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 23402.498541865498
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 8571.815916802734
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "valid": true,
+      "ms": 6472.809167113155
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 14673.906916985288
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "valid": true,
+      "ms": 6172.315916977823
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "valid": true,
+      "ms": 17382.251292001456
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "valid": true,
+      "ms": 22780.985417077318
+    },
+    {
+      "index": 16,
+      "status": 500,
+      "valid": false,
+      "ms": 20580.131917027757
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 13572.116042021662
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "valid": true,
+      "ms": 7575.346667086706
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 23386.975125176832
+    },
+    {
+      "index": 20,
+      "status": 500,
+      "valid": false,
+      "ms": 21268.599417060614
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "valid": true,
+      "ms": 16869.94320806116
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "valid": true,
+      "ms": 22979.87850010395
+    },
+    {
+      "index": 23,
+      "status": 500,
+      "valid": false,
+      "ms": 20478.839790914208
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "valid": true,
+      "ms": 12078.100624959916
+    },
+    {
+      "index": 25,
+      "status": 500,
+      "valid": false,
+      "ms": 21072.335249977186
+    },
+    {
+      "index": 26,
+      "status": 200,
+      "valid": true,
+      "ms": 18476.68808302842
+    },
+    {
+      "index": 27,
+      "status": 200,
+      "valid": true,
+      "ms": 6075.410667108372
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "valid": true,
+      "ms": 6871.939749922603
+    },
+    {
+      "index": 29,
+      "status": 500,
+      "valid": false,
+      "ms": 20682.76658304967
+    },
+    {
+      "index": 30,
+      "status": 200,
+      "valid": true,
+      "ms": 23076.078209094703
+    },
+    {
+      "index": 31,
+      "status": 500,
+      "valid": false,
+      "ms": 21169.842374976724
+    },
+    {
+      "index": 32,
+      "status": 500,
+      "valid": false,
+      "ms": 21374.897707952186
+    },
+    {
+      "index": 33,
+      "status": 200,
+      "valid": true,
+      "ms": 16381.77758292295
+    },
+    {
+      "index": 34,
+      "status": 200,
+      "valid": true,
+      "ms": 15181.700666900724
+    },
+    {
+      "index": 35,
+      "status": 200,
+      "valid": true,
+      "ms": 22483.14933408983
+    },
+    {
+      "index": 36,
+      "status": 200,
+      "valid": true,
+      "ms": 8571.12737512216
+    },
+    {
+      "index": 37,
+      "status": 200,
+      "valid": true,
+      "ms": 14079.553042072803
+    },
+    {
+      "index": 38,
+      "status": 200,
+      "valid": true,
+      "ms": 15479.664207901806
+    },
+    {
+      "index": 39,
+      "status": 200,
+      "valid": true,
+      "ms": 23179.166625021026
+    }
+  ],
+  "recovery-sequential20-cpu05": [
+    {
+      "index": 0,
+      "status": 200,
+      "valid": true,
+      "ms": 497.38604109734297
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "valid": true,
+      "ms": 508.2098338752985
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "valid": true,
+      "ms": 498.7223339267075
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 496.55179190449417
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 506.0792500153184
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 492.9365830030292
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 496.58158305101097
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 444.2569580860436
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "valid": true,
+      "ms": 492.8824999369681
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 497.26279196329415
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 495.3583339229226
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "valid": true,
+      "ms": 498.7601670436561
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 500.653917202726
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "valid": true,
+      "ms": 495.664875023067
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "valid": true,
+      "ms": 499.86504204571247
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "valid": true,
+      "ms": 489.79500005953014
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "valid": true,
+      "ms": 491.82658386416733
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 499.78220788761973
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "valid": true,
+      "ms": 493.89512510970235
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 445.0299998279661
+    }
+  ],
+  "repeat-40-same-user-cpu05": [
+    {
+      "index": 0,
+      "status": 200,
+      "valid": true,
+      "ms": 24499.748833011836
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "valid": true,
+      "ms": 20582.808499922976
+    },
+    {
+      "index": 2,
+      "status": 500,
+      "valid": false,
+      "ms": 20385.813958011568
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "valid": true,
+      "ms": 10693.923040991649
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "valid": true,
+      "ms": 18587.336292024702
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "valid": true,
+      "ms": 24608.435791917145
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "valid": true,
+      "ms": 24290.5498330947
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "valid": true,
+      "ms": 12696.109208045527
+    },
+    {
+      "index": 8,
+      "status": 500,
+      "valid": false,
+      "ms": 20382.715333020315
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "valid": true,
+      "ms": 19184.403625084087
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "valid": true,
+      "ms": 14892.199374968186
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "valid": true,
+      "ms": 24391.63333293982
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "valid": true,
+      "ms": 18787.086917087436
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "valid": true,
+      "ms": 6493.945125024766
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "valid": true,
+      "ms": 20583.514457801357
+    },
+    {
+      "index": 15,
+      "status": 500,
+      "valid": false,
+      "ms": 20486.338375136256
+    },
+    {
+      "index": 16,
+      "status": 500,
+      "valid": false,
+      "ms": 20382.92695907876
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "valid": true,
+      "ms": 5492.361125070602
+    },
+    {
+      "index": 18,
+      "status": 500,
+      "valid": false,
+      "ms": 20484.40908291377
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "valid": true,
+      "ms": 10083.803333109245
+    },
+    {
+      "index": 20,
+      "status": 200,
+      "valid": true,
+      "ms": 10492.774958955124
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "valid": true,
+      "ms": 22190.17545785755
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "valid": true,
+      "ms": 22084.33270896785
+    },
+    {
+      "index": 23,
+      "status": 500,
+      "valid": false,
+      "ms": 20582.564250100404
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "valid": true,
+      "ms": 24289.367040852085
+    },
+    {
+      "index": 25,
+      "status": 200,
+      "valid": true,
+      "ms": 7890.655625145882
+    },
+    {
+      "index": 26,
+      "status": 200,
+      "valid": true,
+      "ms": 11196.229916997254
+    },
+    {
+      "index": 27,
+      "status": 500,
+      "valid": false,
+      "ms": 20581.715374952182
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "valid": true,
+      "ms": 24391.451500123367
+    },
+    {
+      "index": 29,
+      "status": 200,
+      "valid": true,
+      "ms": 8183.331666979939
+    },
+    {
+      "index": 30,
+      "status": 500,
+      "valid": false,
+      "ms": 20685.87474990636
+    },
+    {
+      "index": 31,
+      "status": 200,
+      "valid": true,
+      "ms": 15084.76445893757
+    },
+    {
+      "index": 32,
+      "status": 200,
+      "valid": true,
+      "ms": 17580.309916986153
+    },
+    {
+      "index": 33,
+      "status": 200,
+      "valid": true,
+      "ms": 8094.131666934118
+    },
+    {
+      "index": 34,
+      "status": 500,
+      "valid": false,
+      "ms": 20381.77075004205
+    },
+    {
+      "index": 35,
+      "status": 200,
+      "valid": true,
+      "ms": 15583.638125099242
+    },
+    {
+      "index": 36,
+      "status": 200,
+      "valid": true,
+      "ms": 20280.67333297804
+    },
+    {
+      "index": 37,
+      "status": 200,
+      "valid": true,
+      "ms": 12184.634583070874
+    },
+    {
+      "index": 38,
+      "status": 200,
+      "valid": true,
+      "ms": 18886.09216688201
+    },
+    {
+      "index": 39,
+      "status": 200,
+      "valid": true,
+      "ms": 10284.02499994263
+    }
+  ]
+}

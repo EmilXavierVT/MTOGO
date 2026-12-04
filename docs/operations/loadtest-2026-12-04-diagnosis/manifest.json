@@ -1,0 +1,22 @@
+{
+  "cases.json": {
+    "bytes": 4873,
+    "sha256": "d0d3774cb902484cc6448752df9016007ab9c8f50dc987114337e33a658a4662"
+  },
+  "cleanup.json": {
+    "bytes": 540,
+    "sha256": "4167fea9759143fa8a07014764687f12657cf940ee2967cf0614c7fbf5c012da"
+  },
+  "environment.json": {
+    "bytes": 1074,
+    "sha256": "dcbf85b1727e12199ba0e55bb6aa0e13a590c70798182b142a5e7e3b476d6a72"
+  },
+  "observations.json": {
+    "bytes": 3518,
+    "sha256": "3f8b298a00e11d06b2add9e87c928e8200c745afa4c9419bbfc12eb29f3443c0"
+  },
+  "requests.json": {
+    "bytes": 50617,
+    "sha256": "506bd12c9a76d4ce3df9f6727623ea9d3b09636b518c12c83e15c22807ff163e"
+  }
+}
