@@ -20,6 +20,8 @@ import jakarta.persistence.EntityManagerFactory;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +29,11 @@ import java.util.UUID;
 
 
 public class OrderService {
+    private static final int ADMIN_PAGE_SIZE = 15;
+
+    public record AdminOrderCursor(LocalDateTime orderTime, UUID id) {}
+    public record AdminOrderPage(List<Order> orders, boolean hasNewer, boolean hasOlder) {}
+
     private final EntityManagerFactory emf;
     private final OrderDao orderDao;
     private final AddressRegistry addresses;
@@ -138,6 +145,33 @@ public class OrderService {
         }
     }
 
+    public AdminOrderPage findAdminOrders(SecurityController.CurrentUser user, AdminOrderCursor cursor,
+                                         boolean newer) {
+        requireAdmin(user);
+        String comparison = newer ? ">" : "<";
+        String direction = newer ? "asc" : "desc";
+        String query = "select o from Order o join fetch o.restaurant";
+        if (cursor != null) {
+            query += " where o.orderTime " + comparison + " :orderTime"
+                    + " or (o.orderTime = :orderTime and o.id " + comparison + " :id)";
+        }
+        query += " order by o.orderTime " + direction + ", o.id " + direction;
+
+        try (EntityManager em = emf.createEntityManager()) {
+            var statement = em.createQuery(query, Order.class).setMaxResults(ADMIN_PAGE_SIZE + 1);
+            if (cursor != null) {
+                statement.setParameter("orderTime", cursor.orderTime()).setParameter("id", cursor.id());
+            }
+            List<Order> found = statement.getResultList();
+            boolean more = found.size() > ADMIN_PAGE_SIZE;
+            List<Order> page = new ArrayList<>(found.subList(0, Math.min(found.size(), ADMIN_PAGE_SIZE)));
+            if (newer) {
+                Collections.reverse(page);
+            }
+            return new AdminOrderPage(page, newer ? more : cursor != null, newer || more);
+        }
+    }
+
     public Order transitionRestaurantOrder(SecurityController.CurrentUser user, UUID orderId, Status target) {
         requireRestaurantTransition(user, orderId, target);
         return emf.callInTransaction(em -> {
@@ -176,6 +210,15 @@ public class OrderService {
         }
         if (user.role() != Role.RESTAURANT_OWNER) {
             throw new ApiException(403, "Restaurant owner required");
+        }
+    }
+
+    private static void requireAdmin(SecurityController.CurrentUser user) {
+        if (user == null || user.id() == null) {
+            throw new ApiException(401, "Authentication required");
+        }
+        if (user.role() != Role.ADMIN) {
+            throw new ApiException(403, "Admin required");
         }
     }
 

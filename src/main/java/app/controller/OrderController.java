@@ -6,8 +6,11 @@ import app.exceptions.ApiException;
 import app.security.SecurityController;
 import io.javalin.http.Context;
 import app.service.OrderService;
+import app.service.OrderService.AdminOrderCursor;
 import app.service.PaymentSimulator.PaymentResult;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.UUID;
 
@@ -63,6 +66,19 @@ public class OrderController {
         }
     }
 
+    public record AdminOrderResponse(UUID id, Status status, BigDecimal total, String orderTime,
+                                    RestaurantResponse restaurant, String customerName) {
+        private static AdminOrderResponse from(Order order) {
+            var restaurant = order.getRestaurant();
+            return new AdminOrderResponse(order.getId(), order.getStatus(), order.getTotalPrice(),
+                    order.getOrderTime().toString(),
+                    new RestaurantResponse(restaurant.getId(), restaurant.getName(), restaurant.getAddress(),
+                            restaurant.getNameEn()), order.getCustomerName());
+        }
+    }
+
+    public record AdminOrdersResponse(List<AdminOrderResponse> orders, String nextCursor, String previousCursor) {}
+
     public OrderController(OrderService orderService){
         this.orderService = orderService;
     }
@@ -99,6 +115,42 @@ public class OrderController {
         SecurityController.CurrentUser owner = ctx.attribute("user");
         ctx.header("Cache-Control", "no-store");
         ctx.json(orderService.findRestaurantOrders(owner).stream().map(OrderResponse::from).toList());
+    }
+
+    public void listAllOrdersForAdmin(Context ctx) {
+        SecurityController.CurrentUser admin = ctx.attribute("user");
+        String after = ctx.queryParam("after");
+        String before = ctx.queryParam("before");
+        if (after != null && before != null) {
+            throw new ApiException(400, "Use either after or before");
+        }
+        boolean newer = before != null;
+        var page = orderService.findAdminOrders(admin, parseAdminCursor(newer ? before : after), newer);
+        var orders = page.orders();
+        String nextCursor = page.hasOlder() && !orders.isEmpty() ? adminCursor(orders.get(orders.size() - 1)) : null;
+        String previousCursor = page.hasNewer() && !orders.isEmpty() ? adminCursor(orders.get(0)) : null;
+        ctx.header("Cache-Control", "no-store");
+        ctx.json(new AdminOrdersResponse(orders.stream().map(AdminOrderResponse::from).toList(),
+                nextCursor, previousCursor));
+    }
+
+    private static String adminCursor(Order order) {
+        return order.getOrderTime() + "," + order.getId();
+    }
+
+    private static AdminOrderCursor parseAdminCursor(String cursor) {
+        if (cursor == null) {
+            return null;
+        }
+        String[] parts = cursor.split(",", -1);
+        try {
+            if (parts.length != 2 || parts[1].length() != 36) {
+                throw new IllegalArgumentException();
+            }
+            return new AdminOrderCursor(LocalDateTime.parse(parts[0]), UUID.fromString(parts[1]));
+        } catch (IllegalArgumentException | DateTimeParseException e) {
+            throw new ApiException(400, "Invalid order cursor");
+        }
     }
 
     public void acceptRestaurantOrder(Context ctx) {

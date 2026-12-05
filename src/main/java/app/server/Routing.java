@@ -46,5 +46,6 @@ public final class Routing {
         app.post("/api/courier/orders/{orderId}/delivery/accept", deliveries::handleDeliveryAccept, Role.COURIER);
         app.post("/api/courier/orders/{orderId}/delivery/pickup", deliveries::handlePickupDelivery, Role.COURIER);
         app.post("/api/courier/orders/{orderId}/delivery/delivered", deliveries::handleDelivered, Role.COURIER);
+        app.get("/api/admin/orders", orders::listAllOrdersForAdmin, Role.ADMIN);
     }
 }

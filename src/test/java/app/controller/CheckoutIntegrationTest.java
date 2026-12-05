@@ -14,6 +14,7 @@ import app.support.AddressRegistryStub;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.javalin.Javalin;
+import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,16 +27,20 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CheckoutIntegrationTest {
     private static final String ORDERS = "/api/customer/orders";
+    private static final String ADMIN_ORDERS = "/api/admin/orders";
+    private static final LocalDateTime ADMIN_ORDER_TIME = LocalDateTime.of(2026, 1, 1, 12, 0);
     private final ObjectMapper mapper = new ObjectMapper();
     private final HttpClient client = HttpClient.newHttpClient();
     private EntityManagerFactory emf;
@@ -513,6 +518,105 @@ class CheckoutIntegrationTest {
         json(403, request("GET", ORDERS + "/" + id + "/feedback", token, null));
         json(200, request("POST", "/api/owner/orders/" + id + "/accept",
                 login("restaurant_owner@example.test"), null));
+    }
+
+    @Test
+    void onlyAuthenticatedAdminsCanListAdminOrders() throws Exception {
+        json(401, request("GET", ADMIN_ORDERS, null, null));
+        json(401, request("GET", ADMIN_ORDERS, "invalid-token", null));
+        for (String role : List.of("customer", "courier", "restaurant_owner")) {
+            json(403, request("GET", ADMIN_ORDERS, login(role + "@example.test"), null));
+        }
+        adminOrders(login("admin@example.test"), "");
+    }
+
+    @Test
+    void adminPaginationSupportsBothDirectionsAndStopsAtTheFirstAndLastPages() throws Exception {
+        String admin = login("admin@example.test");
+        json(400, request("GET", ADMIN_ORDERS + "?after=invalid", admin, null));
+        json(400, request("GET", ADMIN_ORDERS + "?after=a&before=b", admin, null));
+
+        JsonNode empty = adminOrders(admin, "");
+        assertEquals(0, empty.get("orders").size());
+        assertTrue(empty.get("previousCursor").isNull());
+        assertTrue(empty.get("nextCursor").isNull());
+
+        // Every order shares a timestamp, so page boundaries must use the ID as a tiebreaker.
+        emf.runInTransaction(em -> {
+            Restaurant restaurant = em.find(Restaurant.class, fixtures.restaurant());
+            User customer = em.find(User.class, fixtures.accounts().get(Role.CUSTOMER));
+            for (int i = 0; i < 31; i++) {
+                persistOrder(em, restaurant, customer, Status.PENDING);
+            }
+        });
+
+        JsonNode first = adminOrders(admin, "");
+        assertEquals(15, first.get("orders").size());
+        assertTrue(first.get("previousCursor").isNull());
+        assertTrue(first.get("nextCursor").isTextual());
+
+        JsonNode second = adminOrders(admin, "?after=" + first.get("nextCursor").asText());
+        assertEquals(15, second.get("orders").size());
+        assertTrue(second.get("previousCursor").isTextual());
+        assertTrue(second.get("nextCursor").isTextual());
+
+        JsonNode last = adminOrders(admin, "?after=" + second.get("nextCursor").asText());
+        assertEquals(1, last.get("orders").size());
+        assertTrue(last.get("previousCursor").isTextual());
+        assertTrue(last.get("nextCursor").isNull());
+
+        assertEquals(second, adminOrders(admin, "?before=" + last.get("previousCursor").asText()));
+        assertEquals(first, adminOrders(admin, "?before=" + second.get("previousCursor").asText()));
+    }
+
+    @Test
+    void adminListIncludesEveryOrderAcrossPages() throws Exception {
+        Map<String, String> expected = emf.callInTransaction(em -> {
+            Restaurant firstRestaurant = em.find(Restaurant.class, fixtures.restaurant());
+            Restaurant secondRestaurant = em.find(Restaurant.class, fixtures.otherRestaurant());
+            User firstCustomer = em.find(User.class, fixtures.accounts().get(Role.CUSTOMER));
+            User secondCustomer = em.find(User.class, fixtures.otherCustomer());
+            Map<String, String> orders = new HashMap<>();
+            for (int i = 0; i < 15; i++) {
+                orders.put(persistOrder(em, firstRestaurant, firstCustomer, Status.PENDING), "PENDING");
+            }
+            orders.put(persistOrder(em, secondRestaurant, secondCustomer, Status.ACCEPTED), "ACCEPTED");
+            orders.put(persistOrder(em, secondRestaurant, null, Status.DELIVERED), "DELIVERED");
+            return orders;
+        });
+
+        String admin = login("admin@example.test");
+        JsonNode first = adminOrders(admin, "");
+        JsonNode last = adminOrders(admin, "?after=" + first.get("nextCursor").asText());
+        Map<String, String> actual = new HashMap<>();
+        for (JsonNode page : List.of(first, last)) {
+            for (JsonNode order : page.get("orders")) {
+                String id = order.get("id").asText();
+                assertNull(actual.put(id, order.get("status").asText()), "Duplicate order " + id);
+            }
+        }
+        assertEquals(expected, actual);
+        assertTrue(last.get("nextCursor").isNull());
+    }
+
+    private JsonNode adminOrders(String token, String query) throws Exception {
+        return json(200, request("GET", ADMIN_ORDERS + query, token, null));
+    }
+
+    private String persistOrder(EntityManager em, Restaurant restaurant, User customer, Status status) {
+        Order order = new Order();
+        order.setRestaurant(restaurant);
+        order.setCustomer(customer);
+        order.setCustomerName(customer == null ? "Guest customer" : customer.getName());
+        order.setCustomerPhone("12345678");
+        order.setDeliveryAddress(AddressRegistryStub.LABEL);
+        order.setOrderTime(ADMIN_ORDER_TIME);
+        order.setStatus(status);
+        order.setTotalPrice(new BigDecimal("100.00"));
+        order.setNetAmount(new BigDecimal("80.000"));
+        order.setCommission(new BigDecimal("8.80"));
+        em.persist(order);
+        return order.getId().toString();
     }
 
     private String checkout(String total, String paymentResult) throws Exception {
