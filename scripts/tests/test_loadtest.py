@@ -123,6 +123,40 @@ class GuardTests(unittest.TestCase):
         self.assertIn("OOM", ResourceGuard().observe(self.sample(0), oom=True))
 
 
+class SshTests(unittest.TestCase):
+    def test_remote_commands_share_a_private_connection_and_close_it_on_failure(self):
+        state = {"environment": "droplet", "ssh_target": "root@128.199.42.25", "ssh_port": 22}
+        with patch.object(loadtest, "command", return_value="dat2sem") as command:
+            with self.assertRaisesRegex(RuntimeError, "probe failed"):
+                with loadtest.ssh_connections():
+                    loadtest.target(state, ["hostname"])
+                    loadtest.target(state, ["true"])
+                    calls = [call.args[0] for call in command.call_args_list]
+                    paths = [next(arg.split("=", 1)[1] for arg in call if arg.startswith("ControlPath="))
+                             for call in calls]
+                    self.assertEqual(paths[0], paths[1])
+                    directory = Path(paths[0]).parent
+                    self.assertEqual(directory.stat().st_mode & 0o777, 0o700)
+                    self.assertLess(len(paths[0].encode()), 104)
+                    raise RuntimeError("probe failed")
+            self.assertFalse(directory.exists())
+            self.assertIn("-O", command.call_args.args[0])
+            self.assertIn("exit", command.call_args.args[0])
+
+    def test_targets_and_ports_cannot_share_a_master_and_tunnel_has_own_lifetime(self):
+        state = {"environment": "droplet", "ssh_target": "root@128.199.42.25", "ssh_port": 22}
+        with patch.object(loadtest, "command", return_value=""):
+            with loadtest.ssh_connections():
+                variants = (state, {**state, "ssh_port": 2222}, {**state, "ssh_target": "jetty@128.199.42.25"})
+                args = [loadtest.ssh_args(item) for item in variants]
+                paths = [next(arg for arg in argv if arg.startswith("ControlPath=")) for argv in args]
+                self.assertEqual(len(set(paths)), 3)
+                tunnel = loadtest.ssh_args(state, multiplex=False)
+                self.assertIn("ControlPath=none", tunnel)
+                self.assertIn("ControlMaster=no", tunnel)
+                self.assertIn("StrictHostKeyChecking=yes", tunnel)
+
+
 class IsolationTests(unittest.TestCase):
     def setUp(self):
         self.state = {"run_id": "abcdef123456", "environment": "local", "image_id": "sha256:test",

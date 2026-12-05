@@ -1,6 +1,6 @@
 # Droplet retry — 5 December 2026
 
-For [MTOGO #118](https://github.com/EmilXavierVT/MTOGO/issues/118), the user authorized another attempt after the [local investigation](loadtest-2026-12-04-diagnosis.md). **No measured traffic started.** The agreed preflight still rejected the shared droplet.
+For [MTOGO #118](https://github.com/EmilXavierVT/MTOGO/issues/118), the user authorized another attempt after the [local investigation](loadtest-2026-12-04-diagnosis.md). **No measured traffic started.** The initial attempts below failed between SSH samples. Follow-up identified the runner's frequent new connections hitting the existing firewall limit. Connection reuse fixes that failure; the full-minute observation now completes, while available RAM remains below the required start condition.
 
 The issue branch was clean, `gh workon -i 118` resumed the existing In progress interval, and `gh flow time --issue 118` confirmed its recorded start. `TAKT_ENABLED` remains `true`. The application and workload fingerprints matched the original local preparation, so this attempt targeted the same application commit, `d02680c287cd50cb5583db0cda23376c73d9bf49`. The diagnosed login behavior has not been changed.
 
@@ -32,10 +32,33 @@ Preparation checks the droplet before building/uploading an image or creating it
 
 ## Pending work
 
-The droplet still needs at least 896 MiB available RAM throughout the full preflight and reliable SSH connectivity. Once it passes, preparation, a complete-journey smoke test on a fresh isolated dataset, the manual full profile, monitoring evidence and guarded cleanup remain pending. A smoke dataset must be cleaned before preparing the full-run dataset. There are no new latency, request-failure, journey or Grafana measurements to report from these attempts.
+The droplet still needs at least 896 MiB available RAM throughout the full preflight. Once it passes, preparation, a complete-journey smoke test on a fresh isolated dataset, the manual full profile, monitoring evidence and guarded cleanup remain pending. A smoke dataset must be cleaned before preparing the full-run dataset. There are no new latency, request-failure, journey or Grafana measurements to report from these attempts.
 
 Issue #118 remains open and In progress. `gh deliver`/Ready is pending because the agreed delivery condition requires measured evidence from both environments. These rejected preflights are evidence of the guard operating, not a completed droplet load test.
 
 `./scripts/check.sh quick` passed after recording the attempts: 70 Python tests and 145 JUnit tests, with 21 existing skips and no failures. Evidence hashes, secret-field exclusion and the distinction between rejected preparation and measured traffic were checked. No application or workload code changed during this retry; the existing full verification and monitoring evidence is documented with the earlier local run.
 
 Evidence: [both attempts and exact UTC observations](loadtest-2026-12-05-droplet-preflight/attempts.json), [summary](loadtest-2026-12-05-droplet-preflight/summary.json), [hash manifest](loadtest-2026-12-05-droplet-preflight/manifest.json). Credentials, JWTs, fixtures and private state are excluded. The observations above were collected during this retry.
+
+## SSH diagnosis and runner correction
+
+The user reported that SSH worked in both Terminal and Codex. The same runner arguments also connected successfully and confirmed hostname `dat2sem`. Effective client settings selected the same IP, root user and port 22 as a plain root SSH command, with no proxy. The important difference is connection lifetime: an interactive session stays connected, whereas the old runner opened a new TCP connection for every host sample, Docker query and health probe.
+
+Read-only inspection found UFW active with `22/tcp LIMIT`. Its installed rule uses `--seconds 30 --hitcount 6` for new connections and rejects matches through `ufw-user-limit` with `icmp-port-unreachable`. This explains connection-refused errors alongside healthy existing sessions. SSH authentication was working; the runner's connection pattern triggered the firewall. The firewall was not changed.
+
+The runner now shares an OpenSSH control connection per destination and port within each invocation. The socket lives in an automatically created mode-0700 directory under `/tmp`, avoiding macOS socket-path limits. Strict known-host checking and noninteractive key authentication are preserved. Cleanup closes only the runner's masters and removes its socket directory, including when a command fails. There are no added write retries. The API/metrics tunnel explicitly uses its own nonmultiplexed process so its existing liveness checks, forwarding lifetime and termination remain meaningful.
+
+Live verification ran **2026-12-05T20:36:22.339Z–2026-12-05T20:37:28.624Z**:
+
+- 13 successful identity checks and 13 successful host samples over a 63.65-second sample span. All identity checks reported `dat2sem` and the same hashed `SSH_CONNECTION` value, proving reuse of one TCP connection for command traffic.
+- The separate API/metrics tunnel remained alive inside its context and exited on cleanup. A simultaneous remote command still used the original shared command connection.
+- All runner control sockets/directories were removed. No remote test stack or measured API traffic was created.
+- Available RAM **687.53–712.17 MiB** and average CPU **4.69%** over the complete sample interval. The preflight rejected **RAM below 896 MiB**, with no SSH error.
+
+Two automated tests cover private connection lifetime/cleanup on failure, destination and port isolation, strict host keys and the tunnel's separate lifetime. The full-minute live test exercises actual SSH and the firewall boundary, which the unit tests cannot reproduce. The branch was rebased onto current `origin/main` before this runner correction; no login behavior or resource cap was changed. A fresh local preparation and paired full measurements are required for the next measurement version, because source/workload fingerprint checks remain strict. Earlier local performance evidence remains pinned to its recorded application commit.
+
+Post-fix `./scripts/check.sh quick` passed: **72 Python tests and 148 JUnit tests**, with 21 existing skips and no failures. The additional Java tests came from the upstream admin-order change included by the rebase.
+
+A second check through the unmodified CLI command `python3 scripts/loadtest.py preflight --environment droplet` also completed its full observation: 13 samples spanning 61.91 seconds, **671.91–696.67 MiB** available RAM and **4.07%** average CPU. It returned the expected RAM-only rejection. This checks the command entry point's connection scope as well as the instrumented helper test. [CLI observations](loadtest-2026-12-05-droplet-preflight/ssh-cli-preflight.json) retain the exact UTC window.
+
+Evidence: [firewall rules](loadtest-2026-12-05-droplet-preflight/ssh-firewall.txt), [connection/tunnel/cleanup checks](loadtest-2026-12-05-droplet-preflight/ssh-connectivity.json), [full-minute samples](loadtest-2026-12-05-droplet-preflight/ssh-preflight.json), [post-fix status](loadtest-2026-12-05-droplet-preflight/ssh-fix-status.json). Raw connection source addresses and source ports are replaced with a hash.

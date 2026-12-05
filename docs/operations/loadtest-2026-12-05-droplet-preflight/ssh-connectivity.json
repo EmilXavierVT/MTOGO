@@ -1,0 +1,81 @@
+{
+  "started_utc": "2026-12-05T20:36:22.339Z",
+  "ended_utc": "2026-12-05T20:37:28.624Z",
+  "successful_identity_checks": 13,
+  "successful_host_samples": 13,
+  "unique_tcp_connections": 1,
+  "identity_checks": [
+    {
+      "at": "2026-12-05T20:36:23.688Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:36:28.964Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:36:34.238Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:36:39.510Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:36:44.808Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:36:50.122Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:36:55.406Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:37:00.851Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:37:06.179Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:37:11.477Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:37:16.753Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:37:22.042Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    },
+    {
+      "at": "2026-12-05T20:37:27.324Z",
+      "hostname": "dat2sem",
+      "connection_sha256": "e43635b860fbb6338c0dc46be5bf68ff6d3f218bf7a8fff203fc8e5c16e7adee"
+    }
+  ],
+  "tunnel_alive_during_context": true,
+  "tunnel_closed_after_context": true,
+  "control_sockets_and_directories_removed": true,
+  "preflight_allowed": false,
+  "preflight_reason": "Preflight blocked: Available host RAM is below 896 MiB",
+  "measured_traffic_started": false,
+  "remote_test_resources_created": false
+}

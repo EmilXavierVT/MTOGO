@@ -3,6 +3,26 @@
     "bytes": 2402,
     "sha256": "760e77853eddb84d463e9d6887512b49ade17a013d077ea5adeca177131f51c7"
   },
+  "ssh-cli-preflight.json": {
+    "bytes": 2447,
+    "sha256": "a765e83f04685330affdc92a21738e35ffa9f73f221662999131356789e7436f"
+  },
+  "ssh-connectivity.json": {
+    "bytes": 2824,
+    "sha256": "f8298a8890933d0198109ae70a827da907ae8eb834642feba0739e4fe74dc496"
+  },
+  "ssh-firewall.txt": {
+    "bytes": 863,
+    "sha256": "740534c1b41c3d62f9e76af83a551871329b24cc09a5a8eb5df378fc63624e8b"
+  },
+  "ssh-fix-status.json": {
+    "bytes": 686,
+    "sha256": "55f05f54e180215ae7ba4b0efb9fe9a3bbbac2486e2617ff69a4e60fa423ee27"
+  },
+  "ssh-preflight.json": {
+    "bytes": 2450,
+    "sha256": "c19be1a46a166308dbda05c6e39a54bddf23f6c366ffe97dfbc943796eab514f"
+  },
   "summary.json": {
     "bytes": 734,
     "sha256": "61c63da76ef55213f60d9d9e9823ab7d1d963dc4b3c66726856f18e5cddcf48f"

@@ -67,6 +67,14 @@ port, kan `--ssh-target user@host --ssh-port 2222` angives ved preflight/prepare
 Host key skal allerede være kendt; HostKeyAlias peger på værtsnavnet, og strict
 host-key-kontrol bevares. API-URL og database kan stadig ikke vælges frit.
 
+Runneren genbruger én privat SSH-command-forbindelse pr. vært/bruger/port under
+hver kommando og lukker den ved afslutning, også ved fejl. Den eksisterende
+droplet begrænser nye SSH-forbindelser til seks inden for 30s; nye forbindelser
+for hvert ressource-/containercheck ville derfor ramme firewallen. API/metrics-tunnelen
+har en separat, overvåget proces og lukkes med målingen. Ingen serverregel ændres.
+Ændringer i runneren ændrer workload-fingerprintet: forbered en frisk lokal
+reference før næste par af fulde målinger; gamle state-filer får ingen undtagelse.
+
 Bygning, headroom-observation, databaseoprettelse og monitoring-opstart ligger
 uden for de ca. 20 minutters måling. Fuld belastning køres manuelt.
 

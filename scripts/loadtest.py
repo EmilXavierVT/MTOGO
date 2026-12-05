@@ -11,6 +11,7 @@ import shlex
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -27,6 +28,7 @@ HOST = "root@128.199.42.25"
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10"]
 HOST_SAMPLE = "head -1 /proc/stat; awk '/^MemAvailable:/ {print $2}' /proc/meminfo"
 PROM = "http://127.0.0.1:19090"
+_ssh_pool = None
 
 
 def command(args, *, data=None, timeout=120, log=None):
@@ -43,9 +45,38 @@ def command(args, *, data=None, timeout=120, log=None):
     return result.stdout.strip()
 
 
-def ssh_args(state):
+@contextlib.contextmanager
+def ssh_connections():
+    """Share command connections within one invocation, then close only our masters."""
+    global _ssh_pool
+    previous = _ssh_pool
+    # macOS Unix sockets have a short path limit; the checkout path can exceed it.
+    with tempfile.TemporaryDirectory(prefix="mtogo-ssh-", dir="/tmp") as directory:
+        pool = {"directory": directory, "masters": {}}
+        _ssh_pool = pool
+        try:
+            yield
+        finally:
+            _ssh_pool = previous
+            for destination, args in pool["masters"].values():
+                try:
+                    command(args + ["-O", "exit", destination], timeout=15)
+                except (OSError, RuntimeError, subprocess.SubprocessError):
+                    pass  # An expired/disconnected master is already closed.
+
+
+def ssh_args(state, *, multiplex=True):
     destination = state.get("ssh_target", HOST)
-    return SSH + ["-p", str(state.get("ssh_port", 22)), "-o", "HostKeyAlias=" + destination.split("@")[-1]]
+    port = str(state.get("ssh_port", 22))
+    args = SSH + ["-p", port, "-o", "HostKeyAlias=" + destination.split("@")[-1]]
+    if not multiplex:
+        args += ["-o", "ControlMaster=no", "-o", "ControlPath=none"]
+    elif state["environment"] == "droplet" and _ssh_pool is not None:
+        key = hashlib.sha256((destination + ":" + port).encode()).hexdigest()[:16]
+        path = str(Path(_ssh_pool["directory"]) / key)
+        args += ["-o", "ControlMaster=auto", "-o", "ControlPersist=60", "-o", "ControlPath=" + path]
+        _ssh_pool["masters"][key] = (destination, args)
+    return args
 
 
 def target(state, args, **kwargs):
@@ -326,7 +357,7 @@ def tunnel(state):
     process = None
     with (state_directory(state) / "tunnel.log").open("a") as log:
         if state["environment"] == "droplet":
-            process = subprocess.Popen(ssh_args(state) + ["-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15",
+            process = subprocess.Popen(ssh_args(state, multiplex=False) + ["-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15",
                 "-o", "ServerAliveCountMax=2", "-N", "-L", "17070:127.0.0.1:17070",
                 "-L", "19464:127.0.0.1:19464", state.get("ssh_target", HOST)], stdout=log, stderr=log)
             time.sleep(1)
@@ -571,20 +602,21 @@ def main():
         sub.add_argument("--ssh-port", type=int, default=22)
     args = parser.parse_args()
     try:
-        if args.action == "prepare":
-            prepare(args)
-        elif args.action == "run":
-            run(args)
-        elif args.action == "report":
-            state = load_state(args.state)
-            make_report(state)
-            print(state_directory(state) / "report.md")
-        elif args.action == "clean":
-            clean(args)
-        else:
-            state = new_state(args.environment, args.ssh_target, args.ssh_port)
-            print(state_directory(state) / "state.json", flush=True)
-            preflight(state)
+        with ssh_connections():
+            if args.action == "prepare":
+                prepare(args)
+            elif args.action == "run":
+                run(args)
+            elif args.action == "report":
+                state = load_state(args.state)
+                make_report(state)
+                print(state_directory(state) / "report.md")
+            elif args.action == "clean":
+                clean(args)
+            else:
+                state = new_state(args.environment, args.ssh_target, args.ssh_port)
+                print(state_directory(state) / "state.json", flush=True)
+                preflight(state)
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(str(error), file=sys.stderr)
