@@ -202,6 +202,8 @@ til at finde mulige flaskehalse. Årsager kræver evidens og beskrives ellers so
 
 [Målingen fra 3. december 2026](operations/loadtest-2026-12-03.md) indeholder
 resultater, Grafana-billeder, pool-timeouts, audit og den afviste remote-preflight.
+[Nyt droplet-forsøg 5. december](operations/loadtest-2026-12-05-droplet-preflight.md)
+blev fortsat afvist før trafik: utilstrækkelig ledig RAM og ustabil SSH-adgang.
 
 Kilder: [k6 ramping VUs](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-vus/),
 [k6 HTTP-målinger](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/),
