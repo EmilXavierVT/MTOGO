@@ -61,4 +61,6 @@ Post-fix `./scripts/check.sh quick` passed: **72 Python tests and 148 JUnit test
 
 A second check through the unmodified CLI command `python3 scripts/loadtest.py preflight --environment droplet` also completed its full observation: 13 samples spanning 61.91 seconds, **671.91–696.67 MiB** available RAM and **4.07%** average CPU. It returned the expected RAM-only rejection. This checks the command entry point's connection scope as well as the instrumented helper test. [CLI observations](loadtest-2026-12-05-droplet-preflight/ssh-cli-preflight.json) retain the exact UTC window.
 
+The follow-up [memory audit](loadtest-2026-12-05-memory.md) identifies the live RAM consumers and finds no sufficiently large unused allocation that could be reclaimed while leaving production unchanged. Health checks passed; no production services or resource settings were changed.
+
 Evidence: [firewall rules](loadtest-2026-12-05-droplet-preflight/ssh-firewall.txt), [connection/tunnel/cleanup checks](loadtest-2026-12-05-droplet-preflight/ssh-connectivity.json), [full-minute samples](loadtest-2026-12-05-droplet-preflight/ssh-preflight.json), [post-fix status](loadtest-2026-12-05-droplet-preflight/ssh-fix-status.json). Raw connection source addresses and source ports are replaced with a hash.
