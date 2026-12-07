@@ -1,0 +1,21 @@
+{
+  "command": "node --experimental-vm-modules loadtest/check-cadence.mjs",
+  "before": {
+    "expected_gap_ms": 1000,
+    "observed_gap_ms": 2000,
+    "result": "failed"
+  },
+  "after": {
+    "expected_gap_ms": 1000,
+    "observed_gap_ms": 1000,
+    "cases": [
+      "http",
+      "timeout",
+      "validation",
+      "mutation-and-observation"
+    ],
+    "all_passed": true,
+    "ambiguous_checkout_retried": false
+  },
+  "node_version": "24.14.1"
+}

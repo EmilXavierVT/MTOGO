@@ -1,0 +1,14 @@
+{
+  "codex_memory_kib": {
+    "Rss": 159704,
+    "Pss": 158118,
+    "Pss_Anon": 48408,
+    "Pss_File": 109710,
+    "Pss_Shmem": 0,
+    "Anonymous": 48408,
+    "Swap": 4908,
+    "SwapPss": 4908
+  },
+  "codex_established_tcp_connections": 2,
+  "codex_connected_unix_sockets": 3
+}

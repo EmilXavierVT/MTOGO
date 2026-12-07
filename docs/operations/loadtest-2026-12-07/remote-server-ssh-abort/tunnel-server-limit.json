@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-07T18:45:22.636Z",
+  "dedicated_forwarding_process": {
+    "pid": 1811522,
+    "fd_count": 1021,
+    "limits": "Max open files            1024                 1048576              files     ",
+    "cmdline": "sshd: root           "
+  },
+  "note": "Transport-only observation; other SSH sessions omitted"
+}

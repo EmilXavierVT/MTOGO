@@ -1,0 +1,8 @@
+{
+  "profile": "full",
+  "started_utc": "2026-12-07T20:14:58.700Z",
+  "status": "aborted",
+  "ended_utc": "2026-12-07T20:18:24.745Z",
+  "k6_exit_code": 105,
+  "stop_reason": "Collector interrupted or failed: TimeoutExpired: Command '['/Users/emilthorsen/Documents/ChatGPT/mtogo-issue-118-20261203/backend/.loadtest/ssh-client/openssh-10.3p1/ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=10', '-p', '22', '-o', 'HostKeyAlias=128.199.42.25', '-o', 'ControlMaster=auto', '-o', 'ControlPersist=60', '-o', 'ControlPath=/tmp/mtogo-ssh-9130idjc/751360fc00624953', 'root@128.199.42.25', 'docker container inspect ed69dba63382c110a8661756bec97b170bfcc9b28bb0407377c5e418b48c740e']' timed out after 30 seconds"
+}

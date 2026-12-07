@@ -1,0 +1,73 @@
+{
+  "system-client": {
+    "passed": false,
+    "acknowledged_connections": 998,
+    "required_connections": 2048,
+    "ssh_exit": 255,
+    "error": "A forwarded connection failed",
+    "seconds": 0.835,
+    "tunnel_error": "poll: Invalid argument",
+    "client_version": "OpenSSH_10.3p1, LibreSSL 3.3.6",
+    "client_sha256": "c7f9f9779c1dd141b04889c6cb214859d0702687e7fde34511bb5fa7af8951f1",
+    "fixture_image": "python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89"
+  },
+  "capable-client": {
+    "passed": true,
+    "acknowledged_connections": 2048,
+    "required_connections": 2048,
+    "ssh_exit": null,
+    "error": null,
+    "seconds": 1.11,
+    "tunnel_error": "",
+    "client_version": "OpenSSH_10.3p1, OpenSSL 3.6.3 9 Jun 2026",
+    "client_sha256": "50502ce7ad0aa251bf6ed99704f17e67b761fbbe699778ec06c5901205f8d157",
+    "fixture_image": "python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89"
+  },
+  "server-limit-reproduction": {
+    "passed": false,
+    "acknowledged_connections": 1015,
+    "required_connections": 2048,
+    "ssh_exit": null,
+    "error": "A forwarded connection failed",
+    "seconds": 0.849,
+    "tunnel_error": "channel 1016: open failed: connect failed: open failed\nchannel 1017: open failed: connect failed: open failed\nchannel 1018: open failed: connect failed: open failed\nchannel 1019: open failed: connect failed: open failed\nchannel 1020: open failed: connect failed: open failed\nchannel 1021: open failed: connect failed: open failed\nchannel 1022: open failed: connect failed: open failed\nchannel 1023: open failed: connect failed: open failed\nchannel 1024: open failed: connect failed: open failed",
+    "client_version": "OpenSSH_10.3p1, OpenSSL 3.6.3 9 Jun 2026",
+    "client_sha256": "50502ce7ad0aa251bf6ed99704f17e67b761fbbe699778ec06c5901205f8d157",
+    "fixture_image": "python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89"
+  },
+  "both-limits-fixed": {
+    "passed": true,
+    "acknowledged_connections": 2048,
+    "required_connections": 2048,
+    "ssh_exit": null,
+    "error": null,
+    "seconds": 1.256,
+    "tunnel_error": "",
+    "session": {
+      "ready": true,
+      "sshd_pid": 37,
+      "parent_comm": "sshd-session",
+      "old_nofile": 1024,
+      "nofile": 16384,
+      "hard_nofile": 1048576
+    },
+    "client_version": "OpenSSH_10.3p1, OpenSSL 3.6.3 9 Jun 2026",
+    "client_sha256": "50502ce7ad0aa251bf6ed99704f17e67b761fbbe699778ec06c5901205f8d157",
+    "fixture_image": "python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89"
+  },
+  "real_droplet_scope": {
+    "test_session_gone": true,
+    "listener_limits": [
+      1024,
+      524288
+    ]
+  },
+  "real_droplet_session": {
+    "ready": true,
+    "sshd_pid": 1849215,
+    "parent_comm": "sshd",
+    "old_nofile": 1024,
+    "nofile": 16384,
+    "hard_nofile": 1048576
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "phase": "hold_1",
+    "from_utc": "2026-12-07T18:28:15.528Z",
+    "to_utc": "2026-12-07T18:33:15.528Z",
+    "url": "http://127.0.0.1:13001/d/mtogo-backend/mtogo-backend?from=1796668095528&to=1796668395528&timezone=utc&var-endpoint=%24__all&var-method=%24__all",
+    "overview": "hold_1-overview.png",
+    "endpoints": "hold_1-endpoints.png",
+    "captured_utc": "2026-12-07T18:47:00.563Z",
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1800,
+      "height": 1100
+    }
+  },
+  {
+    "phase": "hold_10",
+    "from_utc": "2026-12-07T18:31:15.528Z",
+    "to_utc": "2026-12-07T18:36:15.528Z",
+    "url": "http://127.0.0.1:13001/d/mtogo-backend/mtogo-backend?from=1796668275528&to=1796668575528&timezone=utc&var-endpoint=%24__all&var-method=%24__all",
+    "overview": "hold_10-overview.png",
+    "endpoints": "hold_10-endpoints.png",
+    "captured_utc": "2026-12-07T18:47:05.630Z",
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1800,
+      "height": 1100
+    }
+  },
+  {
+    "phase": "hold_100",
+    "from_utc": "2026-12-07T18:34:15.528Z",
+    "to_utc": "2026-12-07T18:39:15.528Z",
+    "url": "http://127.0.0.1:13001/d/mtogo-backend/mtogo-backend?from=1796668455528&to=1796668755528&timezone=utc&var-endpoint=%24__all&var-method=%24__all",
+    "overview": "hold_100-overview.png",
+    "endpoints": "hold_100-endpoints.png",
+    "captured_utc": "2026-12-07T18:47:10.651Z",
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1800,
+      "height": 1100
+    }
+  },
+  {
+    "phase": "hold_500",
+    "from_utc": "2026-12-07T18:37:15.528Z",
+    "to_utc": "2026-12-07T18:42:15.528Z",
+    "url": "http://127.0.0.1:13001/d/mtogo-backend/mtogo-backend?from=1796668635528&to=1796668935528&timezone=utc&var-endpoint=%24__all&var-method=%24__all",
+    "overview": "hold_500-overview.png",
+    "endpoints": "hold_500-endpoints.png",
+    "captured_utc": "2026-12-07T18:47:15.686Z",
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1800,
+      "height": 1100
+    }
+  },
+  {
+    "phase": "hold_1000",
+    "from_utc": "2026-12-07T18:41:30.031Z",
+    "to_utc": "2026-12-07T18:46:30.031Z",
+    "url": "http://127.0.0.1:13001/d/mtogo-backend/mtogo-backend?from=1796668890031&to=1796669190031&timezone=utc&var-endpoint=%24__all&var-method=%24__all",
+    "overview": "hold_1000-overview.png",
+    "endpoints": "hold_1000-endpoints.png",
+    "captured_utc": "2026-12-07T18:47:20.706Z",
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1800,
+      "height": 1100
+    }
+  }
+]

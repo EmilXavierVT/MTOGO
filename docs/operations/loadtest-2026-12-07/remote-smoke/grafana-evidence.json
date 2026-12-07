@@ -1,0 +1,16 @@
+[
+  {
+    "phase": "smoke",
+    "from_utc": "2026-12-07T17:37:45.903Z",
+    "to_utc": "2026-12-07T17:38:18.621Z",
+    "url": "http://127.0.0.1:13001/d/mtogo-backend/mtogo-backend?from=1796665065903&to=1796665098621&timezone=utc&var-endpoint=%24__all&var-method=%24__all",
+    "overview": "smoke-overview.png",
+    "endpoints": "smoke-endpoints.png",
+    "captured_utc": "2026-12-07T17:39:03.585Z",
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1800,
+      "height": 1100
+    }
+  }
+]

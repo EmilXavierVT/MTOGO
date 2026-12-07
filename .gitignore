@@ -15,6 +15,7 @@
 _temp.token
 __pycache__/
 release-plan.json
+.loadtest/
 
 # User-specific stuff
 .idea/**/workspace.xml

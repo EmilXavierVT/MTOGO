@@ -1,0 +1,5 @@
+{
+  "reason": "Dedicated server SSH process reached soft RLIMIT_NOFILE=1024 with 1021 descriptors, causing forwarding channel rejections; stop transport-limited attempt before API-only comparison",
+  "ssh_server_fd_observation": "ssh-server-fd-observation.json",
+  "signal": "SIGINT"
+}

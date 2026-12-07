@@ -1,0 +1,36 @@
+{
+  "observed_network_changes": [
+    {
+      "at_utc": "2026-12-07T20:17:21.699Z",
+      "event": "network changed",
+      "interface": "en0"
+    },
+    {
+      "at_utc": "2026-12-07T20:17:22.004Z",
+      "event": "network changed",
+      "interface": "unspecified"
+    },
+    {
+      "at_utc": "2026-12-07T20:17:22.277Z",
+      "event": "network changed",
+      "interface": "unspecified"
+    },
+    {
+      "at_utc": "2026-12-07T20:17:22.321Z",
+      "event": "network changed",
+      "interface": "en0"
+    },
+    {
+      "at_utc": "2026-12-07T20:17:23.625Z",
+      "event": "network changed",
+      "interface": "en0"
+    }
+  ],
+  "sleep_wake_events_in_window": 0,
+  "raw_network_addresses_excluded": true,
+  "raw_records_retained_privately": true,
+  "ssh_error": "EADDRNOTAVAIL: cannot assign requested address; broken pipe",
+  "initiator": "not established",
+  "collector_command_timeout_seconds": 30,
+  "user_confirmation": "User confirmed this Mac slept or changed connection around the interrupted window; the exact action was not specified."
+}

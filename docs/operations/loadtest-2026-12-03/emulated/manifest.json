@@ -1,0 +1,83 @@
+{
+  "run_id": "af7b0e797474",
+  "environment": "local",
+  "application_commit": "56e6c88df72d99e1c494001f346dc973d3c18a22",
+  "image_id": "sha256:e0d7155ab79692f46a4659619bebe63e6cbf09be6af577f13903c883916b99c0",
+  "raw_k6_samples_sha256": "3f12454a44976796ee6af0fa702111dcfb036c004c7ccd0d7eea63bd120830f4",
+  "raw_samples_retained_privately": ".loadtest/local-af7b0e797474/samples.json.gz",
+  "normalized_request_rows": 247,
+  "normalized_fields": [
+    "completed_utc",
+    "wall_ms",
+    "method",
+    "endpoint",
+    "phase",
+    "status",
+    "ok",
+    "http_ok",
+    "error_kind"
+  ],
+  "credentials_included": false,
+  "files": {
+    "container-exit.json": {
+      "bytes": 108,
+      "sha256": "7841bf0baeec85e60afb4b61eaa6c690aa2af3b517d61ceeb51a7ee449dce7f6"
+    },
+    "dataset.json": {
+      "bytes": 426,
+      "sha256": "f3a72b1933365f8a6a1daaa0e9123f364f5171bc374ab91cc3da2c87abc7cc3f"
+    },
+    "endpoints.csv": {
+      "bytes": 5699,
+      "sha256": "da09240a5bf4dc71939223cb1b3761876e809da1afb519746a3f6816ef64c288"
+    },
+    "environment.json": {
+      "bytes": 2179,
+      "sha256": "7dd702ba86cace86b30ca4742789c5cba1e25cd434a0f64f64580e2077468f0f"
+    },
+    "grafana-evidence.json": {
+      "bytes": 504,
+      "sha256": "29b653507018ac54d06f3a0e28b2906dac0a18bd7585dcdaadef6f0d69c54c69"
+    },
+    "hold_1-endpoints.png": {
+      "bytes": 198142,
+      "sha256": "208a43dc675ca2156535f69f180a5cacf13da6edd86b709a5dd1cd0ba1de2c66"
+    },
+    "hold_1-overview.png": {
+      "bytes": 136796,
+      "sha256": "62688205aed23f661b157602cfbfe31d7b55db52a353fb4300ed22dbdb23da3c"
+    },
+    "preflight-run.json": {
+      "bytes": 2451,
+      "sha256": "d21bffb4045d7ce00a140e6b146a7344bd0179b12c46061c19c33a69c790ba1a"
+    },
+    "preflight.json": {
+      "bytes": 2453,
+      "sha256": "4a78de7d08f1e6b4ff7d434f34904e58e01be2f445d9b5780f94f02828276d5f"
+    },
+    "prometheus-targets.json": {
+      "bytes": 1234,
+      "sha256": "35786bac0a2438d4685b302a8023feee30428426afd78a30dc2284372e6f5bc9"
+    },
+    "prometheus.json": {
+      "bytes": 26490,
+      "sha256": "80c070e144094cb6ebf932c392a7c4fbbb169808a374c60ba4eb2b8d48ed8807"
+    },
+    "report.md": {
+      "bytes": 6874,
+      "sha256": "241bbdd6679f06a71af3d261713e6c10620c849dfb0de297c8b39b3ff6307245"
+    },
+    "requests.csv.gz": {
+      "bytes": 2260,
+      "sha256": "f5f06e90302ac5dc489605815221da39dd2112d49069abf55a450f1386b18b4d"
+    },
+    "resources.jsonl": {
+      "bytes": 29821,
+      "sha256": "10b72a8e9a81c3047e03eb8ebb103c093d56fdafc51739a023b5e51d78348f37"
+    },
+    "summary.json": {
+      "bytes": 34312,
+      "sha256": "bee89c1c89b4f6d64d4094fbe5e465aeca8e23529b5343b264f9c72fb0d67ff0"
+    }
+  }
+}

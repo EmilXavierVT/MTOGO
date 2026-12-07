@@ -12,6 +12,7 @@ Semesterprojekt: en webapplikation til bestilling og levering af mad med en doku
 - [Buddets leveringsinterface](docs/courier-delivery-api.md)
 - [CI, deployment og gendannelse](docs/deployment.md)
 - [Automatiske og versionsstyrede databasemigrationer](docs/database-migrations.md)
+- [Isolerede belastningstests og svartidsmålinger](docs/load-testing.md)
 - [GitHub Projects](https://github.com/users/EmilXavierVT/projects/7)
 - [Skabelon til flow review](docs/flow-reviews/template.md)
 

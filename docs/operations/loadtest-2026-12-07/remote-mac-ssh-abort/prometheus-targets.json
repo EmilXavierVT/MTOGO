@@ -1,0 +1,37 @@
+{
+  "status": "success",
+  "data": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "host.docker.internal:19464",
+          "__always_scrape_classic_histograms__": "false",
+          "__convert_classic_histograms_to_nhcb__": "false",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_native_histograms__": "false",
+          "__scrape_timeout__": "10s",
+          "job": "mtogo-backend"
+        },
+        "labels": {
+          "instance": "host.docker.internal:19464",
+          "job": "mtogo-backend"
+        },
+        "scrapePool": "mtogo-backend",
+        "scrapeUrl": "http://host.docker.internal:19464/metrics",
+        "globalUrl": "http://host.docker.internal:19464/metrics",
+        "lastError": "Get \"http://host.docker.internal:19464/metrics\": dial tcp 192.168.65.254:19464: connect: connection refused",
+        "lastScrape": "2026-12-07T18:00:29.515081964Z",
+        "lastScrapeDuration": 0.00141425,
+        "health": "down",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "mtogo-backend": 0
+    }
+  }
+}

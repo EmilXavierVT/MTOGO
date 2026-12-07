@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-12-05T20:37:27.457Z",
+  "ssh_refusals_cause": "Runner opened fresh connections often enough to hit the existing UFW limit: 6 new connections within 30 seconds.",
+  "ssh_reuse_verified": true,
+  "complete_sixty_second_observation": true,
+  "sample_count": 13,
+  "sample_span_seconds": 63.64733950002119,
+  "available_memory_min_mib": 687.52734375,
+  "available_memory_max_mib": 712.171875,
+  "required_available_memory_mib": 896,
+  "average_cpu_percent": 4.689108910891093,
+  "allowed": false,
+  "reason": "Available host RAM is below 896 MiB",
+  "measured_traffic_started": false,
+  "remote_test_resources_created": false,
+  "server_firewall_changed": false
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "58811f2151a4",
+  "users": 2010,
+  "customers": 1000,
+  "couriers": 1000,
+  "owners": 10,
+  "non_synthetic_users": 0,
+  "restaurants": 10,
+  "products": 150,
+  "orders": 102,
+  "order_states": {
+    "READY_FOR_DELIVERY": 2,
+    "DELIVERED": 96,
+    "ACCEPTED": 1,
+    "PENDING": 3
+  },
+  "deliveries": 97,
+  "delivered": 96,
+  "wrong_bonus": 0,
+  "inconsistent_deliveries": 0,
+  "non_synthetic_orders": 0
+}

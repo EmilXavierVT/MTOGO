@@ -1,6 +1,7 @@
 .git
 .github
 .idea
+.loadtest
 target
 **/.env*
 **/config.properties

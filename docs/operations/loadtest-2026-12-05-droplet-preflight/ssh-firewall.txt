@@ -1,0 +1,12 @@
+dat2sem
+Status: active
+22/tcp                     LIMIT       Anywhere                  
+22/tcp (v6)                LIMIT       Anywhere (v6)             
+:ufw-user-limit - [0:0]
+:ufw-user-limit-accept - [0:0]
+[19859:1137205] -A ufw-user-input -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m recent --set --name DEFAULT --mask 255.255.255.255 --rsource 
+[2407:130528] -A ufw-user-input -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m recent --update --seconds 30 --hitcount 6 --name DEFAULT --mask 255.255.255.255 --rsource -j ufw-user-limit
+[17452:1006677] -A ufw-user-input -p tcp -m tcp --dport 22 -j ufw-user-limit-accept
+[965:52327] -A ufw-user-limit -m limit --limit 3/min -j LOG --log-prefix "[UFW LIMIT BLOCK] "
+[2407:130528] -A ufw-user-limit -j REJECT --reject-with icmp-port-unreachable
+[17452:1006677] -A ufw-user-limit-accept -j ACCEPT

@@ -1,0 +1,19 @@
+{
+  "run_id": "0cc05bb3861b",
+  "users": 2010,
+  "customers": 1000,
+  "couriers": 1000,
+  "owners": 10,
+  "non_synthetic_users": 0,
+  "restaurants": 10,
+  "products": 150,
+  "orders": 4,
+  "order_states": {
+    "DELIVERED": 4
+  },
+  "deliveries": 4,
+  "delivered": 4,
+  "wrong_bonus": 0,
+  "inconsistent_deliveries": 0,
+  "non_synthetic_orders": 0
+}

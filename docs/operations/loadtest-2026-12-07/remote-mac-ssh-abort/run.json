@@ -1,0 +1,8 @@
+{
+  "profile": "full",
+  "started_utc": "2026-12-07T17:47:49.300Z",
+  "status": "aborted",
+  "ended_utc": "2026-12-07T18:00:12.947Z",
+  "k6_exit_code": 105,
+  "stop_reason": "SSH tunnel was lost"
+}

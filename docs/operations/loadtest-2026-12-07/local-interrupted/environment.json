@@ -1,0 +1,73 @@
+{
+  "environment": "local",
+  "run_id": "0cc05bb3861b",
+  "source": {
+    "commit": "65d6ef2184f93fcdc6e35ff1648da4fca49e5634",
+    "tree_sha256": "a26f37c4bae7c1fd4a273930d539b6d4d6b3e1dd0a9b655decefbce0b994f8a3",
+    "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+    "workload_sha256": "2c197482f858064be18dedcaae7de0598b0b4caabba4d5689ce9273e16e1b2db",
+    "dirty": false
+  },
+  "preparation_checkout": {
+    "commit": "65d6ef2184f93fcdc6e35ff1648da4fca49e5634",
+    "tree_sha256": "a26f37c4bae7c1fd4a273930d539b6d4d6b3e1dd0a9b655decefbce0b994f8a3",
+    "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+    "workload_sha256": "2c197482f858064be18dedcaae7de0598b0b4caabba4d5689ce9273e16e1b2db",
+    "dirty": false
+  },
+  "application_image": {
+    "id": "sha256:fd0edd076a7b19ebe1c1bcc3199cc2d6b170174e4d70508dd97e48a5568b0103",
+    "repo_digests": [],
+    "architecture": "arm64",
+    "os": "linux"
+  },
+  "docker_host": {
+    "Architecture": "aarch64",
+    "NCPU": 14,
+    "MemTotal": 8217473024,
+    "ServerVersion": "28.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "generator_host": {
+    "Architecture": "aarch64",
+    "NCPU": 14,
+    "MemTotal": 8217473024,
+    "ServerVersion": "28.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "emulated_backend": false,
+  "k6_image": "grafana/k6:2.4.0",
+  "k6_image_id": "sha256:acb725f7c93ebf7f7cf3491c7955993c0799bc02ae4b93444d1305ce7267b609",
+  "k6_repo_digests": [
+    "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276"
+  ],
+  "k6_limits": {
+    "memory_bytes": 3221225472,
+    "cpus": 4
+  },
+  "java": "Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -Djakarta.persistence.schema-generation.database.action=validate\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "limits": {
+    "db": {
+      "memory_bytes": 134217728,
+      "nano_cpus": 250000000,
+      "image": "sha256:651ddcd1c769a6d94cf4aaca9756f2abb6acd65e712f4a386a2ff4e730586d5b"
+    },
+    "backend": {
+      "memory_bytes": 402653184,
+      "nano_cpus": 500000000,
+      "image": "sha256:fd0edd076a7b19ebe1c1bcc3199cc2d6b170174e4d70508dd97e48a5568b0103"
+    },
+    "address": {
+      "memory_bytes": 33554432,
+      "nano_cpus": 100000000,
+      "image": "sha256:5a91d90f47ddf9d10646f1eeb62461b69c322d9b955723495c457dec1fe8bc62"
+    }
+  },
+  "configuration": {
+    "think_seconds": 1,
+    "request_timeout_seconds": 30,
+    "max_vus": 1000,
+    "address_dependency": "deterministic isolated nginx fixture",
+    "platform": "linux/arm64"
+  }
+}

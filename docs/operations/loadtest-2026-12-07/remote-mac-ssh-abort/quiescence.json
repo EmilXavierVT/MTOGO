@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-07T18:00:38.008Z",
+  "purpose": "Freeze persisted state after measured traffic",
+  "backend_running": false,
+  "address_running": false,
+  "dataset": {
+    "run_id": "b48553abd202",
+    "users": 2010,
+    "customers": 1000,
+    "couriers": 1000,
+    "owners": 10,
+    "non_synthetic_users": 0,
+    "restaurants": 10,
+    "products": 150,
+    "orders": 104,
+    "order_states": {
+      "UNDER_DELIVERY": 1,
+      "READY_FOR_DELIVERY": 1,
+      "DELIVERED": 98,
+      "ACCEPTED": 1,
+      "PENDING": 3
+    },
+    "deliveries": 100,
+    "delivered": 98,
+    "wrong_bonus": 0,
+    "inconsistent_deliveries": 0,
+    "non_synthetic_orders": 0
+  }
+}

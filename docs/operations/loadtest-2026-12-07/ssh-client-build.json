@@ -1,0 +1,7 @@
+{
+  "release": "OpenSSH_10.3p1",
+  "archive_sha256": "56682a36bb92dcf4b4f016fd8ec8e74059b79a8de25c15d670d731e7d18e45f4",
+  "CPPFLAGS": "-DFD_SETSIZE=16384 -D_DARWIN_UNLIMITED_SELECT",
+  "openssl_prefix": "/opt/homebrew/opt/openssl@3",
+  "system_ssh_unchanged": true
+}

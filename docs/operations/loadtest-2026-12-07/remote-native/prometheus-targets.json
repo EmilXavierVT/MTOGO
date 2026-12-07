@@ -1,0 +1,37 @@
+{
+  "status": "success",
+  "data": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "host.docker.internal:19464",
+          "__always_scrape_classic_histograms__": "false",
+          "__convert_classic_histograms_to_nhcb__": "false",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_native_histograms__": "false",
+          "__scrape_timeout__": "10s",
+          "job": "mtogo-backend"
+        },
+        "labels": {
+          "instance": "host.docker.internal:19464",
+          "job": "mtogo-backend"
+        },
+        "scrapePool": "mtogo-backend",
+        "scrapeUrl": "http://host.docker.internal:19464/metrics",
+        "globalUrl": "http://host.docker.internal:19464/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-07T20:56:51.831053667Z",
+        "lastScrapeDuration": 0.171608458,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "mtogo-backend": 0
+    }
+  }
+}

@@ -1,0 +1,1051 @@
+{
+  "local-native": {
+    "summary": {
+      "status": "completed",
+      "started_utc": "2026-12-07T19:48:03.958Z",
+      "ended_utc": "2026-12-07T20:08:35.121Z",
+      "duration_seconds": 1231.1630001068115,
+      "max_vus": 1000,
+      "total_requests": 21068,
+      "total_failed_requests": 18968,
+      "raw_samples_truncated": false,
+      "journeys": {
+        "journeys_started": 17406,
+        "sessions_authenticated": 75,
+        "journeys_completed": 102,
+        "journeys_incomplete": 17272,
+        "journeys_quarantined": 11
+      },
+      "unfinished_journeys": 32,
+      "dataset": {
+        "run_id": "ad4a5875f8bb",
+        "users": 2010,
+        "customers": 1000,
+        "couriers": 1000,
+        "owners": 10,
+        "non_synthetic_users": 0,
+        "restaurants": 10,
+        "products": 150,
+        "orders": 110,
+        "order_states": {
+          "READY_FOR_DELIVERY": 4,
+          "DELIVERED": 103,
+          "ACCEPTED": 1,
+          "PENDING": 2
+        },
+        "deliveries": 106,
+        "delivered": 103,
+        "wrong_bonus": 0,
+        "inconsistent_deliveries": 0,
+        "non_synthetic_orders": 0
+      }
+    },
+    "environment": {
+      "environment": "local",
+      "run_id": "ad4a5875f8bb",
+      "source": {
+        "commit": "523abdaf21a2fce62cc87b522aff9132eb5a9d04",
+        "tree_sha256": "b57c81ed74a9f8e5533324b13b29075491f2c4f65cb37cad08d4d5fc4b13d56b",
+        "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+        "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+        "dirty": false
+      },
+      "ssh_client": {
+        "path": "/Users/emilthorsen/Documents/ChatGPT/mtogo-issue-118-20261203/backend/.loadtest/ssh-client/openssh-10.3p1/ssh",
+        "sha256": "50502ce7ad0aa251bf6ed99704f17e67b761fbbe699778ec06c5901205f8d157",
+        "version": "OpenSSH_10.3p1, OpenSSL 3.6.3 9 Jun 2026"
+      },
+      "preparation_checkout": {
+        "commit": "523abdaf21a2fce62cc87b522aff9132eb5a9d04",
+        "tree_sha256": "b57c81ed74a9f8e5533324b13b29075491f2c4f65cb37cad08d4d5fc4b13d56b",
+        "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+        "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+        "dirty": false
+      },
+      "application_image": {
+        "id": "sha256:2c2430ce5d4a7bca088f4b392729f07ceb5c1653ad3b1a44ebb92e00f1679e68",
+        "repo_digests": [],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "docker_host": {
+        "Architecture": "aarch64",
+        "NCPU": 14,
+        "MemTotal": 8217473024,
+        "ServerVersion": "28.4.0",
+        "OperatingSystem": "Docker Desktop"
+      },
+      "generator_host": {
+        "Architecture": "aarch64",
+        "NCPU": 14,
+        "MemTotal": 8217473024,
+        "ServerVersion": "28.4.0",
+        "OperatingSystem": "Docker Desktop"
+      },
+      "emulated_backend": false,
+      "k6_image": "grafana/k6:2.4.0",
+      "k6_image_id": "sha256:acb725f7c93ebf7f7cf3491c7955993c0799bc02ae4b93444d1305ce7267b609",
+      "k6_repo_digests": [
+        "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276"
+      ],
+      "k6_limits": {
+        "memory_bytes": 3221225472,
+        "cpus": 4
+      },
+      "java": "Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -Djakarta.persistence.schema-generation.database.action=validate\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+      "limits": {
+        "db": {
+          "memory_bytes": 134217728,
+          "nano_cpus": 250000000,
+          "image": "sha256:47b5f34bd8b21f6dc6afa82290109bf47a83cbbad692d1a819828140acee02da"
+        },
+        "backend": {
+          "memory_bytes": 402653184,
+          "nano_cpus": 500000000,
+          "image": "sha256:2c2430ce5d4a7bca088f4b392729f07ceb5c1653ad3b1a44ebb92e00f1679e68"
+        },
+        "address": {
+          "memory_bytes": 33554432,
+          "nano_cpus": 100000000,
+          "image": "sha256:5a91d90f47ddf9d10646f1eeb62461b69c322d9b955723495c457dec1fe8bc62"
+        }
+      },
+      "configuration": {
+        "think_seconds": 1,
+        "request_timeout_seconds": 30,
+        "max_vus": 1000,
+        "address_dependency": "deterministic isolated nginx fixture",
+        "platform": "linux/arm64"
+      }
+    },
+    "total": {
+      "samples": 21068,
+      "p50_ms": 30001.0,
+      "p95_ms": 30007.0,
+      "p99_ms": 30011.0,
+      "success_latency": {
+        "p50_ms": 6.0,
+        "p95_ms": 27800.05,
+        "p99_ms": 28991.089999999975
+      },
+      "successful_samples": 2100,
+      "rps": 17.11227513998732,
+      "errors": 18968,
+      "error_rate": 0.9003227643820011,
+      "http_errors": 18968,
+      "error_kinds": {
+        "http": 2594,
+        "timeout": 16371,
+        "transport": 3
+      },
+      "status_counts": {
+        "200": 1782,
+        "201": 216,
+        "204": 102,
+        "500": 1025,
+        "401": 1569,
+        "0": 16374
+      },
+      "tail_sample_warning": false
+    },
+    "holds": [
+      {
+        "phase": "hold_1",
+        "from": 1796672883.958,
+        "to": 1796673063.958,
+        "target_vus": 1,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 1,
+        "samples": 176,
+        "p50_ms": 8.0,
+        "p95_ms": 26.0,
+        "p99_ms": 417.0,
+        "success_latency": {
+          "p50_ms": 8.0,
+          "p95_ms": 26.0,
+          "p99_ms": 417.0
+        },
+        "successful_samples": 176,
+        "rps": 0.9777777777777777,
+        "errors": 0,
+        "error_rate": 0.0,
+        "http_errors": 0,
+        "error_kinds": {},
+        "status_counts": {
+          "200": 144,
+          "201": 22,
+          "204": 10
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_10",
+        "from": 1796673123.958,
+        "to": 1796673243.958,
+        "target_vus": 10,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 10,
+        "samples": 1189,
+        "p50_ms": 5.0,
+        "p95_ms": 9.0,
+        "p99_ms": 13.11999999999989,
+        "success_latency": {
+          "p50_ms": 5.0,
+          "p95_ms": 9.0,
+          "p99_ms": 13.11999999999989
+        },
+        "successful_samples": 1189,
+        "rps": 9.908333333333333,
+        "errors": 0,
+        "error_rate": 0.0,
+        "http_errors": 0,
+        "error_kinds": {},
+        "status_counts": {
+          "200": 967,
+          "201": 149,
+          "204": 73
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_100",
+        "from": 1796673303.958,
+        "to": 1796673423.958,
+        "target_vus": 100,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 100,
+        "samples": 1538,
+        "p50_ms": 103.0,
+        "p95_ms": 27623.849999999988,
+        "p99_ms": 28957.80999999999,
+        "success_latency": {
+          "p50_ms": 27308.0,
+          "p95_ms": 29179.95,
+          "p99_ms": 29338.93
+        },
+        "successful_samples": 164,
+        "rps": 12.816666666666666,
+        "errors": 1374,
+        "error_rate": 0.893368010403121,
+        "http_errors": 1374,
+        "error_kinds": {
+          "http": 1370,
+          "timeout": 4
+        },
+        "status_counts": {
+          "200": 164,
+          "401": 1092,
+          "500": 278,
+          "0": 4
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_500",
+        "from": 1796673483.958,
+        "to": 1796673603.958,
+        "target_vus": 500,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 500,
+        "samples": 2043,
+        "p50_ms": 30001.0,
+        "p95_ms": 30006.0,
+        "p99_ms": 30010.0,
+        "success_latency": {
+          "p50_ms": 23509.0,
+          "p95_ms": 29163.2,
+          "p99_ms": 29799.52
+        },
+        "successful_samples": 45,
+        "rps": 17.025,
+        "errors": 1998,
+        "error_rate": 0.9779735682819384,
+        "http_errors": 1998,
+        "error_kinds": {
+          "http": 369,
+          "timeout": 1629
+        },
+        "status_counts": {
+          "500": 268,
+          "0": 1629,
+          "401": 101,
+          "200": 45
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_1000",
+        "from": 1796673663.958,
+        "to": 1796674023.958,
+        "target_vus": 1000,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 1000,
+        "samples": 11592,
+        "p50_ms": 30002.0,
+        "p95_ms": 30009.0,
+        "p99_ms": 30011.0,
+        "success_latency": {
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "successful_samples": 0,
+        "rps": 32.2,
+        "errors": 11592,
+        "error_rate": 1.0,
+        "http_errors": 11592,
+        "error_kinds": {
+          "timeout": 11584,
+          "http": 7,
+          "transport": 1
+        },
+        "status_counts": {
+          "0": 11585,
+          "401": 7
+        },
+        "tail_sample_warning": false
+      }
+    ],
+    "resources": {
+      "min_available_mib": 5137.90625,
+      "average_host_cpu_percent": 3.567230463509541,
+      "all_production_probes_ok": true,
+      "samples": 123,
+      "peak": {
+        "db": {
+          "cpu_percent": 2.71,
+          "memory_mib": 50.74
+        },
+        "backend": {
+          "cpu_percent": 59.59,
+          "memory_mib": 364.1
+        },
+        "address": {
+          "cpu_percent": 0.03,
+          "memory_mib": 3.145
+        },
+        "generator": {
+          "cpu_percent": 20.64,
+          "memory_mib": 492.8
+        }
+      }
+    },
+    "comparison": [
+      {
+        "phase": "hold_1",
+        "from": "2026-12-07T19:46:03.958Z",
+        "to": "2026-12-07T19:51:03.958Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 3,
+          "p50_ms": 438.0,
+          "p95_ms": 1417.1999999999998,
+          "p99_ms": 1504.24,
+          "success_latency": {
+            "p50_ms": 438.0,
+            "p95_ms": 1417.1999999999998,
+            "p99_ms": 1504.24
+          },
+          "successful_samples": 3,
+          "rps": 0.01,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 3
+          },
+          "tail_sample_warning": true
+        },
+        "server_login": {
+          "rps": 0.0,
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "p99_seconds": null
+        }
+      },
+      {
+        "phase": "hold_10",
+        "from": "2026-12-07T19:49:03.958Z",
+        "to": "2026-12-07T19:54:03.958Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 27,
+          "p50_ms": 497.0,
+          "p95_ms": 561.0,
+          "p99_ms": 573.7,
+          "success_latency": {
+            "p50_ms": 497.0,
+            "p95_ms": 561.0,
+            "p99_ms": 573.7
+          },
+          "successful_samples": 27,
+          "rps": 0.09,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 27
+          },
+          "tail_sample_warning": true
+        },
+        "server_login": {
+          "rps": 0.09473850418428392,
+          "p50_seconds": 0.44852941176470584,
+          "p95_seconds": 0.9324999999999999,
+          "p99_seconds": 0.9865
+        }
+      },
+      {
+        "phase": "hold_100",
+        "from": "2026-12-07T19:52:03.958Z",
+        "to": "2026-12-07T19:57:03.958Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 529,
+          "p50_ms": 20200.0,
+          "p95_ms": 28594.6,
+          "p99_ms": 29302.88,
+          "success_latency": {
+            "p50_ms": 26219.0,
+            "p95_ms": 28959.55,
+            "p99_ms": 29305.73
+          },
+          "successful_samples": 228,
+          "rps": 1.7633333333333334,
+          "errors": 301,
+          "error_rate": 0.5689981096408318,
+          "http_errors": 301,
+          "error_kinds": {
+            "http": 300,
+            "timeout": 1
+          },
+          "status_counts": {
+            "200": 228,
+            "500": 300,
+            "0": 1
+          },
+          "tail_sample_warning": false
+        },
+        "server_login": {
+          "rps": 1.7823039977237414,
+          "p50_seconds": 10.0,
+          "p95_seconds": 10.0,
+          "p99_seconds": 10.0
+        }
+      },
+      {
+        "phase": "hold_500",
+        "from": "2026-12-07T19:55:03.958Z",
+        "to": "2026-12-07T20:00:03.958Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 2891,
+          "p50_ms": 30000.0,
+          "p95_ms": 30005.0,
+          "p99_ms": 30009.0,
+          "success_latency": {
+            "p50_ms": 26994.0,
+            "p95_ms": 29263.2,
+            "p99_ms": 29831.0
+          },
+          "successful_samples": 269,
+          "rps": 9.636666666666667,
+          "errors": 2622,
+          "error_rate": 0.9069526115530958,
+          "http_errors": 2622,
+          "error_kinds": {
+            "http": 998,
+            "timeout": 1624
+          },
+          "status_counts": {
+            "200": 269,
+            "500": 998,
+            "0": 1624
+          },
+          "tail_sample_warning": false
+        },
+        "server_login": {
+          "rps": 8.287945794912819,
+          "p50_seconds": 10.0,
+          "p95_seconds": 10.0,
+          "p99_seconds": 10.0
+        }
+      },
+      {
+        "phase": "hold_1000",
+        "from": "2026-12-07T20:02:03.958Z",
+        "to": "2026-12-07T20:07:03.958Z",
+        "entirely_in_hold": true,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 9513,
+          "p50_ms": 30002.0,
+          "p95_ms": 30009.0,
+          "p99_ms": 30011.0,
+          "success_latency": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null
+          },
+          "successful_samples": 0,
+          "rps": 31.71,
+          "errors": 9513,
+          "error_rate": 1.0,
+          "http_errors": 9513,
+          "error_kinds": {
+            "timeout": 9513
+          },
+          "status_counts": {
+            "0": 9513
+          },
+          "tail_sample_warning": false
+        },
+        "server_login": {
+          "rps": 12.74372550464381,
+          "p50_seconds": 10.0,
+          "p95_seconds": 10.0,
+          "p99_seconds": 10.0
+        }
+      }
+    ]
+  },
+  "remote-native": {
+    "summary": {
+      "status": "completed",
+      "started_utc": "2026-12-07T20:36:12.109Z",
+      "ended_utc": "2026-12-07T20:56:49.484Z",
+      "duration_seconds": 1237.375,
+      "max_vus": 1000,
+      "total_requests": 20418,
+      "total_failed_requests": 18439,
+      "raw_samples_truncated": false,
+      "journeys": {
+        "journeys_started": 17389,
+        "sessions_authenticated": 86,
+        "journeys_completed": 95,
+        "journeys_incomplete": 17263,
+        "journeys_quarantined": 8
+      },
+      "unfinished_journeys": 31,
+      "dataset": {
+        "run_id": "58811f2151a4",
+        "users": 2010,
+        "customers": 1000,
+        "couriers": 1000,
+        "owners": 10,
+        "non_synthetic_users": 0,
+        "restaurants": 10,
+        "products": 150,
+        "orders": 102,
+        "order_states": {
+          "READY_FOR_DELIVERY": 2,
+          "DELIVERED": 96,
+          "ACCEPTED": 1,
+          "PENDING": 3
+        },
+        "deliveries": 97,
+        "delivered": 96,
+        "wrong_bonus": 0,
+        "inconsistent_deliveries": 0,
+        "non_synthetic_orders": 0
+      }
+    },
+    "environment": {
+      "environment": "droplet",
+      "run_id": "58811f2151a4",
+      "source": {
+        "commit": "523abdaf21a2fce62cc87b522aff9132eb5a9d04",
+        "tree_sha256": "b57c81ed74a9f8e5533324b13b29075491f2c4f65cb37cad08d4d5fc4b13d56b",
+        "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+        "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+        "dirty": false
+      },
+      "ssh_client": {
+        "path": "/Users/emilthorsen/Documents/ChatGPT/mtogo-issue-118-20261203/backend/.loadtest/ssh-client/openssh-10.3p1/ssh",
+        "sha256": "50502ce7ad0aa251bf6ed99704f17e67b761fbbe699778ec06c5901205f8d157",
+        "version": "OpenSSH_10.3p1, OpenSSL 3.6.3 9 Jun 2026"
+      },
+      "preparation_checkout": {
+        "commit": "cee7eedfc4c32412d9372213199c17b1c1609b95",
+        "tree_sha256": "43a61be57a6c7973e4ff0c4bc47dac7d0d1c77a6c91a68e44b9be5855783bff3",
+        "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+        "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+        "dirty": false
+      },
+      "application_image": {
+        "id": "sha256:70e5f4eb686b7c5ab9421397015955c30e7b49585f7235f831b82a824d7ba510",
+        "repo_digests": [],
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "docker_host": {
+        "Architecture": "x86_64",
+        "NCPU": 2,
+        "MemTotal": 2058948608,
+        "ServerVersion": "28.5.1",
+        "OperatingSystem": "Ubuntu 22.04.5 LTS"
+      },
+      "generator_host": {
+        "Architecture": "aarch64",
+        "NCPU": 14,
+        "MemTotal": 8217473024,
+        "ServerVersion": "28.4.0",
+        "OperatingSystem": "Docker Desktop"
+      },
+      "emulated_backend": false,
+      "k6_image": "grafana/k6:2.4.0",
+      "k6_image_id": "sha256:acb725f7c93ebf7f7cf3491c7955993c0799bc02ae4b93444d1305ce7267b609",
+      "k6_repo_digests": [
+        "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276"
+      ],
+      "k6_limits": {
+        "memory_bytes": 3221225472,
+        "cpus": 4
+      },
+      "java": "Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -Djakarta.persistence.schema-generation.database.action=validate\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+      "limits": {
+        "db": {
+          "memory_bytes": 134217728,
+          "nano_cpus": 250000000,
+          "image": "sha256:27aa017e1766f3ab3af3701c15f045b222603c679d06876caadc9d24f6093ade"
+        },
+        "backend": {
+          "memory_bytes": 402653184,
+          "nano_cpus": 500000000,
+          "image": "sha256:70e5f4eb686b7c5ab9421397015955c30e7b49585f7235f831b82a824d7ba510"
+        },
+        "address": {
+          "memory_bytes": 33554432,
+          "nano_cpus": 100000000,
+          "image": "sha256:c318e336065b17ff460aeac6d14bce5d0b13e35f25d5cb1843b635359fc00c9a"
+        }
+      },
+      "configuration": {
+        "think_seconds": 1,
+        "request_timeout_seconds": 30,
+        "max_vus": 1000,
+        "address_dependency": "deterministic isolated nginx fixture",
+        "platform": "linux/amd64"
+      }
+    },
+    "total": {
+      "samples": 20418,
+      "p50_ms": 30002.0,
+      "p95_ms": 30007.0,
+      "p99_ms": 30010.0,
+      "success_latency": {
+        "p50_ms": 87.0,
+        "p95_ms": 27501.1,
+        "p99_ms": 29137.52
+      },
+      "successful_samples": 1979,
+      "rps": 16.501060713203355,
+      "errors": 18439,
+      "error_rate": 0.903075717504163,
+      "http_errors": 18439,
+      "error_kinds": {
+        "http": 1967,
+        "timeout": 16471,
+        "transport": 1
+      },
+      "status_counts": {
+        "200": 1686,
+        "201": 198,
+        "204": 95,
+        "500": 869,
+        "401": 1098,
+        "0": 16472
+      },
+      "tail_sample_warning": false
+    },
+    "holds": [
+      {
+        "phase": "hold_1",
+        "from": 1796675772.109,
+        "to": 1796675952.109,
+        "target_vus": 1,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 1,
+        "samples": 157,
+        "p50_ms": 86.0,
+        "p95_ms": 319.9999999999999,
+        "p99_ms": 1187.6399999999985,
+        "success_latency": {
+          "p50_ms": 86.0,
+          "p95_ms": 319.9999999999999,
+          "p99_ms": 1187.6399999999985
+        },
+        "successful_samples": 157,
+        "rps": 0.8722222222222222,
+        "errors": 0,
+        "error_rate": 0.0,
+        "http_errors": 0,
+        "error_kinds": {},
+        "status_counts": {
+          "200": 129,
+          "201": 19,
+          "204": 9
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_10",
+        "from": 1796676012.109,
+        "to": 1796676132.109,
+        "target_vus": 10,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 10,
+        "samples": 1096,
+        "p50_ms": 78.0,
+        "p95_ms": 147.0,
+        "p99_ms": 257.6499999999994,
+        "success_latency": {
+          "p50_ms": 78.0,
+          "p95_ms": 147.0,
+          "p99_ms": 257.6499999999994
+        },
+        "successful_samples": 1096,
+        "rps": 9.133333333333333,
+        "errors": 0,
+        "error_rate": 0.0,
+        "http_errors": 0,
+        "error_kinds": {},
+        "status_counts": {
+          "200": 893,
+          "201": 137,
+          "204": 66
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_100",
+        "from": 1796676192.109,
+        "to": 1796676312.109,
+        "target_vus": 100,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 100,
+        "samples": 1150,
+        "p50_ms": 107.0,
+        "p95_ms": 27717.8,
+        "p99_ms": 30001.0,
+        "success_latency": {
+          "p50_ms": 26890.0,
+          "p95_ms": 29012.4,
+          "p99_ms": 29344.48
+        },
+        "successful_samples": 179,
+        "rps": 9.583333333333334,
+        "errors": 971,
+        "error_rate": 0.8443478260869566,
+        "http_errors": 971,
+        "error_kinds": {
+          "timeout": 21,
+          "http": 950
+        },
+        "status_counts": {
+          "0": 21,
+          "200": 179,
+          "401": 725,
+          "500": 225
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_500",
+        "from": 1796676372.109,
+        "to": 1796676492.109,
+        "target_vus": 500,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 500,
+        "samples": 2011,
+        "p50_ms": 30001.0,
+        "p95_ms": 30004.0,
+        "p99_ms": 30006.0,
+        "success_latency": {
+          "p50_ms": 27183.0,
+          "p95_ms": 29448.5,
+          "p99_ms": 29637.32
+        },
+        "successful_samples": 27,
+        "rps": 16.758333333333333,
+        "errors": 1984,
+        "error_rate": 0.9865738438587768,
+        "http_errors": 1984,
+        "error_kinds": {
+          "http": 288,
+          "timeout": 1696
+        },
+        "status_counts": {
+          "500": 223,
+          "0": 1696,
+          "401": 65,
+          "200": 27
+        },
+        "tail_sample_warning": false
+      },
+      {
+        "phase": "hold_1000",
+        "from": 1796676552.109,
+        "to": 1796676912.109,
+        "target_vus": 1000,
+        "complete": true,
+        "reached": true,
+        "observed_max_vus": 1000,
+        "samples": 11580,
+        "p50_ms": 30002.0,
+        "p95_ms": 30008.0,
+        "p99_ms": 30010.0,
+        "success_latency": {
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "successful_samples": 0,
+        "rps": 32.166666666666664,
+        "errors": 11580,
+        "error_rate": 1.0,
+        "http_errors": 11580,
+        "error_kinds": {
+          "timeout": 11579,
+          "http": 1
+        },
+        "status_counts": {
+          "0": 11579,
+          "401": 1
+        },
+        "tail_sample_warning": false
+      }
+    ],
+    "resources": {
+      "min_available_mib": 640.8125,
+      "average_host_cpu_percent": 33.164129994460936,
+      "all_production_probes_ok": true,
+      "samples": 107,
+      "peak": {
+        "db": {
+          "cpu_percent": 8.58,
+          "memory_mib": 83.87
+        },
+        "backend": {
+          "cpu_percent": 53.54,
+          "memory_mib": 347.8
+        },
+        "address": {
+          "cpu_percent": 0.03,
+          "memory_mib": 4.984
+        },
+        "generator": {
+          "cpu_percent": 24.2,
+          "memory_mib": 491.3
+        }
+      }
+    },
+    "comparison": [
+      {
+        "phase": "hold_1",
+        "from": "2026-12-07T20:34:12.109Z",
+        "to": "2026-12-07T20:39:12.109Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 3,
+          "p50_ms": 921.0,
+          "p95_ms": 3866.7,
+          "p99_ms": 4128.54,
+          "success_latency": {
+            "p50_ms": 921.0,
+            "p95_ms": 3866.7,
+            "p99_ms": 4128.54
+          },
+          "successful_samples": 3,
+          "rps": 0.01,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 3
+          },
+          "tail_sample_warning": true
+        },
+        "server_login": {
+          "rps": 0.0,
+          "p50_seconds": null,
+          "p95_seconds": null,
+          "p99_seconds": null
+        }
+      },
+      {
+        "phase": "hold_10",
+        "from": "2026-12-07T20:37:12.109Z",
+        "to": "2026-12-07T20:42:12.109Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 27,
+          "p50_ms": 734.0,
+          "p95_ms": 1010.8,
+          "p99_ms": 1070.82,
+          "success_latency": {
+            "p50_ms": 734.0,
+            "p95_ms": 1010.8,
+            "p99_ms": 1070.82
+          },
+          "successful_samples": 27,
+          "rps": 0.09,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 27
+          },
+          "tail_sample_warning": true
+        },
+        "server_login": {
+          "rps": 0.09473650969645721,
+          "p50_seconds": 0.7596153846153846,
+          "p95_seconds": 0.9932692307692308,
+          "p99_seconds": 2.0949999999999993
+        }
+      },
+      {
+        "phase": "hold_100",
+        "from": "2026-12-07T20:40:12.109Z",
+        "to": "2026-12-07T20:45:12.109Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 498,
+          "p50_ms": 20123.0,
+          "p95_ms": 28207.8,
+          "p99_ms": 29122.129999999997,
+          "success_latency": {
+            "p50_ms": 25914.0,
+            "p95_ms": 28712.8,
+            "p99_ms": 29287.36
+          },
+          "successful_samples": 257,
+          "rps": 1.66,
+          "errors": 241,
+          "error_rate": 0.4839357429718876,
+          "http_errors": 241,
+          "error_kinds": {
+            "http": 241
+          },
+          "status_counts": {
+            "200": 257,
+            "500": 241
+          },
+          "tail_sample_warning": false
+        },
+        "server_login": {
+          "rps": 1.6836809305229266,
+          "p50_seconds": 10.0,
+          "p95_seconds": 10.0,
+          "p99_seconds": 10.0
+        }
+      },
+      {
+        "phase": "hold_500",
+        "from": "2026-12-07T20:43:12.109Z",
+        "to": "2026-12-07T20:48:12.109Z",
+        "entirely_in_hold": false,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 2818,
+          "p50_ms": 30001.0,
+          "p95_ms": 30004.0,
+          "p99_ms": 30005.0,
+          "success_latency": {
+            "p50_ms": 26917.0,
+            "p95_ms": 29257.0,
+            "p99_ms": 29832.8
+          },
+          "successful_samples": 281,
+          "rps": 9.393333333333333,
+          "errors": 2537,
+          "error_rate": 0.9002838892831796,
+          "http_errors": 2537,
+          "error_kinds": {
+            "http": 852,
+            "timeout": 1685
+          },
+          "status_counts": {
+            "200": 281,
+            "500": 852,
+            "0": 1685
+          },
+          "tail_sample_warning": false
+        },
+        "server_login": {
+          "rps": 7.679865005847954,
+          "p50_seconds": 10.0,
+          "p95_seconds": 10.0,
+          "p99_seconds": 10.0
+        }
+      },
+      {
+        "phase": "hold_1000",
+        "from": "2026-12-07T20:50:12.109Z",
+        "to": "2026-12-07T20:55:12.109Z",
+        "entirely_in_hold": true,
+        "client_login": {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 9525,
+          "p50_ms": 30002.0,
+          "p95_ms": 30008.0,
+          "p99_ms": 30010.0,
+          "success_latency": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null
+          },
+          "successful_samples": 0,
+          "rps": 31.75,
+          "errors": 9525,
+          "error_rate": 1.0,
+          "http_errors": 9525,
+          "error_kinds": {
+            "timeout": 9525
+          },
+          "status_counts": {
+            "0": 9525
+          },
+          "tail_sample_warning": false
+        },
+        "server_login": {
+          "rps": 11.880785128316692,
+          "p50_seconds": 10.0,
+          "p95_seconds": 10.0,
+          "p99_seconds": 10.0
+        }
+      }
+    ]
+  }
+}

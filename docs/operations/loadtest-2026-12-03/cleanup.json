@@ -1,0 +1,44 @@
+{
+  "at_utc": "2026-12-03T12:50:52.658527+00:00",
+  "managed_projects": [
+    {
+      "project": "mtogo-loadtest-118-local-a44dce80282b",
+      "containers_remaining": 0,
+      "monitoring_containers_remaining": 0,
+      "database_volume_exists": false,
+      "test_network_exists": false
+    },
+    {
+      "project": "mtogo-loadtest-118-local-2b84eaf41c4c",
+      "containers_remaining": 0,
+      "monitoring_containers_remaining": 0,
+      "database_volume_exists": false,
+      "test_network_exists": false
+    },
+    {
+      "project": "mtogo-loadtest-118-local-af7b0e797474",
+      "containers_remaining": 0,
+      "monitoring_containers_remaining": 0,
+      "database_volume_exists": false,
+      "test_network_exists": false
+    },
+    {
+      "project": "mtogo-loadtest-118-local-7b68849e035b",
+      "containers_remaining": 0,
+      "monitoring_containers_remaining": 0,
+      "database_volume_exists": false,
+      "test_network_exists": false
+    },
+    {
+      "project": "mtogo-loadtest-118-local-df2644ab2d98",
+      "containers_remaining": 0,
+      "monitoring_containers_remaining": 0,
+      "database_volume_exists": false,
+      "test_network_exists": false
+    }
+  ],
+  "other_backend_health": {
+    "normal_local_backend": 200,
+    "existing_public_backend": 200
+  }
+}

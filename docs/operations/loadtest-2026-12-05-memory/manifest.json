@@ -1,0 +1,22 @@
+{
+  "codex.json": {
+    "bytes": 278,
+    "sha256": "b2fdb7edfd21c440500bf6fea76bf2ddbbc63a764284b331b7d08e2a231f2d62"
+  },
+  "preflight.json": {
+    "bytes": 2447,
+    "sha256": "a4fe544bd6eaa6096a22f9762e23ec751d2364477d9ec9ba86c7c7904ef4e03b"
+  },
+  "snapshot.json": {
+    "bytes": 18112,
+    "sha256": "c6ce0319c601a92c258ec92ac1aa9900859cd49affdd642ae034fe42f4c49eb0"
+  },
+  "summary.json": {
+    "bytes": 713,
+    "sha256": "8c3257d60ad7986131867ed252de0578951d9792ad976c6f69b91f1ece42b298"
+  },
+  "verification.json": {
+    "bytes": 881,
+    "sha256": "7a625ee500653fc8b6f7053cd85399911e436c61269b0920a144e4ccc0f01901"
+  }
+}

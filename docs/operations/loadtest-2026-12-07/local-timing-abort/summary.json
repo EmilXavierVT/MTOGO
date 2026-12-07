@@ -1,0 +1,3678 @@
+{
+  "started_utc": "2026-12-07T19:26:54.172Z",
+  "ended_utc": "2026-12-07T19:37:27.578Z",
+  "duration_seconds": 633.4060001373291,
+  "profile": "full",
+  "stages": [
+    {
+      "phase": "hold_1",
+      "from": 1796671614.172,
+      "to": 1796671794.172,
+      "target_vus": 1,
+      "complete": true,
+      "reached": true,
+      "observed_max_vus": 1
+    },
+    {
+      "phase": "ramp_10",
+      "from": 1796671794.172,
+      "to": 1796671854.172,
+      "target_vus": 10,
+      "complete": true,
+      "reached": true,
+      "observed_max_vus": 9
+    },
+    {
+      "phase": "hold_10",
+      "from": 1796671854.172,
+      "to": 1796671974.172,
+      "target_vus": 10,
+      "complete": true,
+      "reached": true,
+      "observed_max_vus": 10
+    },
+    {
+      "phase": "ramp_100",
+      "from": 1796671974.172,
+      "to": 1796672034.172,
+      "target_vus": 100,
+      "complete": true,
+      "reached": true,
+      "observed_max_vus": 99
+    },
+    {
+      "phase": "hold_100",
+      "from": 1796672034.172,
+      "to": 1796672154.172,
+      "target_vus": 100,
+      "complete": true,
+      "reached": true,
+      "observed_max_vus": 100
+    },
+    {
+      "phase": "ramp_500",
+      "from": 1796672154.172,
+      "to": 1796672214.172,
+      "target_vus": 500,
+      "complete": true,
+      "reached": true,
+      "observed_max_vus": 499
+    },
+    {
+      "phase": "hold_500",
+      "from": 1796672214.172,
+      "to": 1796672247.578,
+      "target_vus": 500,
+      "complete": false,
+      "reached": true,
+      "observed_max_vus": 500
+    },
+    {
+      "phase": "ramp_1000",
+      "from": 1796672334.172,
+      "to": 1796672334.172,
+      "target_vus": 1000,
+      "complete": false,
+      "reached": false,
+      "observed_max_vus": 0
+    },
+    {
+      "phase": "hold_1000",
+      "from": 1796672394.172,
+      "to": 1796672394.172,
+      "target_vus": 1000,
+      "complete": false,
+      "reached": false,
+      "observed_max_vus": 0
+    },
+    {
+      "phase": "ramp_down",
+      "from": 1796672754.172,
+      "to": 1796672754.172,
+      "target_vus": 0,
+      "complete": false,
+      "reached": false,
+      "observed_max_vus": 0
+    }
+  ],
+  "endpoints": [
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/courier/delivery/active",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 21,
+      "p50_ms": 7.0,
+      "p95_ms": 11.0,
+      "p99_ms": 13.400000000000002,
+      "success_latency": {
+        "p50_ms": 7.0,
+        "p95_ms": 11.0,
+        "p99_ms": 13.400000000000002
+      },
+      "successful_samples": 21,
+      "rps": 0.11666666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11,
+        "204": 10
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/courier/orders/available",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 7.0,
+      "p95_ms": 164.5,
+      "p99_ms": 288.10000000000014,
+      "success_latency": {
+        "p50_ms": 7.0,
+        "p95_ms": 164.5,
+        "p99_ms": 288.10000000000014
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/customer/addresses",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 8.0,
+      "p95_ms": 21.5,
+      "p99_ms": 27.500000000000007,
+      "success_latency": {
+        "p50_ms": 8.0,
+        "p95_ms": 21.5,
+        "p99_ms": 27.500000000000007
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 9.0,
+      "p95_ms": 14.0,
+      "p99_ms": 16.400000000000002,
+      "success_latency": {
+        "p50_ms": 9.0,
+        "p95_ms": 14.0,
+        "p99_ms": 16.400000000000002
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/customer/orders/{orderId}",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 21,
+      "p50_ms": 7.0,
+      "p95_ms": 10.0,
+      "p99_ms": 21.20000000000001,
+      "success_latency": {
+        "p50_ms": 7.0,
+        "p95_ms": 10.0,
+        "p99_ms": 21.20000000000001
+      },
+      "successful_samples": 21,
+      "rps": 0.11666666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 21
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/owner/orders",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 8.0,
+      "p95_ms": 11.0,
+      "p99_ms": 11.0,
+      "success_latency": {
+        "p50_ms": 8.0,
+        "p95_ms": 11.0,
+        "p99_ms": 11.0
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/restaurants",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 10.0,
+      "p95_ms": 31.0,
+      "p99_ms": 45.40000000000001,
+      "success_latency": {
+        "p50_ms": 10.0,
+        "p95_ms": 31.0,
+        "p99_ms": 45.40000000000001
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "GET",
+      "endpoint": "/api/restaurants/{restaurantId}/menus",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 8.0,
+      "p95_ms": 60.0,
+      "p99_ms": 100.00000000000003,
+      "success_latency": {
+        "p50_ms": 8.0,
+        "p95_ms": 60.0,
+        "p99_ms": 100.00000000000003
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 3,
+      "p50_ms": 496.0,
+      "p95_ms": 1495.8999999999999,
+      "p99_ms": 1584.78,
+      "success_latency": {
+        "p50_ms": 496.0,
+        "p95_ms": 1495.8999999999999,
+        "p99_ms": 1584.78
+      },
+      "successful_samples": 3,
+      "rps": 0.016666666666666666,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 3
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 10.0,
+      "p95_ms": 122.0,
+      "p99_ms": 206.80000000000007,
+      "success_latency": {
+        "p50_ms": 10.0,
+        "p95_ms": 122.0,
+        "p99_ms": 206.80000000000007
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "201": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 10,
+      "p50_ms": 9.5,
+      "p95_ms": 12.099999999999998,
+      "p99_ms": 12.82,
+      "success_latency": {
+        "p50_ms": 9.5,
+        "p95_ms": 12.099999999999998,
+        "p99_ms": 12.82
+      },
+      "successful_samples": 10,
+      "rps": 0.05555555555555555,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 10
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 10,
+      "p50_ms": 10.0,
+      "p95_ms": 11.0,
+      "p99_ms": 11.0,
+      "success_latency": {
+        "p50_ms": 10.0,
+        "p95_ms": 11.0,
+        "p99_ms": 11.0
+      },
+      "successful_samples": 10,
+      "rps": 0.05555555555555555,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 10
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "POST",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 12.0,
+      "p95_ms": 37.0,
+      "p99_ms": 56.20000000000002,
+      "success_latency": {
+        "p50_ms": 12.0,
+        "p95_ms": 37.0,
+        "p99_ms": 56.20000000000002
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "201": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/accept",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 8.0,
+      "p95_ms": 12.0,
+      "p99_ms": 14.400000000000002,
+      "success_latency": {
+        "p50_ms": 8.0,
+        "p95_ms": 12.0,
+        "p99_ms": 14.400000000000002
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_1",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/ready",
+      "from_utc": "2026-12-07T19:26:54.172Z",
+      "to_utc": "2026-12-07T19:29:54.172Z",
+      "samples": 11,
+      "p50_ms": 9.0,
+      "p95_ms": 11.0,
+      "p99_ms": 11.8,
+      "success_latency": {
+        "p50_ms": 9.0,
+        "p95_ms": 11.0,
+        "p99_ms": 11.8
+      },
+      "successful_samples": 11,
+      "rps": 0.06111111111111111,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 11
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/courier/delivery/active",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 28,
+      "p50_ms": 5.0,
+      "p95_ms": 7.0,
+      "p99_ms": 7.0,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 7.0,
+        "p99_ms": 7.0
+      },
+      "successful_samples": 28,
+      "rps": 0.4666666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "204": 14,
+        "200": 14
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/courier/orders/available",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 15,
+      "p50_ms": 5.0,
+      "p95_ms": 30.69999999999998,
+      "p99_ms": 41.33999999999999,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 30.69999999999998,
+        "p99_ms": 41.33999999999999
+      },
+      "successful_samples": 15,
+      "rps": 0.25,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 15
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/customer/addresses",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 20,
+      "p50_ms": 5.0,
+      "p95_ms": 7.150000000000002,
+      "p99_ms": 9.429999999999996,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 7.150000000000002,
+        "p99_ms": 9.429999999999996
+      },
+      "successful_samples": 20,
+      "rps": 0.3333333333333333,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 20
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 18,
+      "p50_ms": 7.0,
+      "p95_ms": 50.15,
+      "p99_ms": 50.83,
+      "success_latency": {
+        "p50_ms": 7.0,
+        "p95_ms": 50.15,
+        "p99_ms": 50.83
+      },
+      "successful_samples": 18,
+      "rps": 0.3,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 18
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/customer/orders/{orderId}",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 32,
+      "p50_ms": 5.0,
+      "p95_ms": 9.899999999999999,
+      "p99_ms": 38.60000000000005,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 9.899999999999999,
+        "p99_ms": 38.60000000000005
+      },
+      "successful_samples": 32,
+      "rps": 0.5333333333333333,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 32
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/owner/orders",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 17,
+      "p50_ms": 5.0,
+      "p95_ms": 30.399999999999995,
+      "p99_ms": 34.879999999999995,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 30.399999999999995,
+        "p99_ms": 34.879999999999995
+      },
+      "successful_samples": 17,
+      "rps": 0.2833333333333333,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 17
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/restaurants",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 21,
+      "p50_ms": 7.0,
+      "p95_ms": 9.0,
+      "p99_ms": 9.8,
+      "success_latency": {
+        "p50_ms": 7.0,
+        "p95_ms": 9.0,
+        "p99_ms": 9.8
+      },
+      "successful_samples": 21,
+      "rps": 0.35,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 21
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "GET",
+      "endpoint": "/api/restaurants/{restaurantId}/menus",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 20,
+      "p50_ms": 5.0,
+      "p95_ms": 8.550000000000036,
+      "p99_ms": 47.30999999999993,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 8.550000000000036,
+        "p99_ms": 47.30999999999993
+      },
+      "successful_samples": 20,
+      "rps": 0.3333333333333333,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 20
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 24,
+      "p50_ms": 498.5,
+      "p95_ms": 534.9,
+      "p99_ms": 607.8399999999999,
+      "success_latency": {
+        "p50_ms": 498.5,
+        "p95_ms": 534.9,
+        "p99_ms": 607.8399999999999
+      },
+      "successful_samples": 24,
+      "rps": 0.4,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 24
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 14,
+      "p50_ms": 8.0,
+      "p95_ms": 9.35,
+      "p99_ms": 9.87,
+      "success_latency": {
+        "p50_ms": 8.0,
+        "p95_ms": 9.35,
+        "p99_ms": 9.87
+      },
+      "successful_samples": 14,
+      "rps": 0.23333333333333334,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "201": 14
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 14,
+      "p50_ms": 7.5,
+      "p95_ms": 52.4,
+      "p99_ms": 54.48,
+      "success_latency": {
+        "p50_ms": 7.5,
+        "p95_ms": 52.4,
+        "p99_ms": 54.48
+      },
+      "successful_samples": 14,
+      "rps": 0.23333333333333334,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 14
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 15,
+      "p50_ms": 11.0,
+      "p95_ms": 52.3,
+      "p99_ms": 52.86,
+      "success_latency": {
+        "p50_ms": 11.0,
+        "p95_ms": 52.3,
+        "p99_ms": 52.86
+      },
+      "successful_samples": 15,
+      "rps": 0.25,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 15
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "POST",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 19,
+      "p50_ms": 10.0,
+      "p95_ms": 18.999999999999893,
+      "p99_ms": 55.000000000000014,
+      "success_latency": {
+        "p50_ms": 10.0,
+        "p95_ms": 18.999999999999893,
+        "p99_ms": 55.000000000000014
+      },
+      "successful_samples": 19,
+      "rps": 0.31666666666666665,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "201": 19
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/accept",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 17,
+      "p50_ms": 6.0,
+      "p95_ms": 7.0,
+      "p99_ms": 7.0,
+      "success_latency": {
+        "p50_ms": 6.0,
+        "p95_ms": 7.0,
+        "p99_ms": 7.0
+      },
+      "successful_samples": 17,
+      "rps": 0.2833333333333333,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 17
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_10",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/ready",
+      "from_utc": "2026-12-07T19:29:54.172Z",
+      "to_utc": "2026-12-07T19:30:54.172Z",
+      "samples": 16,
+      "p50_ms": 5.5,
+      "p95_ms": 8.0,
+      "p99_ms": 8.0,
+      "success_latency": {
+        "p50_ms": 5.5,
+        "p95_ms": 8.0,
+        "p99_ms": 8.0
+      },
+      "successful_samples": 16,
+      "rps": 0.26666666666666666,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 16
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/courier/delivery/active",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 147,
+      "p50_ms": 4.0,
+      "p95_ms": 7.0,
+      "p99_ms": 7.539999999999992,
+      "success_latency": {
+        "p50_ms": 4.0,
+        "p95_ms": 7.0,
+        "p99_ms": 7.539999999999992
+      },
+      "successful_samples": 147,
+      "rps": 1.225,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74,
+        "204": 73
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/courier/orders/available",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 75,
+      "p50_ms": 5.0,
+      "p95_ms": 7.0,
+      "p99_ms": 25.78000000000027,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 7.0,
+        "p99_ms": 25.78000000000027
+      },
+      "successful_samples": 75,
+      "rps": 0.625,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 75
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/customer/addresses",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 5.0,
+      "p95_ms": 6.0,
+      "p99_ms": 27.169999999999717,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 6.0,
+        "p99_ms": 27.169999999999717
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 4.0,
+      "p95_ms": 7.0,
+      "p99_ms": 12.04999999999994,
+      "success_latency": {
+        "p50_ms": 4.0,
+        "p95_ms": 7.0,
+        "p99_ms": 12.04999999999994
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/customer/orders/{orderId}",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 148,
+      "p50_ms": 4.0,
+      "p95_ms": 6.0,
+      "p99_ms": 8.530000000000001,
+      "success_latency": {
+        "p50_ms": 4.0,
+        "p95_ms": 6.0,
+        "p99_ms": 8.530000000000001
+      },
+      "successful_samples": 148,
+      "rps": 1.2333333333333334,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 148
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/owner/orders",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 75,
+      "p50_ms": 4.0,
+      "p95_ms": 7.299999999999997,
+      "p99_ms": 12.900000000000077,
+      "success_latency": {
+        "p50_ms": 4.0,
+        "p95_ms": 7.299999999999997,
+        "p99_ms": 12.900000000000077
+      },
+      "successful_samples": 75,
+      "rps": 0.625,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 75
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/restaurants",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 6.0,
+      "p95_ms": 9.0,
+      "p99_ms": 22.069999999999837,
+      "success_latency": {
+        "p50_ms": 6.0,
+        "p95_ms": 9.0,
+        "p99_ms": 22.069999999999837
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "GET",
+      "endpoint": "/api/restaurants/{restaurantId}/menus",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 4.0,
+      "p95_ms": 6.0,
+      "p99_ms": 8.889999999999972,
+      "success_latency": {
+        "p50_ms": 4.0,
+        "p95_ms": 6.0,
+        "p99_ms": 8.889999999999972
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 3,
+      "p50_ms": 508.0,
+      "p95_ms": 515.2,
+      "p99_ms": 515.84,
+      "success_latency": {
+        "p50_ms": 508.0,
+        "p95_ms": 515.2,
+        "p99_ms": 515.84
+      },
+      "successful_samples": 3,
+      "rps": 0.025,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 3
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 75,
+      "p50_ms": 6.0,
+      "p95_ms": 9.0,
+      "p99_ms": 25.560000000000286,
+      "success_latency": {
+        "p50_ms": 6.0,
+        "p95_ms": 9.0,
+        "p99_ms": 25.560000000000286
+      },
+      "successful_samples": 75,
+      "rps": 0.625,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "201": 75
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 6.0,
+      "p95_ms": 8.0,
+      "p99_ms": 10.269999999999996,
+      "success_latency": {
+        "p50_ms": 6.0,
+        "p95_ms": 8.0,
+        "p99_ms": 10.269999999999996
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 6.0,
+      "p95_ms": 9.349999999999994,
+      "p99_ms": 11.269999999999996,
+      "success_latency": {
+        "p50_ms": 6.0,
+        "p95_ms": 9.349999999999994,
+        "p99_ms": 11.269999999999996
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "POST",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 8.0,
+      "p95_ms": 10.0,
+      "p99_ms": 11.269999999999996,
+      "success_latency": {
+        "p50_ms": 8.0,
+        "p95_ms": 10.0,
+        "p99_ms": 11.269999999999996
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "201": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/accept",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 5.0,
+      "p95_ms": 7.0,
+      "p99_ms": 8.269999999999996,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 7.0,
+        "p99_ms": 8.269999999999996
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_10",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/ready",
+      "from_utc": "2026-12-07T19:30:54.172Z",
+      "to_utc": "2026-12-07T19:32:54.172Z",
+      "samples": 74,
+      "p50_ms": 5.0,
+      "p95_ms": 7.0,
+      "p99_ms": 12.539999999999992,
+      "success_latency": {
+        "p50_ms": 5.0,
+        "p95_ms": 7.0,
+        "p99_ms": 12.539999999999992
+      },
+      "successful_samples": 74,
+      "rps": 0.6166666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 74
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/courier/delivery/active",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 13,
+      "p50_ms": 397.0,
+      "p95_ms": 20278.4,
+      "p99_ms": 20374.88,
+      "success_latency": {
+        "p50_ms": 194.0,
+        "p95_ms": 9139.0,
+        "p99_ms": 11091.800000000003
+      },
+      "successful_samples": 11,
+      "rps": 0.21666666666666667,
+      "errors": 2,
+      "error_rate": 0.15384615384615385,
+      "http_errors": 2,
+      "error_kinds": {
+        "http": 2
+      },
+      "status_counts": {
+        "204": 5,
+        "200": 6,
+        "401": 2
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/courier/orders/available",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 7,
+      "p50_ms": 505.0,
+      "p95_ms": 16571.699999999993,
+      "p99_ms": 18825.539999999994,
+      "success_latency": {
+        "p50_ms": 505.0,
+        "p95_ms": 16571.699999999993,
+        "p99_ms": 18825.539999999994
+      },
+      "successful_samples": 7,
+      "rps": 0.11666666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 7
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/customer/addresses",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 6,
+      "p50_ms": 208.0,
+      "p95_ms": 5422.75,
+      "p99_ms": 6763.750000000001,
+      "success_latency": {
+        "p50_ms": 208.0,
+        "p95_ms": 5422.75,
+        "p99_ms": 6763.750000000001
+      },
+      "successful_samples": 6,
+      "rps": 0.1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 6
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 26,
+      "p50_ms": 95.5,
+      "p95_ms": 621.25,
+      "p99_ms": 2567.25,
+      "success_latency": {
+        "p50_ms": 154.0,
+        "p95_ms": 2567.25,
+        "p99_ms": 3066.2500000000005
+      },
+      "successful_samples": 6,
+      "rps": 0.43333333333333335,
+      "errors": 20,
+      "error_rate": 0.7692307692307693,
+      "http_errors": 20,
+      "error_kinds": {
+        "http": 20
+      },
+      "status_counts": {
+        "200": 6,
+        "401": 20
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/customer/orders/{orderId}",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 12,
+      "p50_ms": 247.0,
+      "p95_ms": 16888.3,
+      "p99_ms": 17862.460000000003,
+      "success_latency": {
+        "p50_ms": 247.0,
+        "p95_ms": 16888.3,
+        "p99_ms": 17862.460000000003
+      },
+      "successful_samples": 12,
+      "rps": 0.2,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 12
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/owner/orders",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 6,
+      "p50_ms": 450.5,
+      "p95_ms": 17168.75,
+      "p99_ms": 19906.550000000003,
+      "success_latency": {
+        "p50_ms": 92.0,
+        "p95_ms": 5683.399999999999,
+        "p99_ms": 6658.28
+      },
+      "successful_samples": 5,
+      "rps": 0.1,
+      "errors": 1,
+      "error_rate": 0.16666666666666666,
+      "http_errors": 1,
+      "error_kinds": {
+        "http": 1
+      },
+      "status_counts": {
+        "200": 5,
+        "401": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/restaurants",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 10,
+      "p50_ms": 1854.5,
+      "p95_ms": 20207.55,
+      "p99_ms": 20272.71,
+      "success_latency": {
+        "p50_ms": 354.5,
+        "p95_ms": 14225.199999999992,
+        "p99_ms": 18673.839999999997
+      },
+      "successful_samples": 8,
+      "rps": 0.16666666666666666,
+      "errors": 2,
+      "error_rate": 0.2,
+      "http_errors": 2,
+      "error_kinds": {
+        "http": 2
+      },
+      "status_counts": {
+        "200": 8,
+        "401": 2
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "GET",
+      "endpoint": "/api/restaurants/{restaurantId}/menus",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 7,
+      "p50_ms": 77.0,
+      "p95_ms": 23794.399999999987,
+      "p99_ms": 28762.87999999999,
+      "success_latency": {
+        "p50_ms": 40.0,
+        "p95_ms": 7175.75,
+        "p99_ms": 8877.550000000001
+      },
+      "successful_samples": 6,
+      "rps": 0.11666666666666667,
+      "errors": 1,
+      "error_rate": 0.14285714285714285,
+      "http_errors": 1,
+      "error_kinds": {
+        "timeout": 1
+      },
+      "status_counts": {
+        "200": 6,
+        "0": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 97,
+      "p50_ms": 18675.0,
+      "p95_ms": 26700.2,
+      "p99_ms": 27419.879999999997,
+      "success_latency": {
+        "p50_ms": 13506.0,
+        "p95_ms": 26785.0,
+        "p99_ms": 27475.039999999997
+      },
+      "successful_samples": 69,
+      "rps": 1.6166666666666667,
+      "errors": 28,
+      "error_rate": 0.28865979381443296,
+      "http_errors": 28,
+      "error_kinds": {
+        "http": 28
+      },
+      "status_counts": {
+        "200": 69,
+        "500": 28
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 7,
+      "p50_ms": 391.0,
+      "p95_ms": 25592.399999999987,
+      "p99_ms": 29120.87999999999,
+      "success_latency": {
+        "p50_ms": 233.5,
+        "p95_ms": 12976.75,
+        "p99_ms": 14836.150000000001
+      },
+      "successful_samples": 6,
+      "rps": 0.11666666666666667,
+      "errors": 1,
+      "error_rate": 0.14285714285714285,
+      "http_errors": 1,
+      "error_kinds": {
+        "timeout": 1
+      },
+      "status_counts": {
+        "201": 6,
+        "0": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 6,
+      "p50_ms": 249.0,
+      "p95_ms": 12283.5,
+      "p99_ms": 12464.7,
+      "success_latency": {
+        "p50_ms": 249.0,
+        "p95_ms": 12283.5,
+        "p99_ms": 12464.7
+      },
+      "successful_samples": 6,
+      "rps": 0.1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 6
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 6,
+      "p50_ms": 196.5,
+      "p95_ms": 23051.0,
+      "p99_ms": 28611.800000000007,
+      "success_latency": {
+        "p50_ms": 195.0,
+        "p95_ms": 1797.9999999999995,
+        "p99_ms": 2118.0
+      },
+      "successful_samples": 5,
+      "rps": 0.1,
+      "errors": 1,
+      "error_rate": 0.16666666666666666,
+      "http_errors": 1,
+      "error_kinds": {
+        "timeout": 1
+      },
+      "status_counts": {
+        "200": 5,
+        "0": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "POST",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 7,
+      "p50_ms": 402.0,
+      "p95_ms": 27149.899999999994,
+      "p99_ms": 29431.579999999994,
+      "success_latency": {
+        "p50_ms": 200.0,
+        "p95_ms": 1114.7999999999997,
+        "p99_ms": 1257.3600000000001
+      },
+      "successful_samples": 5,
+      "rps": 0.11666666666666667,
+      "errors": 2,
+      "error_rate": 0.2857142857142857,
+      "http_errors": 2,
+      "error_kinds": {
+        "http": 1,
+        "timeout": 1
+      },
+      "status_counts": {
+        "201": 5,
+        "401": 1,
+        "0": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/accept",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 6,
+      "p50_ms": 399.0,
+      "p95_ms": 7825.0,
+      "p99_ms": 9089.800000000001,
+      "success_latency": {
+        "p50_ms": 399.0,
+        "p95_ms": 7825.0,
+        "p99_ms": 9089.800000000001
+      },
+      "successful_samples": 6,
+      "rps": 0.1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 6
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_100",
+      "method": "POST",
+      "endpoint": "/api/owner/orders/{orderId}/ready",
+      "from_utc": "2026-12-07T19:32:54.172Z",
+      "to_utc": "2026-12-07T19:33:54.172Z",
+      "samples": 7,
+      "p50_ms": 200.0,
+      "p95_ms": 3144.7,
+      "p99_ms": 3197.74,
+      "success_latency": {
+        "p50_ms": 200.0,
+        "p95_ms": 3144.7,
+        "p99_ms": 3197.74
+      },
+      "successful_samples": 7,
+      "rps": 0.11666666666666667,
+      "errors": 0,
+      "error_rate": 0.0,
+      "http_errors": 0,
+      "error_kinds": {},
+      "status_counts": {
+        "200": 7
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_100",
+      "method": "GET",
+      "endpoint": "/api/courier/delivery/active",
+      "from_utc": "2026-12-07T19:33:54.172Z",
+      "to_utc": "2026-12-07T19:35:54.172Z",
+      "samples": 3,
+      "p50_ms": 20197.0,
+      "p95_ms": 20210.5,
+      "p99_ms": 20211.7,
+      "success_latency": {
+        "p50_ms": 20212.0,
+        "p95_ms": 20212.0,
+        "p99_ms": 20212.0
+      },
+      "successful_samples": 1,
+      "rps": 0.025,
+      "errors": 2,
+      "error_rate": 0.6666666666666666,
+      "http_errors": 2,
+      "error_kinds": {
+        "http": 2
+      },
+      "status_counts": {
+        "401": 2,
+        "200": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_100",
+      "method": "GET",
+      "endpoint": "/api/customer/addresses",
+      "from_utc": "2026-12-07T19:33:54.172Z",
+      "to_utc": "2026-12-07T19:35:54.172Z",
+      "samples": 3,
+      "p50_ms": 20301.0,
+      "p95_ms": 20759.1,
+      "p99_ms": 20799.82,
+      "success_latency": {
+        "p50_ms": 20810.0,
+        "p95_ms": 20810.0,
+        "p99_ms": 20810.0
+      },
+      "successful_samples": 1,
+      "rps": 0.025,
+      "errors": 2,
+      "error_rate": 0.6666666666666666,
+      "http_errors": 2,
+      "error_kinds": {
+        "http": 2
+      },
+      "status_counts": {
+        "401": 2,
+        "200": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_100",
+      "method": "GET",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:33:54.172Z",
+      "to_utc": "2026-12-07T19:35:54.172Z",
+      "samples": 438,
+      "p50_ms": 88.5,
+      "p95_ms": 287.15,
+      "p99_ms": 12646.549999999912,
+      "success_latency": {
+        "p50_ms": 20033.5,
+        "p95_ms": 20259.85,
+        "p99_ms": 20279.97
+      },
+      "successful_samples": 2,
+      "rps": 3.65,
+      "errors": 436,
+      "error_rate": 0.9954337899543378,
+      "http_errors": 436,
+      "error_kinds": {
+        "http": 436
+      },
+      "status_counts": {
+        "401": 436,
+        "200": 2
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "phase": "hold_100",
+      "method": "GET",
+      "endpoint": "/api/restaurants",
+      "from_utc": "2026-12-07T19:33:54.172Z",
+      "to_utc": "2026-12-07T19:35:54.172Z",
+      "samples": 37,
+      "p50_ms": 20196.0,
+      "p95_ms": 30001.2,
+      "p99_ms": 30004.56,
+      "success_latency": {
+        "p50_ms": 19087.0,
+        "p95_ms": 19900.0,
+        "p99_ms": 19977.6
+      },
+      "successful_samples": 6,
+      "rps": 0.30833333333333335,
+      "errors": 31,
+      "error_rate": 0.8378378378378378,
+      "http_errors": 31,
+      "error_kinds": {
+        "http": 27,
+        "timeout": 4
+      },
+      "status_counts": {
+        "200": 6,
+        "401": 26,
+        "0": 4,
+        "500": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_100",
+      "method": "GET",
+      "endpoint": "/api/restaurants/{restaurantId}/menus",
+      "from_utc": "2026-12-07T19:33:54.172Z",
+      "to_utc": "2026-12-07T19:35:54.172Z",
+      "samples": 8,
+      "p50_ms": 20194.5,
+      "p95_ms": 26674.949999999997,
+      "p99_ms": 29335.789999999997,
+      "success_latency": {
+        "p50_ms": 20005.0,
+        "p95_ms": 20257.0,
+        "p99_ms": 20279.4
+      },
+      "successful_samples": 3,
+      "rps": 0.06666666666666667,
+      "errors": 5,
+      "error_rate": 0.625,
+      "http_errors": 5,
+      "error_kinds": {
+        "http": 4,
+        "timeout": 1
+      },
+      "status_counts": {
+        "401": 4,
+        "200": 3,
+        "0": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_100",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "from_utc": "2026-12-07T19:33:54.172Z",
+      "to_utc": "2026-12-07T19:35:54.172Z",
+      "samples": 422,
+      "p50_ms": 20228.5,
+      "p95_ms": 28495.95,
+      "p99_ms": 29293.95,
+      "success_latency": {
+        "p50_ms": 27201.0,
+        "p95_ms": 29022.8,
+        "p99_ms": 29446.28
+      },
+      "successful_samples": 157,
+      "rps": 3.5166666666666666,
+      "errors": 265,
+      "error_rate": 0.6279620853080569,
+      "http_errors": 265,
+      "error_kinds": {
+        "http": 265
+      },
+      "status_counts": {
+        "200": 157,
+        "500": 265
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "phase": "hold_100",
+      "method": "POST",
+      "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+      "from_utc": "2026-12-07T19:33:54.172Z",
+      "to_utc": "2026-12-07T19:35:54.172Z",
+      "samples": 1,
+      "p50_ms": 30005.0,
+      "p95_ms": 30005.0,
+      "p99_ms": 30005.0,
+      "success_latency": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null
+      },
+      "successful_samples": 0,
+      "rps": 0.008333333333333333,
+      "errors": 1,
+      "error_rate": 1.0,
+      "http_errors": 1,
+      "error_kinds": {
+        "timeout": 1
+      },
+      "status_counts": {
+        "0": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_500",
+      "method": "GET",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:35:54.172Z",
+      "to_utc": "2026-12-07T19:36:54.172Z",
+      "samples": 172,
+      "p50_ms": 198.0,
+      "p95_ms": 7505.099999999992,
+      "p99_ms": 10005.029999999997,
+      "success_latency": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null
+      },
+      "successful_samples": 0,
+      "rps": 2.8666666666666667,
+      "errors": 172,
+      "error_rate": 1.0,
+      "http_errors": 172,
+      "error_kinds": {
+        "http": 172
+      },
+      "status_counts": {
+        "401": 172
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "phase": "ramp_500",
+      "method": "GET",
+      "endpoint": "/api/restaurants",
+      "from_utc": "2026-12-07T19:35:54.172Z",
+      "to_utc": "2026-12-07T19:36:54.172Z",
+      "samples": 24,
+      "p50_ms": 20188.0,
+      "p95_ms": 20694.4,
+      "p99_ms": 21000.69,
+      "success_latency": {
+        "p50_ms": 19994.0,
+        "p95_ms": 19994.0,
+        "p99_ms": 19994.0
+      },
+      "successful_samples": 1,
+      "rps": 0.4,
+      "errors": 23,
+      "error_rate": 0.9583333333333334,
+      "http_errors": 23,
+      "error_kinds": {
+        "http": 23
+      },
+      "status_counts": {
+        "401": 23,
+        "200": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_500",
+      "method": "GET",
+      "endpoint": "/api/restaurants/{restaurantId}/menus",
+      "from_utc": "2026-12-07T19:35:54.172Z",
+      "to_utc": "2026-12-07T19:36:54.172Z",
+      "samples": 1,
+      "p50_ms": 20302.0,
+      "p95_ms": 20302.0,
+      "p99_ms": 20302.0,
+      "success_latency": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null
+      },
+      "successful_samples": 0,
+      "rps": 0.016666666666666666,
+      "errors": 1,
+      "error_rate": 1.0,
+      "http_errors": 1,
+      "error_kinds": {
+        "http": 1
+      },
+      "status_counts": {
+        "401": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "ramp_500",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "from_utc": "2026-12-07T19:35:54.172Z",
+      "to_utc": "2026-12-07T19:36:54.172Z",
+      "samples": 532,
+      "p50_ms": 20399.5,
+      "p95_ms": 27991.699999999997,
+      "p99_ms": 29260.169999999995,
+      "success_latency": {
+        "p50_ms": 25798.0,
+        "p95_ms": 29302.8,
+        "p99_ms": 29626.92
+      },
+      "successful_samples": 77,
+      "rps": 8.866666666666667,
+      "errors": 455,
+      "error_rate": 0.8552631578947368,
+      "http_errors": 455,
+      "error_kinds": {
+        "http": 454,
+        "timeout": 1
+      },
+      "status_counts": {
+        "200": 77,
+        "500": 454,
+        "0": 1
+      },
+      "tail_sample_warning": false
+    },
+    {
+      "phase": "ramp_500",
+      "method": "POST",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:35:54.172Z",
+      "to_utc": "2026-12-07T19:36:54.172Z",
+      "samples": 1,
+      "p50_ms": 20199.0,
+      "p95_ms": 20199.0,
+      "p99_ms": 20199.0,
+      "success_latency": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null
+      },
+      "successful_samples": 0,
+      "rps": 0.016666666666666666,
+      "errors": 1,
+      "error_rate": 1.0,
+      "http_errors": 1,
+      "error_kinds": {
+        "http": 1
+      },
+      "status_counts": {
+        "401": 1
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_500",
+      "method": "GET",
+      "endpoint": "/api/customer/orders",
+      "from_utc": "2026-12-07T19:36:54.172Z",
+      "to_utc": "2026-12-07T19:37:27.578Z",
+      "samples": 18,
+      "p50_ms": 13996.0,
+      "p95_ms": 17062.55,
+      "p99_ms": 17794.91,
+      "success_latency": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null
+      },
+      "successful_samples": 0,
+      "rps": 0.538825358498581,
+      "errors": 18,
+      "error_rate": 1.0,
+      "http_errors": 18,
+      "error_kinds": {
+        "http": 18
+      },
+      "status_counts": {
+        "401": 18
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_500",
+      "method": "GET",
+      "endpoint": "/api/restaurants",
+      "from_utc": "2026-12-07T19:36:54.172Z",
+      "to_utc": "2026-12-07T19:37:27.578Z",
+      "samples": 2,
+      "p50_ms": 24501.0,
+      "p95_ms": 28376.4,
+      "p99_ms": 28720.879999999997,
+      "success_latency": {
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null
+      },
+      "successful_samples": 0,
+      "rps": 0.059869484277620115,
+      "errors": 2,
+      "error_rate": 1.0,
+      "http_errors": 2,
+      "error_kinds": {
+        "http": 2
+      },
+      "status_counts": {
+        "401": 2
+      },
+      "tail_sample_warning": true
+    },
+    {
+      "phase": "hold_500",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "from_utc": "2026-12-07T19:36:54.172Z",
+      "to_utc": "2026-12-07T19:37:27.578Z",
+      "samples": 507,
+      "p50_ms": 30000.0,
+      "p95_ms": 30007.7,
+      "p99_ms": 30011.0,
+      "success_latency": {
+        "p50_ms": 21707.5,
+        "p95_ms": 28978.05,
+        "p99_ms": 29097.33
+      },
+      "successful_samples": 28,
+      "rps": 15.176914264376698,
+      "errors": 479,
+      "error_rate": 0.9447731755424064,
+      "http_errors": 479,
+      "error_kinds": {
+        "http": 200,
+        "timeout": 279
+      },
+      "status_counts": {
+        "500": 200,
+        "200": 28,
+        "0": 279
+      },
+      "tail_sample_warning": false
+    }
+  ],
+  "rolling_5m": [
+    {
+      "phase": "hold_1",
+      "from": 1796671494.172,
+      "to": 1796671794.172,
+      "entirely_in_hold": false,
+      "includes_before_measurement": true,
+      "client": [
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/delivery/active",
+          "samples": 21,
+          "p50_ms": 7.0,
+          "p95_ms": 11.0,
+          "p99_ms": 13.400000000000002,
+          "success_latency": {
+            "p50_ms": 7.0,
+            "p95_ms": 11.0,
+            "p99_ms": 13.400000000000002
+          },
+          "successful_samples": 21,
+          "rps": 0.07,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11,
+            "204": 10
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/orders/available",
+          "samples": 11,
+          "p50_ms": 7.0,
+          "p95_ms": 164.5,
+          "p99_ms": 288.10000000000014,
+          "success_latency": {
+            "p50_ms": 7.0,
+            "p95_ms": 164.5,
+            "p99_ms": 288.10000000000014
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/addresses",
+          "samples": 11,
+          "p50_ms": 8.0,
+          "p95_ms": 21.5,
+          "p99_ms": 27.500000000000007,
+          "success_latency": {
+            "p50_ms": 8.0,
+            "p95_ms": 21.5,
+            "p99_ms": 27.500000000000007
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders",
+          "samples": 11,
+          "p50_ms": 9.0,
+          "p95_ms": 14.0,
+          "p99_ms": 16.400000000000002,
+          "success_latency": {
+            "p50_ms": 9.0,
+            "p95_ms": 14.0,
+            "p99_ms": 16.400000000000002
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders/{orderId}",
+          "samples": 21,
+          "p50_ms": 7.0,
+          "p95_ms": 10.0,
+          "p99_ms": 21.20000000000001,
+          "success_latency": {
+            "p50_ms": 7.0,
+            "p95_ms": 10.0,
+            "p99_ms": 21.20000000000001
+          },
+          "successful_samples": 21,
+          "rps": 0.07,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 21
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/owner/orders",
+          "samples": 11,
+          "p50_ms": 8.0,
+          "p95_ms": 11.0,
+          "p99_ms": 11.0,
+          "success_latency": {
+            "p50_ms": 8.0,
+            "p95_ms": 11.0,
+            "p99_ms": 11.0
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants",
+          "samples": 11,
+          "p50_ms": 10.0,
+          "p95_ms": 31.0,
+          "p99_ms": 45.40000000000001,
+          "success_latency": {
+            "p50_ms": 10.0,
+            "p95_ms": 31.0,
+            "p99_ms": 45.40000000000001
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants/{restaurantId}/menus",
+          "samples": 11,
+          "p50_ms": 8.0,
+          "p95_ms": 60.0,
+          "p99_ms": 100.00000000000003,
+          "success_latency": {
+            "p50_ms": 8.0,
+            "p95_ms": 60.0,
+            "p99_ms": 100.00000000000003
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 3,
+          "p50_ms": 496.0,
+          "p95_ms": 1495.8999999999999,
+          "p99_ms": 1584.78,
+          "success_latency": {
+            "p50_ms": 496.0,
+            "p95_ms": 1495.8999999999999,
+            "p99_ms": 1584.78
+          },
+          "successful_samples": 3,
+          "rps": 0.01,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 3
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+          "samples": 11,
+          "p50_ms": 10.0,
+          "p95_ms": 122.0,
+          "p99_ms": 206.80000000000007,
+          "success_latency": {
+            "p50_ms": 10.0,
+            "p95_ms": 122.0,
+            "p99_ms": 206.80000000000007
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "201": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+          "samples": 10,
+          "p50_ms": 9.5,
+          "p95_ms": 12.099999999999998,
+          "p99_ms": 12.82,
+          "success_latency": {
+            "p50_ms": 9.5,
+            "p95_ms": 12.099999999999998,
+            "p99_ms": 12.82
+          },
+          "successful_samples": 10,
+          "rps": 0.03333333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 10
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+          "samples": 10,
+          "p50_ms": 10.0,
+          "p95_ms": 11.0,
+          "p99_ms": 11.0,
+          "success_latency": {
+            "p50_ms": 10.0,
+            "p95_ms": 11.0,
+            "p99_ms": 11.0
+          },
+          "successful_samples": 10,
+          "rps": 0.03333333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 10
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/customer/orders",
+          "samples": 11,
+          "p50_ms": 12.0,
+          "p95_ms": 37.0,
+          "p99_ms": 56.20000000000002,
+          "success_latency": {
+            "p50_ms": 12.0,
+            "p95_ms": 37.0,
+            "p99_ms": 56.20000000000002
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "201": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/accept",
+          "samples": 11,
+          "p50_ms": 8.0,
+          "p95_ms": 12.0,
+          "p99_ms": 14.400000000000002,
+          "success_latency": {
+            "p50_ms": 8.0,
+            "p95_ms": 12.0,
+            "p99_ms": 14.400000000000002
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/ready",
+          "samples": 11,
+          "p50_ms": 9.0,
+          "p95_ms": 11.0,
+          "p99_ms": 11.8,
+          "success_latency": {
+            "p50_ms": 9.0,
+            "p95_ms": 11.0,
+            "p99_ms": 11.8
+          },
+          "successful_samples": 11,
+          "rps": 0.03666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 11
+          },
+          "tail_sample_warning": true
+        }
+      ]
+    },
+    {
+      "phase": "hold_10",
+      "from": 1796671674.172,
+      "to": 1796671974.172,
+      "entirely_in_hold": false,
+      "includes_before_measurement": false,
+      "client": [
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/delivery/active",
+          "samples": 190,
+          "p50_ms": 4.0,
+          "p95_ms": 7.0,
+          "p99_ms": 9.109999999999985,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 7.0,
+            "p99_ms": 9.109999999999985
+          },
+          "successful_samples": 190,
+          "rps": 0.6333333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 96,
+            "204": 94
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/orders/available",
+          "samples": 98,
+          "p50_ms": 5.0,
+          "p95_ms": 10.299999999999983,
+          "p99_ms": 44.630000000000024,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 10.299999999999983,
+            "p99_ms": 44.630000000000024
+          },
+          "successful_samples": 98,
+          "rps": 0.32666666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 98
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/addresses",
+          "samples": 101,
+          "p50_ms": 5.0,
+          "p95_ms": 8.0,
+          "p99_ms": 14.0,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 8.0,
+            "p99_ms": 14.0
+          },
+          "successful_samples": 101,
+          "rps": 0.33666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 101
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders",
+          "samples": 99,
+          "p50_ms": 5.0,
+          "p95_ms": 32.99999999999994,
+          "p99_ms": 50.019999999999996,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 32.99999999999994,
+            "p99_ms": 50.019999999999996
+          },
+          "successful_samples": 99,
+          "rps": 0.33,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 99
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders/{orderId}",
+          "samples": 194,
+          "p50_ms": 4.0,
+          "p95_ms": 8.0,
+          "p99_ms": 11.0,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 8.0,
+            "p99_ms": 11.0
+          },
+          "successful_samples": 194,
+          "rps": 0.6466666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 194
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/owner/orders",
+          "samples": 100,
+          "p50_ms": 5.0,
+          "p95_ms": 9.049999999999997,
+          "p99_ms": 29.070000000000036,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 9.049999999999997,
+            "p99_ms": 29.070000000000036
+          },
+          "successful_samples": 100,
+          "rps": 0.3333333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 100
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants",
+          "samples": 102,
+          "p50_ms": 6.0,
+          "p95_ms": 10.0,
+          "p99_ms": 11.989999999999995,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 10.0,
+            "p99_ms": 11.989999999999995
+          },
+          "successful_samples": 102,
+          "rps": 0.34,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 102
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants/{restaurantId}/menus",
+          "samples": 101,
+          "p50_ms": 4.0,
+          "p95_ms": 8.0,
+          "p99_ms": 14.0,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 8.0,
+            "p99_ms": 14.0
+          },
+          "successful_samples": 101,
+          "rps": 0.33666666666666667,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 101
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 27,
+          "p50_ms": 502.0,
+          "p95_ms": 532.8,
+          "p99_ms": 605.0799999999998,
+          "success_latency": {
+            "p50_ms": 502.0,
+            "p95_ms": 532.8,
+            "p99_ms": 605.0799999999998
+          },
+          "successful_samples": 27,
+          "rps": 0.09,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 27
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+          "samples": 97,
+          "p50_ms": 7.0,
+          "p95_ms": 10.0,
+          "p99_ms": 18.039999999999594,
+          "success_latency": {
+            "p50_ms": 7.0,
+            "p95_ms": 10.0,
+            "p99_ms": 18.039999999999594
+          },
+          "successful_samples": 97,
+          "rps": 0.3233333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "201": 97
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+          "samples": 95,
+          "p50_ms": 6.0,
+          "p95_ms": 11.0,
+          "p99_ms": 51.24000000000001,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 11.0,
+            "p99_ms": 51.24000000000001
+          },
+          "successful_samples": 95,
+          "rps": 0.31666666666666665,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 95
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+          "samples": 96,
+          "p50_ms": 7.0,
+          "p95_ms": 41.75,
+          "p99_ms": 52.05,
+          "success_latency": {
+            "p50_ms": 7.0,
+            "p95_ms": 41.75,
+            "p99_ms": 52.05
+          },
+          "successful_samples": 96,
+          "rps": 0.32,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 96
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/customer/orders",
+          "samples": 100,
+          "p50_ms": 8.5,
+          "p95_ms": 12.0,
+          "p99_ms": 14.500000000000256,
+          "success_latency": {
+            "p50_ms": 8.5,
+            "p95_ms": 12.0,
+            "p99_ms": 14.500000000000256
+          },
+          "successful_samples": 100,
+          "rps": 0.3333333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "201": 100
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/accept",
+          "samples": 99,
+          "p50_ms": 5.0,
+          "p95_ms": 8.0,
+          "p99_ms": 9.0,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 8.0,
+            "p99_ms": 9.0
+          },
+          "successful_samples": 99,
+          "rps": 0.33,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 99
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/ready",
+          "samples": 98,
+          "p50_ms": 5.0,
+          "p95_ms": 9.0,
+          "p99_ms": 12.060000000000002,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 9.0,
+            "p99_ms": 12.060000000000002
+          },
+          "successful_samples": 98,
+          "rps": 0.32666666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 98
+          },
+          "tail_sample_warning": true
+        }
+      ]
+    },
+    {
+      "phase": "hold_100",
+      "from": 1796671854.172,
+      "to": 1796672154.172,
+      "entirely_in_hold": false,
+      "includes_before_measurement": false,
+      "client": [
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/delivery/active",
+          "samples": 163,
+          "p50_ms": 4.0,
+          "p95_ms": 846.1000000000029,
+          "p99_ms": 20203.32,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 10.599999999999966,
+            "p99_ms": 8748.439999999939
+          },
+          "successful_samples": 159,
+          "rps": 0.5433333333333333,
+          "errors": 4,
+          "error_rate": 0.024539877300613498,
+          "http_errors": 4,
+          "error_kinds": {
+            "http": 4
+          },
+          "status_counts": {
+            "200": 81,
+            "204": 78,
+            "401": 4
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/orders/available",
+          "samples": 82,
+          "p50_ms": 5.0,
+          "p95_ms": 198.0000000000004,
+          "p99_ms": 11782.289999999979,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 198.0000000000004,
+            "p99_ms": 11782.289999999979
+          },
+          "successful_samples": 82,
+          "rps": 0.2733333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 82
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/addresses",
+          "samples": 83,
+          "p50_ms": 5.0,
+          "p95_ms": 393.4,
+          "p99_ms": 20392.619999999995,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 79.0,
+            "p99_ms": 9841.200000000039
+          },
+          "successful_samples": 81,
+          "rps": 0.27666666666666667,
+          "errors": 2,
+          "error_rate": 0.024096385542168676,
+          "http_errors": 2,
+          "error_kinds": {
+            "http": 2
+          },
+          "status_counts": {
+            "200": 81,
+            "401": 2
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders",
+          "samples": 538,
+          "p50_ms": 83.0,
+          "p95_ms": 287.0,
+          "p99_ms": 2267.8499999999885,
+          "success_latency": {
+            "p50_ms": 4.5,
+            "p95_ms": 289.9500000000008,
+            "p99_ms": 19877.57
+          },
+          "successful_samples": 82,
+          "rps": 1.7933333333333332,
+          "errors": 456,
+          "error_rate": 0.8475836431226765,
+          "http_errors": 456,
+          "error_kinds": {
+            "http": 456
+          },
+          "status_counts": {
+            "200": 82,
+            "401": 456
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders/{orderId}",
+          "samples": 160,
+          "p50_ms": 4.0,
+          "p95_ms": 9.099999999999966,
+          "p99_ms": 8350.029999999955,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 9.099999999999966,
+            "p99_ms": 8350.029999999955
+          },
+          "successful_samples": 160,
+          "rps": 0.5333333333333333,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 160
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/owner/orders",
+          "samples": 81,
+          "p50_ms": 4.0,
+          "p95_ms": 24.0,
+          "p99_ms": 9639.80000000004,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 9.749999999999957,
+            "p99_ms": 2088.529999999962
+          },
+          "successful_samples": 80,
+          "rps": 0.27,
+          "errors": 1,
+          "error_rate": 0.012345679012345678,
+          "http_errors": 1,
+          "error_kinds": {
+            "http": 1
+          },
+          "status_counts": {
+            "200": 80,
+            "401": 1
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants",
+          "samples": 121,
+          "p50_ms": 7.0,
+          "p95_ms": 20401.0,
+          "p99_ms": 30001.8,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 13582.999999999873,
+            "p99_ms": 19813.43
+          },
+          "successful_samples": 88,
+          "rps": 0.4033333333333333,
+          "errors": 33,
+          "error_rate": 0.2727272727272727,
+          "http_errors": 33,
+          "error_kinds": {
+            "http": 29,
+            "timeout": 4
+          },
+          "status_counts": {
+            "200": 88,
+            "401": 28,
+            "0": 4,
+            "500": 1
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants/{restaurantId}/menus",
+          "samples": 89,
+          "p50_ms": 4.0,
+          "p95_ms": 20195.2,
+          "p99_ms": 30001.48,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 722.2999999999939,
+            "p99_ms": 20055.399999999998
+          },
+          "successful_samples": 83,
+          "rps": 0.2966666666666667,
+          "errors": 6,
+          "error_rate": 0.06741573033707865,
+          "http_errors": 6,
+          "error_kinds": {
+            "timeout": 2,
+            "http": 4
+          },
+          "status_counts": {
+            "200": 83,
+            "0": 2,
+            "401": 4
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 522,
+          "p50_ms": 20201.0,
+          "p95_ms": 28395.199999999997,
+          "p99_ms": 29286.64,
+          "success_latency": {
+            "p50_ms": 26095.0,
+            "p95_ms": 28861.8,
+            "p99_ms": 29395.88
+          },
+          "successful_samples": 229,
+          "rps": 1.74,
+          "errors": 293,
+          "error_rate": 0.5613026819923371,
+          "http_errors": 293,
+          "error_kinds": {
+            "http": 293
+          },
+          "status_counts": {
+            "200": 229,
+            "500": 293
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+          "samples": 83,
+          "p50_ms": 7.0,
+          "p95_ms": 359.4999999999973,
+          "p99_ms": 30003.36,
+          "success_latency": {
+            "p50_ms": 7.0,
+            "p95_ms": 67.0,
+            "p99_ms": 7863.400000000027
+          },
+          "successful_samples": 81,
+          "rps": 0.27666666666666667,
+          "errors": 2,
+          "error_rate": 0.024096385542168676,
+          "http_errors": 2,
+          "error_kinds": {
+            "timeout": 2
+          },
+          "status_counts": {
+            "201": 81,
+            "0": 2
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+          "samples": 80,
+          "p50_ms": 6.0,
+          "p95_ms": 101.1,
+          "p99_ms": 11794.259999999995,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 101.1,
+            "p99_ms": 11794.259999999995
+          },
+          "successful_samples": 80,
+          "rps": 0.26666666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 80
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+          "samples": 80,
+          "p50_ms": 6.0,
+          "p95_ms": 94.2999999999997,
+          "p99_ms": 8036.839999999826,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 19.699999999999562,
+            "p99_ms": 637.9999999999977
+          },
+          "successful_samples": 79,
+          "rps": 0.26666666666666666,
+          "errors": 1,
+          "error_rate": 0.0125,
+          "http_errors": 1,
+          "error_kinds": {
+            "timeout": 1
+          },
+          "status_counts": {
+            "200": 79,
+            "0": 1
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/customer/orders",
+          "samples": 81,
+          "p50_ms": 8.0,
+          "p95_ms": 200.0,
+          "p99_ms": 22396.400000000027,
+          "success_latency": {
+            "p50_ms": 8.0,
+            "p95_ms": 13.799999999999898,
+            "p99_ms": 598.019999999999
+          },
+          "successful_samples": 79,
+          "rps": 0.27,
+          "errors": 2,
+          "error_rate": 0.024691358024691357,
+          "http_errors": 2,
+          "error_kinds": {
+            "http": 1,
+            "timeout": 1
+          },
+          "status_counts": {
+            "201": 79,
+            "401": 1,
+            "0": 1
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/accept",
+          "samples": 80,
+          "p50_ms": 5.0,
+          "p95_ms": 93.64999999999996,
+          "p99_ms": 4410.039999999961,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 93.64999999999996,
+            "p99_ms": 4410.039999999961
+          },
+          "successful_samples": 80,
+          "rps": 0.26666666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 80
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/ready",
+          "samples": 81,
+          "p50_ms": 5.0,
+          "p95_ms": 89.0,
+          "p99_ms": 3034.2000000000007,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 89.0,
+            "p99_ms": 3034.2000000000007
+          },
+          "successful_samples": 81,
+          "rps": 0.27,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 81
+          },
+          "tail_sample_warning": true
+        }
+      ]
+    },
+    {
+      "phase": "hold_500",
+      "from": 1796671947.578,
+      "to": 1796672247.578,
+      "entirely_in_hold": false,
+      "includes_before_measurement": false,
+      "client": [
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/delivery/active",
+          "samples": 49,
+          "p50_ms": 4.0,
+          "p95_ms": 20197.6,
+          "p99_ms": 20309.239999999998,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 5877.999999999988,
+            "p99_ms": 16413.92000000002
+          },
+          "successful_samples": 45,
+          "rps": 0.16333333333333333,
+          "errors": 4,
+          "error_rate": 0.08163265306122448,
+          "http_errors": 4,
+          "error_kinds": {
+            "http": 4
+          },
+          "status_counts": {
+            "204": 22,
+            "200": 23,
+            "401": 4
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/courier/orders/available",
+          "samples": 24,
+          "p50_ms": 4.5,
+          "p95_ms": 9921.199999999999,
+          "p99_ms": 17229.069999999996,
+          "success_latency": {
+            "p50_ms": 4.5,
+            "p95_ms": 9921.199999999999,
+            "p99_ms": 17229.069999999996
+          },
+          "successful_samples": 24,
+          "rps": 0.08,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 24
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/addresses",
+          "samples": 25,
+          "p50_ms": 5.0,
+          "p95_ms": 20299.6,
+          "p99_ms": 20687.84,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 6428.499999999991,
+            "p99_ms": 17793.580000000016
+          },
+          "successful_samples": 23,
+          "rps": 0.08333333333333333,
+          "errors": 2,
+          "error_rate": 0.08,
+          "http_errors": 2,
+          "error_kinds": {
+            "http": 2
+          },
+          "status_counts": {
+            "200": 23,
+            "401": 2
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders",
+          "samples": 670,
+          "p50_ms": 93.0,
+          "p95_ms": 5647.499999999987,
+          "p99_ms": 16751.95999999999,
+          "success_latency": {
+            "p50_ms": 4.5,
+            "p95_ms": 17293.349999999962,
+            "p99_ms": 20169.31
+          },
+          "successful_samples": 24,
+          "rps": 2.2333333333333334,
+          "errors": 646,
+          "error_rate": 0.9641791044776119,
+          "http_errors": 646,
+          "error_kinds": {
+            "http": 646
+          },
+          "status_counts": {
+            "200": 24,
+            "401": 646
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/customer/orders/{orderId}",
+          "samples": 45,
+          "p50_ms": 4.0,
+          "p95_ms": 2588.7999999999925,
+          "p99_ms": 17131.840000000004,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 2588.7999999999925,
+            "p99_ms": 17131.840000000004
+          },
+          "successful_samples": 45,
+          "rps": 0.15,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 45
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/owner/orders",
+          "samples": 23,
+          "p50_ms": 4.0,
+          "p95_ms": 6292.699999999992,
+          "p99_ms": 17579.420000000016,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 773.1499999999995,
+            "p99_ms": 5622.469999999995
+          },
+          "successful_samples": 22,
+          "rps": 0.07666666666666666,
+          "errors": 1,
+          "error_rate": 0.043478260869565216,
+          "http_errors": 1,
+          "error_kinds": {
+            "http": 1
+          },
+          "status_counts": {
+            "200": 22,
+            "401": 1
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants",
+          "samples": 90,
+          "p50_ms": 20099.5,
+          "p95_ms": 25335.249999999978,
+          "p99_ms": 30002.44,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 19879.6,
+            "p99_ms": 19996.07
+          },
+          "successful_samples": 32,
+          "rps": 0.3,
+          "errors": 58,
+          "error_rate": 0.6444444444444445,
+          "http_errors": 58,
+          "error_kinds": {
+            "http": 54,
+            "timeout": 4
+          },
+          "status_counts": {
+            "200": 32,
+            "401": 53,
+            "0": 4,
+            "500": 1
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/restaurants/{restaurantId}/menus",
+          "samples": 32,
+          "p50_ms": 4.5,
+          "p95_ms": 24774.34999999999,
+          "p99_ms": 30003.76,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 20003.6,
+            "p99_ms": 20217.8
+          },
+          "successful_samples": 25,
+          "rps": 0.10666666666666667,
+          "errors": 7,
+          "error_rate": 0.21875,
+          "http_errors": 7,
+          "error_kinds": {
+            "timeout": 2,
+            "http": 5
+          },
+          "status_counts": {
+            "200": 25,
+            "0": 2,
+            "401": 5
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/auth/login",
+          "samples": 1558,
+          "p50_ms": 20593.5,
+          "p95_ms": 30003.0,
+          "p99_ms": 30009.0,
+          "success_latency": {
+            "p50_ms": 25811.0,
+            "p95_ms": 29004.0,
+            "p99_ms": 29505.4
+          },
+          "successful_samples": 331,
+          "rps": 5.193333333333333,
+          "errors": 1227,
+          "error_rate": 0.7875481386392811,
+          "http_errors": 1227,
+          "error_kinds": {
+            "http": 947,
+            "timeout": 280
+          },
+          "status_counts": {
+            "200": 331,
+            "500": 947,
+            "0": 280
+          },
+          "tail_sample_warning": false
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/accept",
+          "samples": 25,
+          "p50_ms": 7.0,
+          "p95_ms": 27062.59999999996,
+          "p99_ms": 30004.52,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 5442.699999999992,
+            "p99_ms": 13255.66000000001
+          },
+          "successful_samples": 23,
+          "rps": 0.08333333333333333,
+          "errors": 2,
+          "error_rate": 0.08,
+          "http_errors": 2,
+          "error_kinds": {
+            "timeout": 2
+          },
+          "status_counts": {
+            "201": 23,
+            "0": 2
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/delivered",
+          "samples": 23,
+          "p50_ms": 6.0,
+          "p95_ms": 10483.099999999984,
+          "p99_ms": 12310.68,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 10483.099999999984,
+            "p99_ms": 12310.68
+          },
+          "successful_samples": 23,
+          "rps": 0.07666666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 23
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/courier/orders/{orderId}/delivery/pickup",
+          "samples": 22,
+          "p50_ms": 6.0,
+          "p95_ms": 2097.9999999999986,
+          "p99_ms": 24163.159999999978,
+          "success_latency": {
+            "p50_ms": 6.0,
+            "p95_ms": 198.0,
+            "p99_ms": 1798.0000000000014
+          },
+          "successful_samples": 21,
+          "rps": 0.07333333333333333,
+          "errors": 1,
+          "error_rate": 0.045454545454545456,
+          "http_errors": 1,
+          "error_kinds": {
+            "timeout": 1
+          },
+          "status_counts": {
+            "200": 21,
+            "0": 1
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/customer/orders",
+          "samples": 24,
+          "p50_ms": 9.0,
+          "p95_ms": 20450.6,
+          "p99_ms": 27815.389999999996,
+          "success_latency": {
+            "p50_ms": 8.0,
+            "p95_ms": 402.0,
+            "p99_ms": 1114.8000000000006
+          },
+          "successful_samples": 21,
+          "rps": 0.08,
+          "errors": 3,
+          "error_rate": 0.125,
+          "http_errors": 3,
+          "error_kinds": {
+            "http": 2,
+            "timeout": 1
+          },
+          "status_counts": {
+            "201": 21,
+            "401": 2,
+            "0": 1
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/accept",
+          "samples": 23,
+          "p50_ms": 4.0,
+          "p95_ms": 2842.999999999997,
+          "p99_ms": 8014.7200000000075,
+          "success_latency": {
+            "p50_ms": 4.0,
+            "p95_ms": 2842.999999999997,
+            "p99_ms": 8014.7200000000075
+          },
+          "successful_samples": 23,
+          "rps": 0.07666666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 23
+          },
+          "tail_sample_warning": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/owner/orders/{orderId}/ready",
+          "samples": 23,
+          "p50_ms": 5.0,
+          "p95_ms": 2728.699999999996,
+          "p99_ms": 3162.38,
+          "success_latency": {
+            "p50_ms": 5.0,
+            "p95_ms": 2728.699999999996,
+            "p99_ms": 3162.38
+          },
+          "successful_samples": 23,
+          "rps": 0.07666666666666666,
+          "errors": 0,
+          "error_rate": 0.0,
+          "http_errors": 0,
+          "error_kinds": {},
+          "status_counts": {
+            "200": 23
+          },
+          "tail_sample_warning": true
+        }
+      ]
+    }
+  ],
+  "journeys": {
+    "journeys_started": 1864,
+    "sessions_authenticated": 71,
+    "journeys_completed": 102,
+    "journeys_incomplete": 1295,
+    "journeys_quarantined": 10
+  },
+  "unfinished_journeys": 467,
+  "max_vus": 500,
+  "total_requests": 4046,
+  "total_failed_requests": 1951,
+  "raw_samples_truncated": false,
+  "latency_definition": "Client wall time through receipt of response, including connection setup; failed and timed-out requests included. Successful-request latency is separate.",
+  "http_duration": "api_latency_ms in the raw samples excludes connection setup; api_wall_ms is the report latency.",
+  "model": "Closed workload: 1000 virtual journeys use 1000 customers, 1000 couriers and 10 owners. Slow responses reduce throughput. Failed mutations quarantine a lane to observation reads without retrying writes.",
+  "warnings": [
+    "Histogram percentiles are server-side estimates; do not average percentiles.",
+    "Classic histograms cannot resolve quantiles beyond their largest finite bucket; inspect the saved bucket rates.",
+    "Grafana 5m rates overlap load levels except the last five minutes of the final hold.",
+    "The first rolling window can include setup/healthcheck traffic absent from client measurements.",
+    "New counter series lack a pre-increment sample; initial requests can be absent from rate estimates.",
+    "An endpoint with fewer than 100 samples has a weak p99 estimate.",
+    "Timeouts censor the slow tail at thirty seconds; server work may continue after a client timeout.",
+    "One-second think time, thirty-second timeout and shared-host contention bound interpretation."
+  ],
+  "status": "aborted",
+  "stop_reason": "Collector interrupted or failed: KeyboardInterrupt: ",
+  "dataset": {
+    "run_id": "39b04cfda9af",
+    "users": 2010,
+    "customers": 1000,
+    "couriers": 1000,
+    "owners": 10,
+    "non_synthetic_users": 0,
+    "restaurants": 10,
+    "products": 150,
+    "orders": 109,
+    "order_states": {
+      "READY_FOR_DELIVERY": 3,
+      "UNDER_DELIVERY": 1,
+      "DELIVERED": 104,
+      "PENDING": 1
+    },
+    "deliveries": 107,
+    "delivered": 104,
+    "wrong_bonus": 0,
+    "inconsistent_deliveries": 0,
+    "non_synthetic_orders": 0
+  }
+}

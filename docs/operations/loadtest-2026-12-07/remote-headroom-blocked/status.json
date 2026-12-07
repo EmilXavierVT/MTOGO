@@ -1,0 +1,9 @@
+{
+  "run_id": "03b38423e74d",
+  "source_commit": "65d6ef2184f93fcdc6e35ff1648da4fca49e5634",
+  "image_id": "sha256:d282876cebfddb4f4f41803f33897273f4dedcba47663521fce71e8d4801fa77",
+  "status": "cleaned",
+  "measured_traffic_started": false,
+  "reason": "Prepared test stack with only Morgendagens and GE\u00c5 paused failed the 896 MiB pre-traffic gate",
+  "cleaned_utc": "2026-12-07T17:27:17.680Z"
+}

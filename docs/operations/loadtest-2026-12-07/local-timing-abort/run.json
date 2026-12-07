@@ -1,0 +1,8 @@
+{
+  "profile": "full",
+  "started_utc": "2026-12-07T19:26:53.929Z",
+  "status": "aborted",
+  "ended_utc": "2026-12-07T19:37:27.578Z",
+  "k6_exit_code": 105,
+  "stop_reason": "Collector interrupted or failed: KeyboardInterrupt: "
+}

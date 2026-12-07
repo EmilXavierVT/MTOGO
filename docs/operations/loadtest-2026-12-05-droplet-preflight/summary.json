@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-05",
+  "ssh_target": "root@128.199.42.25",
+  "ssh_port": 22,
+  "allowed": false,
+  "complete_sixty_second_observation": false,
+  "available_memory_min_mib": 682.0859375,
+  "available_memory_max_mib": 685.47265625,
+  "required_available_memory_mib": 896,
+  "mean_cpu_acceptance": "not evaluated: full minute not observed",
+  "measured_traffic_started": false,
+  "application_build_started": false,
+  "remote_resources_created": false,
+  "successful_read_only_host_observation": {
+    "architecture": "x86_64",
+    "cpus": 2,
+    "ram_mib": 1963,
+    "available_ram_mib_rounded": 686,
+    "swap_total_mib": 1023,
+    "swap_used_mib": 512,
+    "production_health_http_status": 200
+  },
+  "cleanup_required": false
+}

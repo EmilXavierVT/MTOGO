@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-07T18:49:17.665Z",
+  "digest": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+  "architecture": "arm64",
+  "image_id": "sha256:47b5f34bd8b21f6dc6afa82290109bf47a83cbbad692d1a819828140acee02da",
+  "postgres_version": "17.12-1.pgdg13+1",
+  "remote_postgres_version": "17.12-1.pgdg13+1",
+  "source": "same multiarch image index as remote full"
+}

@@ -1,0 +1,8 @@
+{
+  "ready": true,
+  "sshd_pid": 1948168,
+  "parent_comm": "sshd",
+  "old_nofile": 1024,
+  "nofile": 16384,
+  "hard_nofile": 1048576
+}

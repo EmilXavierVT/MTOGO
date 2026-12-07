@@ -1,0 +1,23 @@
+{
+  "observed_utc": "2026-12-05T20:50:36.801362+00:00",
+  "total_ram_mib": 1963.56640625,
+  "available_mib": 688.6875,
+  "required_available_mib": 896,
+  "shortfall_mib": 207.3125,
+  "swap_used_mib": 397.3671875,
+  "cache_kib": 708572,
+  "slab_reclaimable_kib": 66952,
+  "safely_reclaimable_unused_allocation_found": false,
+  "actions_performed": [],
+  "load_test_pending": true,
+  "final_preflight": {
+    "observed_utc": "2026-12-05T20:53:56.961Z",
+    "samples": 13,
+    "span_seconds": 61.73009104211815,
+    "available_mib_min": 676.28515625,
+    "available_mib_max": 689.93359375,
+    "average_cpu_percent": 4.064109902690327,
+    "allowed": false,
+    "reason": "Available host RAM is below 896 MiB"
+  }
+}

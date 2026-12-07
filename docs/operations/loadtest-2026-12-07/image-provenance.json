@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-07T20:59:07.983Z",
+  "application_commit": "523abdaf21a2fce62cc87b522aff9132eb5a9d04",
+  "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+  "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+  "local": {
+    "grafana/k6:2.4.0": {
+      "id": "sha256:acb725f7c93ebf7f7cf3491c7955993c0799bc02ae4b93444d1305ce7267b609",
+      "repo_digests": [
+        "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276"
+      ],
+      "architecture": "arm64",
+      "os": "linux",
+      "postgres_version": null
+    },
+    "prom/prometheus:v3.16.0": {
+      "id": "sha256:7f85376d84dfaa45cefabdd37f9fc76ed8498301252223ff393f030e8e48a873",
+      "repo_digests": [
+        "prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
+      ],
+      "architecture": "arm64",
+      "os": "linux",
+      "postgres_version": null
+    },
+    "grafana/grafana:13.3.2": {
+      "id": "sha256:3ca7e5dc7383fd4739aa836953648f00a18667e9f2c01f8e0286d9b55231e1b3",
+      "repo_digests": [
+        "grafana/grafana@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"
+      ],
+      "architecture": "arm64",
+      "os": "linux",
+      "postgres_version": null
+    },
+    "postgres:17": {
+      "id": "sha256:47b5f34bd8b21f6dc6afa82290109bf47a83cbbad692d1a819828140acee02da",
+      "repo_digests": [
+        "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "architecture": "arm64",
+      "os": "linux",
+      "postgres_version": "17.12-1.pgdg13+1"
+    },
+    "nginx:1.28.0-alpine": {
+      "id": "sha256:5a91d90f47ddf9d10646f1eeb62461b69c322d9b955723495c457dec1fe8bc62",
+      "repo_digests": [
+        "nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284"
+      ],
+      "architecture": "arm64",
+      "os": "linux",
+      "postgres_version": null
+    },
+    "mtogo-loadtest:118-ad4a5875f8bb": {
+      "id": "sha256:2c2430ce5d4a7bca088f4b392729f07ceb5c1653ad3b1a44ebb92e00f1679e68",
+      "repo_digests": [],
+      "architecture": "arm64",
+      "os": "linux",
+      "postgres_version": null
+    }
+  },
+  "droplet": {
+    "db": {
+      "id": "sha256:27aa017e1766f3ab3af3701c15f045b222603c679d06876caadc9d24f6093ade",
+      "repo_digests": [
+        "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "architecture": "amd64",
+      "os": "linux",
+      "postgres_version": "17.12-1.pgdg13+1"
+    },
+    "backend": {
+      "id": "sha256:70e5f4eb686b7c5ab9421397015955c30e7b49585f7235f831b82a824d7ba510",
+      "repo_digests": [],
+      "architecture": "amd64",
+      "os": "linux",
+      "postgres_version": null
+    },
+    "address": {
+      "id": "sha256:c318e336065b17ff460aeac6d14bce5d0b13e35f25d5cb1843b635359fc00c9a",
+      "repo_digests": [
+        "nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284"
+      ],
+      "architecture": "amd64",
+      "os": "linux",
+      "postgres_version": null
+    }
+  },
+  "build_cross_architecture": "AMD64 layers built or reused from a cross-platform build on ARM64 Mac; measured backends both native",
+  "mac_hardware": {
+    "processor": "Apple M4 Max",
+    "cpu_count": 14,
+    "physical_memory_bytes": 38654705664
+  }
+}

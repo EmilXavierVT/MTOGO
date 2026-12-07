@@ -1,0 +1,4 @@
+{"pid": 1861173, "fd_count": 111, "soft_limit": 16384, "hard_limit": 1048576, "rss_kib": 14312, "at": "2026-12-07T19:08:38.459Z"}
+{"pid": 1861173, "fd_count": 657, "soft_limit": 16384, "hard_limit": 1048576, "rss_kib": 22220, "at": "2026-12-07T19:11:47.599Z"}
+{"pid": 1861173, "fd_count": 1919, "soft_limit": 16384, "hard_limit": 1048576, "rss_kib": 22148, "at": "2026-12-07T19:14:33.360Z"}
+{"pid": 1861173, "fd_count": 2061, "soft_limit": 16384, "hard_limit": 1048576, "rss_kib": 22140, "at": "2026-12-07T19:18:32.770Z"}

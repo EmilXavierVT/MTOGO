@@ -1,0 +1,85 @@
+# Standalone disposable stack. Do not combine with the deployment Compose files.
+name: ${LOADTEST_PROJECT:?Use scripts/loadtest.py}
+
+x-labels: &labels
+  io.mtogo.loadtest: "118"
+  io.mtogo.loadtest.run: "${LOADTEST_RUN_ID:?Use scripts/loadtest.py}"
+
+services:
+  db:
+    image: postgres:17
+    labels: *labels
+    cpus: 0.25
+    mem_limit: 128m
+    memswap_limit: 128m
+    pids_limit: 128
+    command: ["postgres", "-c", "shared_buffers=16MB", "-c", "work_mem=1MB", "-c", "max_connections=40"]
+    environment:
+      POSTGRES_DB: mtogo_loadtest
+      POSTGRES_USER: loadtest
+      POSTGRES_PASSWORD: "${LOADTEST_DB_PASSWORD:?}"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loadtest -d mtogo_loadtest"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+    logging: &logging
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+  address:
+    image: nginx:1.28.0-alpine
+    labels: *labels
+    cpus: 0.1
+    mem_limit: 32m
+    memswap_limit: 32m
+    pids_limit: 32
+    volumes:
+      - ${LOADTEST_SOURCE:?}/loadtest/address.conf:/etc/nginx/nginx.conf:ro
+    logging: *logging
+
+  backend:
+    image: "${LOADTEST_IMAGE:?}"
+    platform: "${LOADTEST_PLATFORM:?}"
+    labels: *labels
+    cpus: 0.5
+    mem_limit: 384m
+    memswap_limit: 384m
+    pids_limit: 384
+    depends_on:
+      db: {condition: service_healthy}
+      address: {condition: service_started}
+    environment:
+      DEPLOYED: "true"
+      DB_NAME: mtogo_loadtest
+      DB_USERNAME: loadtest
+      DB_PASSWORD: "${LOADTEST_DB_PASSWORD:?}"
+      CONNECTION_STR: jdbc:postgresql://db:5432/
+      SECRET_KEY: "${LOADTEST_SECRET:?}"
+      MTOGO_ADDRESS_BASE_URL: http://address/
+      MTOGO_ADDRESS_TOKEN: loadtest-fixture
+      MTOGO_METRICS_PORT: "9464"
+      MTOGO_FEATURE_CUSTOMER_FEEDBACK: "false"
+      JAVA_TOOL_OPTIONS: >-
+        -XX:MaxRAMPercentage=50
+        -Djakarta.persistence.schema-generation.database.action=validate
+    ports:
+      - "127.0.0.1:17070:7070"
+      - "127.0.0.1:19464:9464"
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/7070; printf 'GET / HTTP/1.0\r\n\r\n' >&3; read -r _p s _r <&3; test \"$$s\" = 200"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      start_period: 30s
+    logging: *logging
+
+networks:
+  default:
+    driver: bridge
+    labels: *labels
+volumes:
+  data:
+    labels: *labels

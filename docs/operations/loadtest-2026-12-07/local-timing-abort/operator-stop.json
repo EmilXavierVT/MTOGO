@@ -1,0 +1,4 @@
+{
+  "reason": "Stop local profile to correct an extra one-second failed-journey restart pause; rerun both environments with exactly one second between requests",
+  "signal": "SIGINT"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "phase": "hold_1",
+    "from_utc": "2026-12-03T12:01:25.080Z",
+    "to_utc": "2026-12-03T12:06:25.080Z",
+    "url": "http://127.0.0.1:13001/d/mtogo-backend/mtogo-backend?from=1796299285080&to=1796299585080&timezone=utc&var-endpoint=%24__all&var-method=%24__all",
+    "overview": "hold_1-overview.png",
+    "endpoints": "hold_1-endpoints.png",
+    "captured_utc": "2026-12-03T12:08:26.113Z",
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1800,
+      "height": 1100
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "captured_utc": "2026-12-04T10:30:09.731422+00:00",
+  "application": {
+    "commit": "d02680c287cd50cb5583db0cda23376c73d9bf49",
+    "tree_sha256": "7bb1a076ac4d9338d3b50d77c520220780fdd5c5b7f7b44ab4e7c2bc75bd1d00",
+    "application_sha256": "b97c34e7b4f0343b647d25ad01b79230f9c4a4f62369b9b9f5a7f3817a595998",
+    "workload_sha256": "15e02ab9807c2db090b7e2090c945dfae8745312f5ba5cc68740a3d25d9bc41a",
+    "dirty": false
+  },
+  "platform": "linux/arm64",
+  "services": {
+    "db": {
+      "image_id": "sha256:651ddcd1c769a6d94cf4aaca9756f2abb6acd65e712f4a386a2ff4e730586d5b",
+      "cpu_limit": 0.25,
+      "memory_bytes": 134217728,
+      "oom_killed": false
+    },
+    "backend": {
+      "image_id": "sha256:70ed854def7ec79c16cf134ceb894a2fe5c2f502c13fe25964441f010f92927e",
+      "cpu_limit": 0.5,
+      "memory_bytes": 402653184,
+      "oom_killed": false
+    },
+    "address": {
+      "image_id": "sha256:5a91d90f47ddf9d10646f1eeb62461b69c322d9b955723495c457dec1fe8bc62",
+      "cpu_limit": 0.1,
+      "memory_bytes": 33554432,
+      "oom_killed": false
+    }
+  }
+}

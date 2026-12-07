@@ -1,0 +1,78 @@
+{
+  "environment": "droplet",
+  "run_id": "0619941ab56e",
+  "source": {
+    "commit": "523abdaf21a2fce62cc87b522aff9132eb5a9d04",
+    "tree_sha256": "b57c81ed74a9f8e5533324b13b29075491f2c4f65cb37cad08d4d5fc4b13d56b",
+    "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+    "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+    "dirty": false
+  },
+  "ssh_client": {
+    "path": "/Users/emilthorsen/Documents/ChatGPT/mtogo-issue-118-20261203/backend/.loadtest/ssh-client/openssh-10.3p1/ssh",
+    "sha256": "50502ce7ad0aa251bf6ed99704f17e67b761fbbe699778ec06c5901205f8d157",
+    "version": "OpenSSH_10.3p1, OpenSSL 3.6.3 9 Jun 2026"
+  },
+  "preparation_checkout": {
+    "commit": "523abdaf21a2fce62cc87b522aff9132eb5a9d04",
+    "tree_sha256": "b57c81ed74a9f8e5533324b13b29075491f2c4f65cb37cad08d4d5fc4b13d56b",
+    "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+    "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+    "dirty": false
+  },
+  "application_image": {
+    "id": "sha256:55c5769af96ac604c24352dc1ce3af6d1bc4025da9b9b2304788a83d4322beee",
+    "repo_digests": [],
+    "architecture": "amd64",
+    "os": "linux"
+  },
+  "docker_host": {
+    "Architecture": "x86_64",
+    "NCPU": 2,
+    "MemTotal": 2058948608,
+    "ServerVersion": "28.5.1",
+    "OperatingSystem": "Ubuntu 22.04.5 LTS"
+  },
+  "generator_host": {
+    "Architecture": "aarch64",
+    "NCPU": 14,
+    "MemTotal": 8217473024,
+    "ServerVersion": "28.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "emulated_backend": false,
+  "k6_image": "grafana/k6:2.4.0",
+  "k6_image_id": "sha256:acb725f7c93ebf7f7cf3491c7955993c0799bc02ae4b93444d1305ce7267b609",
+  "k6_repo_digests": [
+    "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276"
+  ],
+  "k6_limits": {
+    "memory_bytes": 3221225472,
+    "cpus": 4
+  },
+  "java": "Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -Djakarta.persistence.schema-generation.database.action=validate\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "limits": {
+    "db": {
+      "memory_bytes": 134217728,
+      "nano_cpus": 250000000,
+      "image": "sha256:27aa017e1766f3ab3af3701c15f045b222603c679d06876caadc9d24f6093ade"
+    },
+    "backend": {
+      "memory_bytes": 402653184,
+      "nano_cpus": 500000000,
+      "image": "sha256:55c5769af96ac604c24352dc1ce3af6d1bc4025da9b9b2304788a83d4322beee"
+    },
+    "address": {
+      "memory_bytes": 33554432,
+      "nano_cpus": 100000000,
+      "image": "sha256:c318e336065b17ff460aeac6d14bce5d0b13e35f25d5cb1843b635359fc00c9a"
+    }
+  },
+  "configuration": {
+    "think_seconds": 1,
+    "request_timeout_seconds": 30,
+    "max_vus": 1000,
+    "address_dependency": "deterministic isolated nginx fixture",
+    "platform": "linux/amd64"
+  }
+}

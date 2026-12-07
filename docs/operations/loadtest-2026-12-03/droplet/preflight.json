@@ -1,0 +1,43 @@
+{
+  "environment": "droplet",
+  "observed_utc": "2026-12-03T12:45:25.037Z",
+  "samples": [
+    {
+      "total": 133431228,
+      "idle": 80798946,
+      "available_bytes": 780288000,
+      "elapsed": 1.292000250192359,
+      "at": "2026-12-03T12:44:57.843Z"
+    },
+    {
+      "total": 133432353,
+      "idle": 80799879,
+      "available_bytes": 783585280,
+      "elapsed": 6.907003667205572,
+      "at": "2026-12-03T12:45:03.458Z"
+    },
+    {
+      "total": 133433452,
+      "idle": 80800891,
+      "available_bytes": 781012992,
+      "elapsed": 12.40202487516217,
+      "at": "2026-12-03T12:45:08.953Z"
+    },
+    {
+      "total": 133434557,
+      "idle": 80801878,
+      "available_bytes": 785272832,
+      "elapsed": 17.98105691699311,
+      "at": "2026-12-03T12:45:14.532Z"
+    },
+    {
+      "total": 133435633,
+      "idle": 80802894,
+      "available_bytes": 783306752,
+      "elapsed": 23.43658300000243,
+      "at": "2026-12-03T12:45:19.988Z"
+    }
+  ],
+  "allowed": false,
+  "reason": "Host observation unavailable: ssh failed (255): ssh: connect to host 128.199.42.25 port 22: Connection refused\n"
+}

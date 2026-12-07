@@ -1,0 +1,11 @@
+{
+  "test_session_gone": true,
+  "listeners": [
+    {
+      "pid": 837,
+      "soft_limit": 1024,
+      "hard_limit": 524288
+    }
+  ],
+  "at": "2026-12-07T19:22:51.111Z"
+}

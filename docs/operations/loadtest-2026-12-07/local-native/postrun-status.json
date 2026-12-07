@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-12-07T19:46:26.982Z",
+  "errors": [],
+  "runner_exit_code": 0,
+  "measurement": "completed",
+  "requests": 21068,
+  "failed_requests": 18968,
+  "max_vus": 1000,
+  "screenshots_saved": true,
+  "evidence_exported": true,
+  "cleanup_complete": true,
+  "ended_utc": "2026-12-07T20:09:23.508Z"
+}

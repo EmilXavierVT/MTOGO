@@ -1,0 +1,68 @@
+[
+  {
+    "action": "prepare",
+    "requested_environment": "droplet",
+    "run_id": "edd4b9ac8df5",
+    "created_utc": "2026-12-05T20:05:30.206Z",
+    "source": {
+      "commit": "d02680c287cd50cb5583db0cda23376c73d9bf49",
+      "tree_sha256": "7bb1a076ac4d9338d3b50d77c520220780fdd5c5b7f7b44ab4e7c2bc75bd1d00",
+      "application_sha256": "b97c34e7b4f0343b647d25ad01b79230f9c4a4f62369b9b9f5a7f3817a595998",
+      "workload_sha256": "15e02ab9807c2db090b7e2090c945dfae8745312f5ba5cc68740a3d25d9bc41a",
+      "dirty": false
+    },
+    "status": "blocked",
+    "observation": {
+      "environment": "droplet",
+      "observed_utc": "2026-12-05T20:05:48.390Z",
+      "samples": [
+        {
+          "total": 172872955,
+          "idle": 118384016,
+          "available_bytes": 718770176,
+          "elapsed": 1.4723515829537064,
+          "at": "2026-12-05T20:05:31.680Z"
+        },
+        {
+          "total": 172874096,
+          "idle": 118385097,
+          "available_bytes": 715227136,
+          "elapsed": 7.254731083055958,
+          "at": "2026-12-05T20:05:37.463Z"
+        },
+        {
+          "total": 172875242,
+          "idle": 118386165,
+          "available_bytes": 715218944,
+          "elapsed": 13.050405791960657,
+          "at": "2026-12-05T20:05:43.258Z"
+        }
+      ],
+      "allowed": false,
+      "reason": "Host observation unavailable: ssh failed (255): ssh: connect to host 128.199.42.25 port 22: Connection refused\n"
+    },
+    "remote_resource_creation_reached": false
+  },
+  {
+    "action": "preflight",
+    "requested_environment": "droplet",
+    "run_id": "b064557a1149",
+    "created_utc": "2026-12-05T20:06:10.000Z",
+    "source": {
+      "commit": "dd0ff624a95d745e9dbab7983cbaa2fb270201e7",
+      "tree_sha256": "419dfd7617f0cdd03df5560c92ad67e8d720f3e4d8fb6bbb7b6028b6ff1a786a",
+      "application_sha256": "b97c34e7b4f0343b647d25ad01b79230f9c4a4f62369b9b9f5a7f3817a595998",
+      "workload_sha256": "15e02ab9807c2db090b7e2090c945dfae8745312f5ba5cc68740a3d25d9bc41a",
+      "dirty": false
+    },
+    "status": "blocked",
+    "observation": {
+      "environment": "droplet",
+      "observed_utc": "2026-12-05T20:06:10.061Z",
+      "samples": [],
+      "allowed": false,
+      "reason": "Host observation unavailable: ssh failed (255): ssh: connect to host 128.199.42.25 port 22: Connection refused\n"
+    },
+    "remote_resource_creation_reached": false
+  }
+]

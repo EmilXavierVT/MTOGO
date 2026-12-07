@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-07T20:58:36.874Z",
+  "own_session_pid": 1973375,
+  "own_session_gone": true,
+  "listener_limits": [
+    1024,
+    524288
+  ]
+}

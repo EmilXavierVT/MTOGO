@@ -1,0 +1,58 @@
+{
+  "started_utc": "2026-12-07T20:18:43.647Z",
+  "measurement": "aborted",
+  "errors": [],
+  "requests": 125,
+  "failed_requests": 0,
+  "max_vus": 1,
+  "screenshots_saved": true,
+  "evidence_exported": true,
+  "cleanup_complete": true,
+  "restoration": {
+    "started_utc": "2026-12-07T20:19:04.278983+00:00",
+    "test_containers_stopped": [],
+    "production": [
+      {
+        "name": "morgendagens",
+        "id": "d5cb5c873d2c2a5632425eedcba3af44d23ca347303b9a7ad6edeec12f818448",
+        "image_id": "sha256:b27eb2ddbb2c58d5e2da85d26c72c9322b3bbb931a72d45bbd387a7c5aacdc94",
+        "running": true,
+        "health": "healthy"
+      },
+      {
+        "name": "geaa-app-1",
+        "id": "4a0a2802ec65c7f4e774b8561382cd92fae26bb11fd81f905a22af6206d58ec3",
+        "image_id": "sha256:8fc8a7db07c3923cbc0c4cef68e814fb5c183f9867aab8e991b8d2262ce8fd51",
+        "running": true,
+        "health": null
+      },
+      {
+        "name": "mtogo-grafana",
+        "id": "ea0806f4cc8a340a99e5590e2d0e170f2954f2a4b607f05ed1770580116deb8b",
+        "image_id": "sha256:a9f7f54e0003e765d8f78f74681a6e37af63104e1c8d1b2e17a0ee72d5035238",
+        "running": true,
+        "health": "starting"
+      }
+    ],
+    "ended_utc": "2026-12-07T20:19:40.125815+00:00",
+    "success": true,
+    "health": [
+      {
+        "name": "morgendagens",
+        "http_status": "200",
+        "success": true
+      },
+      {
+        "name": "geaa-app-1",
+        "http_status": "200",
+        "success": true
+      },
+      {
+        "name": "mtogo-grafana",
+        "http_status": "200",
+        "success": true
+      }
+    ]
+  },
+  "ended_utc": "2026-12-07T20:19:40.820Z"
+}

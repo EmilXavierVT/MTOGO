@@ -1,0 +1,64 @@
+{
+  "environment": "local",
+  "run_id": "af7b0e797474",
+  "source": {
+    "commit": "56e6c88df72d99e1c494001f346dc973d3c18a22",
+    "tree_sha256": "df1f19e9d394d0e10faa9fb0883dbd6e596a51d20bbdc896a2201f3bef9f36e3",
+    "dirty": false
+  },
+  "application_image": {
+    "id": "sha256:e0d7155ab79692f46a4659619bebe63e6cbf09be6af577f13903c883916b99c0",
+    "repo_digests": [],
+    "architecture": "amd64",
+    "os": "linux"
+  },
+  "docker_host": {
+    "Architecture": "aarch64",
+    "NCPU": 14,
+    "MemTotal": 8217473024,
+    "ServerVersion": "28.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "generator_host": {
+    "Architecture": "aarch64",
+    "NCPU": 14,
+    "MemTotal": 8217473024,
+    "ServerVersion": "28.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "emulated_backend": true,
+  "k6_image": "grafana/k6:2.4.0",
+  "k6_image_id": "sha256:acb725f7c93ebf7f7cf3491c7955993c0799bc02ae4b93444d1305ce7267b609",
+  "k6_repo_digests": [
+    "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276"
+  ],
+  "k6_limits": {
+    "memory_bytes": 3221225472,
+    "cpus": 4
+  },
+  "java": "Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -Djakarta.persistence.schema-generation.database.action=validate\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "limits": {
+    "db": {
+      "memory_bytes": 134217728,
+      "nano_cpus": 250000000,
+      "image": "sha256:651ddcd1c769a6d94cf4aaca9756f2abb6acd65e712f4a386a2ff4e730586d5b"
+    },
+    "backend": {
+      "memory_bytes": 402653184,
+      "nano_cpus": 500000000,
+      "image": "sha256:e0d7155ab79692f46a4659619bebe63e6cbf09be6af577f13903c883916b99c0"
+    },
+    "address": {
+      "memory_bytes": 33554432,
+      "nano_cpus": 100000000,
+      "image": "sha256:5a91d90f47ddf9d10646f1eeb62461b69c322d9b955723495c457dec1fe8bc62"
+    }
+  },
+  "configuration": {
+    "think_seconds": 1,
+    "request_timeout_seconds": 30,
+    "max_vus": 1000,
+    "address_dependency": "deterministic isolated nginx fixture",
+    "platform": "linux/amd64"
+  }
+}

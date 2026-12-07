@@ -41,6 +41,7 @@ services:
       SECRET_KEY: "${MTOGO_SECRET_KEY:?Set MTOGO_SECRET_KEY in .env}"
       MTOGO_FEATURE_CUSTOMER_FEEDBACK: "${MTOGO_FEATURE_CUSTOMER_FEEDBACK:-false}"
       MTOGO_ADDRESS_TOKEN: "${MTOGO_ADDRESS_TOKEN:-adressevaelger123}"
+      MTOGO_ADDRESS_BASE_URL: "${MTOGO_ADDRESS_BASE_URL:-https://adressevaelger.dk/}"
       # Flyway applies migrations before Hibernate validates the resulting schema.
       JAVA_TOOL_OPTIONS: -Djakarta.persistence.schema-generation.database.action=validate
     ports:
