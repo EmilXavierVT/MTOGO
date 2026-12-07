@@ -1,0 +1,49 @@
+{
+  "environment": "local",
+  "run_id": "e94ee5027f54",
+  "source": {
+    "commit": "048187b00a32e7a36c3847c0e941574bca589302",
+    "tree_sha256": "f800a47686d925ffd775badf8d92ba0ef2885038ee8e957cd875c45c81dbad46",
+    "application_sha256": "72fef65fceb64d0f53dee484fdc3ec44bb73a485f0478b02106bb2cf9893f9e0",
+    "workload_sha256": "91487eb3d8c4e7c373c1487dfdcb3b688be4a411450e578a1779195538012c93",
+    "dirty": true
+  },
+  "application_image": {
+    "id": "sha256:5185a52a4541ca3251f8a54836d9cb449325ec480150cbb8f405fd6cf99f2188",
+    "architecture": "arm64",
+    "os": "linux",
+    "repo_digests": []
+  },
+  "docker_host": {
+    "Architecture": "aarch64",
+    "NCPU": 14,
+    "MemTotal": 8217473024,
+    "ServerVersion": "28.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "emulated_backend": false,
+  "java": "Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50 -Djakarta.persistence.schema-generation.database.action=validate\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "limits": {
+    "db": {
+      "memory_bytes": 134217728,
+      "nano_cpus": 250000000,
+      "image": "sha256:47b5f34bd8b21f6dc6afa82290109bf47a83cbbad692d1a819828140acee02da"
+    },
+    "backend": {
+      "memory_bytes": 402653184,
+      "nano_cpus": 500000000,
+      "image": "sha256:5185a52a4541ca3251f8a54836d9cb449325ec480150cbb8f405fd6cf99f2188"
+    },
+    "address": {
+      "memory_bytes": 33554432,
+      "nano_cpus": 100000000,
+      "image": "sha256:5a91d90f47ddf9d10646f1eeb62461b69c322d9b955723495c457dec1fe8bc62"
+    }
+  },
+  "diagnostic_configuration": {
+    "kind": "simultaneous login or cached-session GET burst",
+    "think_seconds": 0,
+    "request_timeout_seconds": 30,
+    "case_controls": "recorded separately in each summary"
+  }
+}

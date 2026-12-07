@@ -1,0 +1,347 @@
+[
+  {
+    "variant": "baseline",
+    "label": "baseline100",
+    "mode": "login",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T21:55:56.880704+00:00",
+    "ended_at": "2026-12-07T21:56:24.472300+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 100,
+    "requests": 100,
+    "same_user": true,
+    "valid_token_during": 401,
+    "failures": 67,
+    "statuses": {
+      "500": 67,
+      "200": 33
+    },
+    "baseline_login_ms": 1527.6207500137389,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 2.9654998797923326,
+    "duration_seconds": 27.591361582977697,
+    "median_ms": 22713.84343749378,
+    "max_ms": 27572.96304218471,
+    "all_latency": {
+      "p50_ms": 22713.84343749378,
+      "p95_ms": 26968.748587579466,
+      "p99_ms": 27564.173409275245
+    },
+    "success_latency": {
+      "p50_ms": 19069.79287508875,
+      "p95_ms": 27509.77452523075,
+      "p99_ms": 27570.121948719025
+    },
+    "successful_samples": 33,
+    "successful_tail_low_sample": true
+  },
+  {
+    "variant": "baseline",
+    "label": "baseline40",
+    "mode": "login",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T21:51:46.909808+00:00",
+    "ended_at": "2026-12-07T21:52:12.426251+00:00",
+    "snapshot_after_seconds": 5.0,
+    "concurrency": 40,
+    "requests": 40,
+    "same_user": true,
+    "valid_token_during": 200,
+    "failures": 8,
+    "statuses": {
+      "500": 8,
+      "200": 32
+    },
+    "baseline_login_ms": 1817.699583945796,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 2.923207823187113,
+    "duration_seconds": 25.516029291786253,
+    "median_ms": 19235.730896121822,
+    "max_ms": 25500.661083031446,
+    "all_latency": {
+      "p50_ms": 19235.730896121822,
+      "p95_ms": 25207.909814605955,
+      "p99_ms": 25499.516075809952
+    },
+    "success_latency": {
+      "p50_ms": 17440.40610396769,
+      "p95_ms": 25329.937331436668,
+      "p99_ms": 25499.750949086156
+    },
+    "successful_samples": 32,
+    "successful_tail_low_sample": true
+  },
+  {
+    "variant": "baseline",
+    "label": "baseline40-plain",
+    "mode": "login",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T21:55:18.413635+00:00",
+    "ended_at": "2026-12-07T21:55:44.004115+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 40,
+    "requests": 40,
+    "same_user": true,
+    "valid_token_during": null,
+    "failures": 9,
+    "statuses": {
+      "200": 31,
+      "500": 9
+    },
+    "baseline_login_ms": 1719.9092919472605,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 6.615291815251112,
+    "duration_seconds": 25.590105374809355,
+    "median_ms": 19579.47210385464,
+    "max_ms": 25576.23775000684,
+    "all_latency": {
+      "p50_ms": 19579.47210385464,
+      "p95_ms": 25388.330724963453,
+      "p99_ms": 25540.393776223063
+    },
+    "success_latency": {
+      "p50_ms": 17380.65483304672,
+      "p95_ms": 25433.80412494298,
+      "p99_ms": 25548.665462480858
+    },
+    "successful_samples": 31,
+    "successful_tail_low_sample": true
+  },
+  {
+    "variant": "baseline",
+    "label": "cpu2-control",
+    "mode": "login",
+    "cpu_limit": 2.0,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T21:53:32.971496+00:00",
+    "ended_at": "2026-12-07T21:53:40.150676+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 40,
+    "requests": 40,
+    "same_user": true,
+    "valid_token_during": null,
+    "failures": 0,
+    "statuses": {
+      "200": 40
+    },
+    "baseline_login_ms": 1807.3563328944147,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 3.026791149750352,
+    "duration_seconds": 7.1789716659113765,
+    "median_ms": 4414.896728936583,
+    "max_ms": 7123.089208966121,
+    "all_latency": {
+      "p50_ms": 4414.896728936583,
+      "p95_ms": 7085.185402119532,
+      "p99_ms": 7118.754098494537
+    },
+    "success_latency": {
+      "p50_ms": 4414.896728936583,
+      "p95_ms": 7085.185402119532,
+      "p99_ms": 7118.754098494537
+    },
+    "successful_samples": 40,
+    "successful_tail_low_sample": true
+  },
+  {
+    "variant": "baseline",
+    "label": "warm-read100",
+    "mode": "read",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T21:54:18.566987+00:00",
+    "ended_at": "2026-12-07T21:54:19.661922+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 100,
+    "requests": 100,
+    "same_user": false,
+    "valid_token_during": null,
+    "failures": 0,
+    "statuses": {
+      "200": 100
+    },
+    "baseline_login_ms": 1618.0710420012474,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 2.4499171413481236,
+    "duration_seconds": 1.0947284998837858,
+    "median_ms": 596.1392709286883,
+    "max_ms": 1079.547207802534,
+    "all_latency": {
+      "p50_ms": 596.1392709286883,
+      "p95_ms": 1061.8601459660567,
+      "p99_ms": 1076.5730004175566
+    },
+    "success_latency": {
+      "p50_ms": 596.1392709286883,
+      "p95_ms": 1061.8601459660567,
+      "p99_ms": 1076.5730004175566
+    },
+    "successful_samples": 100,
+    "successful_tail_low_sample": false
+  },
+  {
+    "variant": "release",
+    "label": "release100",
+    "mode": "login",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T22:01:42.987345+00:00",
+    "ended_at": "2026-12-07T22:02:22.764368+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 100,
+    "requests": 100,
+    "same_user": true,
+    "valid_token_during": 200,
+    "failures": 94,
+    "statuses": {
+      "200": 6,
+      "0": 94
+    },
+    "baseline_login_ms": 1518.4745830483735,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 9748.275166843086,
+    "duration_seconds": 39.77659900020808,
+    "median_ms": 30010.1594789885,
+    "max_ms": 30015.683457953855,
+    "all_latency": {
+      "p50_ms": 30010.1594789885,
+      "p95_ms": 30014.426159788854,
+      "p99_ms": 30014.86872946378
+    },
+    "success_latency": {
+      "p50_ms": 21470.97154147923,
+      "p95_ms": 28071.263333200477,
+      "p99_ms": 28150.628466601484
+    },
+    "successful_samples": 6,
+    "successful_tail_low_sample": true
+  },
+  {
+    "variant": "release",
+    "label": "release40-plain",
+    "mode": "login",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T22:00:36.743732+00:00",
+    "ended_at": "2026-12-07T22:01:07.744862+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 40,
+    "requests": 40,
+    "same_user": true,
+    "valid_token_during": null,
+    "failures": 17,
+    "statuses": {
+      "200": 23,
+      "0": 17
+    },
+    "baseline_login_ms": 1719.3886251188815,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 985.885625006631,
+    "duration_seconds": 31.001171458046883,
+    "median_ms": 28993.572187493555,
+    "max_ms": 30005.803290987387,
+    "all_latency": {
+      "p50_ms": 28993.572187493555,
+      "p95_ms": 30005.597334972117,
+      "p99_ms": 30005.7257624832
+    },
+    "success_latency": {
+      "p50_ms": 27189.405417069793,
+      "p95_ms": 29255.892587499693,
+      "p99_ms": 29524.187392210588
+    },
+    "successful_samples": 23,
+    "successful_tail_low_sample": true
+  },
+  {
+    "variant": "bounded",
+    "label": "bounded-recovery20",
+    "mode": "login",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T22:06:53.136255+00:00",
+    "ended_at": "2026-12-07T22:07:03.060740+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 1,
+    "requests": 20,
+    "same_user": true,
+    "valid_token_during": null,
+    "during_probe_ms": null,
+    "failures": 0,
+    "statuses": {
+      "200": 20
+    },
+    "application_codes": {},
+    "baseline_login_ms": 393.5256660915911,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 2.6087500154972076,
+    "duration_seconds": 9.92412258288823,
+    "median_ms": 496.95247842464596,
+    "max_ms": 511.1274169757962,
+    "all_latency": {
+      "p50_ms": 496.95247842464596,
+      "p95_ms": 507.86535358056426,
+      "p99_ms": 510.47500429674983
+    },
+    "success_latency": {
+      "p50_ms": 496.95247842464596,
+      "p95_ms": 507.86535358056426,
+      "p99_ms": 510.47500429674983
+    },
+    "successful_samples": 20,
+    "successful_tail_low_sample": true
+  },
+  {
+    "variant": "bounded",
+    "label": "bounded100",
+    "mode": "login",
+    "cpu_limit": 0.5,
+    "request_timeout_seconds": 30,
+    "started_at": "2026-12-07T22:06:40.134667+00:00",
+    "ended_at": "2026-12-07T22:06:41.758246+00:00",
+    "snapshot_after_seconds": 0.2,
+    "concurrency": 100,
+    "requests": 100,
+    "same_user": true,
+    "valid_token_during": 200,
+    "during_probe_ms": 79.58191586658359,
+    "failures": 98,
+    "statuses": {
+      "503": 98,
+      "200": 2
+    },
+    "application_codes": {
+      "AUTHENTICATION_BUSY": 98
+    },
+    "baseline_login_ms": 1635.4603751096874,
+    "valid_token_before": 200,
+    "valid_token_after": 200,
+    "after_probe_ms": 4.359166836366057,
+    "duration_seconds": 1.62339675007388,
+    "median_ms": 193.996770423837,
+    "max_ms": 1606.8199169822037,
+    "all_latency": {
+      "p50_ms": 193.996770423837,
+      "p95_ms": 1067.0449312659912,
+      "p99_ms": 1076.0596320242648
+    },
+    "success_latency": {
+      "p50_ms": 1212.526416988112,
+      "p95_ms": 1567.3905669827946,
+      "p99_ms": 1598.934046982322
+    },
+    "successful_samples": 2,
+    "successful_tail_low_sample": true
+  }
+]

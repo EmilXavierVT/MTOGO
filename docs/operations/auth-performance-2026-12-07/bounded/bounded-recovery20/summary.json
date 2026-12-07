@@ -1,0 +1,26 @@
+{
+  "label": "bounded-recovery20",
+  "mode": "login",
+  "cpu_limit": 0.5,
+  "request_timeout_seconds": 30,
+  "started_at": "2026-12-07T22:06:53.136255+00:00",
+  "ended_at": "2026-12-07T22:07:03.060740+00:00",
+  "snapshot_after_seconds": 0.2,
+  "concurrency": 1,
+  "requests": 20,
+  "same_user": true,
+  "valid_token_during": null,
+  "during_probe_ms": null,
+  "failures": 0,
+  "statuses": {
+    "200": 20
+  },
+  "application_codes": {},
+  "baseline_login_ms": 393.5256660915911,
+  "valid_token_before": 200,
+  "valid_token_after": 200,
+  "after_probe_ms": 2.6087500154972076,
+  "duration_seconds": 9.92412258288823,
+  "median_ms": 496.95247842464596,
+  "max_ms": 511.1274169757962
+}

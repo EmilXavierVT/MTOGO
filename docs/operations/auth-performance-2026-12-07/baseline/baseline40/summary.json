@@ -1,0 +1,25 @@
+{
+  "label": "baseline40",
+  "mode": "login",
+  "cpu_limit": 0.5,
+  "request_timeout_seconds": 30,
+  "started_at": "2026-12-07T21:51:46.909808+00:00",
+  "ended_at": "2026-12-07T21:52:12.426251+00:00",
+  "snapshot_after_seconds": 5.0,
+  "concurrency": 40,
+  "requests": 40,
+  "same_user": true,
+  "valid_token_during": 200,
+  "failures": 8,
+  "statuses": {
+    "500": 8,
+    "200": 32
+  },
+  "baseline_login_ms": 1817.699583945796,
+  "valid_token_before": 200,
+  "valid_token_after": 200,
+  "after_probe_ms": 2.923207823187113,
+  "duration_seconds": 25.516029291786253,
+  "median_ms": 19235.730896121822,
+  "max_ms": 25500.661083031446
+}

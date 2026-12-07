@@ -1,0 +1,7 @@
+{
+  "wrong_password": 401,
+  "valid_login_after_wrong_password": 200,
+  "valid_token_read": 200,
+  "malformed_token": 401,
+  "permit_released_after_error": true
+}

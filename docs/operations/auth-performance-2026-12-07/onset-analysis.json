@@ -1,0 +1,73 @@
+{
+  "local-native": {
+    "first_failed_request": {
+      "completed_utc": "2026-12-07T19:54:40.400Z",
+      "wall_ms": "20440",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "phase": "ramp_100",
+      "status": "500",
+      "ok": "false",
+      "http_ok": "false",
+      "error_kind": "http"
+    },
+    "approximate_request_start_utc": "2026-12-07T19:54:19.960000+00:00",
+    "vus_sample_before_request_start": {
+      "at": 1796673259.864002,
+      "vus": 33
+    },
+    "vus_sample_before_failed_response": {
+      "at": 1796673279.862907,
+      "vus": 63
+    },
+    "hold_100": {
+      "requests": 1538,
+      "failed": 1374,
+      "login_requests": 432,
+      "login_statuses": {
+        "200": 153,
+        "500": 278,
+        "0": 1
+      },
+      "history_401_count": 1059,
+      "history_401_below_1000ms": 1054
+    },
+    "private_concurrency_sample_sha256": "60bdf108298b26319f31598418a521f202812c9afa70cfccd4de11c6f839fa62",
+    "normalized_requests_sha256": "ee61db10a4e0950d267a86f4f0de861fb58a33c5a123f29704c64b094c7bc288"
+  },
+  "remote-native": {
+    "first_failed_request": {
+      "completed_utc": "2026-12-07T20:42:49.119Z",
+      "wall_ms": "20341",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "phase": "ramp_100",
+      "status": "500",
+      "ok": "false",
+      "http_ok": "false",
+      "error_kind": "http"
+    },
+    "approximate_request_start_utc": "2026-12-07T20:42:28.778000+00:00",
+    "vus_sample_before_request_start": {
+      "at": 1796676148.024856,
+      "vus": 33
+    },
+    "vus_sample_before_failed_response": {
+      "at": 1796676169.024679,
+      "vus": 65
+    },
+    "hold_100": {
+      "requests": 1150,
+      "failed": 971,
+      "login_requests": 399,
+      "login_statuses": {
+        "200": 174,
+        "500": 225
+      },
+      "history_401_count": 687,
+      "history_401_below_1000ms": 683
+    },
+    "private_concurrency_sample_sha256": "c444978fef37dc6f821c64289bcb0c2106921f6b4888d4dbc4aa059c495ca035",
+    "normalized_requests_sha256": "ee21fa6d6a858cc163773470ecad5f1fae12f2ca0801ac8d7f2348502d3e223f"
+  }
+}

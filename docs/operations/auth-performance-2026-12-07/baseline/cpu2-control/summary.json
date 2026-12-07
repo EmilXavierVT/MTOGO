@@ -1,0 +1,24 @@
+{
+  "label": "cpu2-control",
+  "mode": "login",
+  "cpu_limit": 2.0,
+  "request_timeout_seconds": 30,
+  "started_at": "2026-12-07T21:53:32.971496+00:00",
+  "ended_at": "2026-12-07T21:53:40.150676+00:00",
+  "snapshot_after_seconds": 0.2,
+  "concurrency": 40,
+  "requests": 40,
+  "same_user": true,
+  "valid_token_during": null,
+  "failures": 0,
+  "statuses": {
+    "200": 40
+  },
+  "baseline_login_ms": 1807.3563328944147,
+  "valid_token_before": 200,
+  "valid_token_after": 200,
+  "after_probe_ms": 3.026791149750352,
+  "duration_seconds": 7.1789716659113765,
+  "median_ms": 4414.896728936583,
+  "max_ms": 7123.089208966121
+}

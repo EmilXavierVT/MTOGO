@@ -1,0 +1,72 @@
+diff --git a/src/main/java/app/security/SecurityController.java b/src/main/java/app/security/SecurityController.java
+index c128c67..313bd6f 100644
+--- a/src/main/java/app/security/SecurityController.java
++++ b/src/main/java/app/security/SecurityController.java
+@@ -11,6 +11,7 @@ import jakarta.persistence.EntityManagerFactory;
+ import java.nio.charset.StandardCharsets;
+ import java.util.Map;
+ import java.util.UUID;
++import java.util.concurrent.Semaphore;
+ 
+ public class SecurityController implements ISecurityController {
+     public record LoginRequest(String email, String password) {}
+@@ -20,6 +21,7 @@ public class SecurityController implements ISecurityController {
+     private final SecurityDao dao;
+     private final TokenSecurity tokens = new TokenSecurity();
+     private final String secret;
++    private final Semaphore loginPermits = new Semaphore(1);
+ 
+     public SecurityController(EntityManagerFactory emf, String secret) {
+         if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32)
+@@ -29,6 +31,18 @@ public class SecurityController implements ISecurityController {
+     }
+ 
+     public void login(Context ctx) {
++        if (!loginPermits.tryAcquire()) {
++            ctx.header("Retry-After", "1");
++            throw new ApiException(503, "AUTHENTICATION_BUSY", "Authentication is temporarily busy");
++        }
++        try {
++            performLogin(ctx);
++        } finally {
++            loginPermits.release();
++        }
++    }
++
++    private void performLogin(Context ctx) {
+         LoginRequest request = ctx.bodyAsClass(LoginRequest.class);
+         User user;
+         try { user = dao.getVerifiedUser(request.email(), request.password()); }
+diff --git a/src/main/java/app/security/SecurityDao.java b/src/main/java/app/security/SecurityDao.java
+index 5cb7e4b..3fcaa85 100644
+--- a/src/main/java/app/security/SecurityDao.java
++++ b/src/main/java/app/security/SecurityDao.java
+@@ -7,19 +7,23 @@ import jakarta.persistence.EntityManager;
+ import jakarta.persistence.EntityTransaction;
+ import java.util.Locale;
+ import java.util.UUID;
++import java.util.stream.Stream;
+ 
+ public class SecurityDao {
+     private final EntityManagerFactory emf;
+     public SecurityDao(EntityManagerFactory emf) { this.emf = emf; }
+ 
+     public User getVerifiedUser(String email, String password) {
++        User user;
+         try (EntityManager em = emf.createEntityManager()) {
+-            User user = em.createQuery("select u from User u where u.email = :email", User.class)
+-                    .setParameter("email", normalizeEmail(email)).getResultStream().findFirst().orElse(null);
+-            if (user == null || !user.verifyPassword(password))
+-                throw new ValidationException("Invalid email or password");
+-            return user;
++            try (Stream<User> users = em.createQuery("select u from User u where u.email = :email", User.class)
++                    .setParameter("email", normalizeEmail(email)).getResultStream()) {
++                user = users.findFirst().orElse(null);
++            }
+         }
++        if (user == null || !user.verifyPassword(password))
++            throw new ValidationException("Invalid email or password");
++        return user;
+     }
+ 
+     public User findById(UUID id) {

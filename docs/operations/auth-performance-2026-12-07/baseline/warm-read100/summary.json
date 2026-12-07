@@ -1,0 +1,24 @@
+{
+  "label": "warm-read100",
+  "mode": "read",
+  "cpu_limit": 0.5,
+  "request_timeout_seconds": 30,
+  "started_at": "2026-12-07T21:54:18.566987+00:00",
+  "ended_at": "2026-12-07T21:54:19.661922+00:00",
+  "snapshot_after_seconds": 0.2,
+  "concurrency": 100,
+  "requests": 100,
+  "same_user": false,
+  "valid_token_during": null,
+  "failures": 0,
+  "statuses": {
+    "200": 100
+  },
+  "baseline_login_ms": 1618.0710420012474,
+  "valid_token_before": 200,
+  "valid_token_after": 200,
+  "after_probe_ms": 2.4499171413481236,
+  "duration_seconds": 1.0947284998837858,
+  "median_ms": 596.1392709286883,
+  "max_ms": 1079.547207802534
+}

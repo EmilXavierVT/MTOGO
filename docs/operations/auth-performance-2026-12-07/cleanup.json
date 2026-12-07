@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-07T22:08:33.670Z",
+  "application_source_restored": true,
+  "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+  "runs": [
+    {
+      "run_id": "5145a4c96767",
+      "cleaned_utc": "2026-12-07T21:56:56.793Z",
+      "residuals": {
+        "containers": 0,
+        "networks": 0,
+        "volumes": 0
+      },
+      "synthetic_dataset_marker_checked_by_runner": true
+    },
+    {
+      "run_id": "e94ee5027f54",
+      "cleaned_utc": "2026-12-07T22:03:31.740Z",
+      "residuals": {
+        "containers": 0,
+        "networks": 0,
+        "volumes": 0
+      },
+      "synthetic_dataset_marker_checked_by_runner": true
+    },
+    {
+      "run_id": "80c76077be95",
+      "cleaned_utc": "2026-12-07T22:08:14.909Z",
+      "residuals": {
+        "containers": 0,
+        "networks": 0,
+        "volumes": 0
+      },
+      "synthetic_dataset_marker_checked_by_runner": true
+    }
+  ]
+}

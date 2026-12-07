@@ -1,0 +1,6 @@
+{
+  "base_commit": "048187b00a32e7a36c3847c0e941574bca589302",
+  "patch_sha256": "5340a032574011f950d58114127357cbf00199c50804338989a261f78c0b8888",
+  "scope": "local diagnostic prototype only",
+  "change": "Release the query stream and EntityManager before BCrypt verification; password cost unchanged"
+}

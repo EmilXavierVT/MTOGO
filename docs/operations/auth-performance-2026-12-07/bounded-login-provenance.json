@@ -1,0 +1,6 @@
+{
+  "base_commit": "048187b00a32e7a36c3847c0e941574bca589302",
+  "patch_sha256": "dd5e22fa26985d38f6ab7c7917b2ecf0a60b1782128931b0cbd287abd3137fd6",
+  "scope": "local diagnostic prototype only",
+  "change": "Connection release plus one admitted login; immediate HTTP 503 with Retry-After for excess logins; BCrypt cost unchanged"
+}

@@ -233,6 +233,8 @@ blev fortsat afvist før trafik: utilstrækkelig ledig RAM og ustabil SSH-adgang
 
 [Det korrigerede målepar fra 7. december](operations/loadtest-2026-12-07.md) gennemførte hele den strikte profil til 1000 VU’er i begge native miljøer med samme applikation/workload og PostgreSQL 17.12. Rapporten indeholder fejl, ufuldstændige journeys, præcise Grafana-vinduer, ressourceforbrug og verifikation af genstart/oprydning. Tidligere afviste og afbrudte forsøg er adskilt fra det endelige målepar.
 
+[Opfølgende performanceundersøgelse (#122)](operations/auth-performance-2026-12-07.md) isolerer login/connection-pool-fejlen, måler CPU- og admission-control-prototyper og viser en separat fejl i testens session-recovery. De oprindelige målinger bevares med deres faktiske workload.
+
 Kilder: [k6 ramping VUs](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-vus/),
 [k6 HTTP-målinger](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/),
 [lukkede workloads](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/),

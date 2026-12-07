@@ -1,0 +1,25 @@
+{
+  "label": "release40-plain",
+  "mode": "login",
+  "cpu_limit": 0.5,
+  "request_timeout_seconds": 30,
+  "started_at": "2026-12-07T22:00:36.743732+00:00",
+  "ended_at": "2026-12-07T22:01:07.744862+00:00",
+  "snapshot_after_seconds": 0.2,
+  "concurrency": 40,
+  "requests": 40,
+  "same_user": true,
+  "valid_token_during": null,
+  "failures": 17,
+  "statuses": {
+    "200": 23,
+    "0": 17
+  },
+  "baseline_login_ms": 1719.3886251188815,
+  "valid_token_before": 200,
+  "valid_token_after": 200,
+  "after_probe_ms": 985.885625006631,
+  "duration_seconds": 31.001171458046883,
+  "median_ms": 28993.572187493555,
+  "max_ms": 30005.803290987387
+}

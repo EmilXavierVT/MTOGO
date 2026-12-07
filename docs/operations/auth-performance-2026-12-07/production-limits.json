@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-07T22:08:58.553Z",
+  "host": {
+    "NCPU": 2,
+    "MemTotal": 2058948608,
+    "Architecture": "x86_64"
+  },
+  "containers": {
+    "mtogo-backend": {
+      "NanoCpus": 0,
+      "CpuQuota": 0,
+      "CpuPeriod": 0,
+      "Memory": 0,
+      "MemorySwap": 0,
+      "running": true
+    },
+    "db": {
+      "NanoCpus": 0,
+      "CpuQuota": 0,
+      "CpuPeriod": 0,
+      "Memory": 0,
+      "MemorySwap": 0,
+      "running": true
+    }
+  },
+  "changes_made": false,
+  "load_traffic_generated": false
+}

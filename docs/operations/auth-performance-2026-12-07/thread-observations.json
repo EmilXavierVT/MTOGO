@@ -1,0 +1,20 @@
+{
+  "snapshot_case": "baseline40",
+  "snapshot_after_seconds": 5,
+  "bcrypt_threads": 10,
+  "connection_wait_threads": 30,
+  "postgres_activity": [
+    {
+      "state": "idle",
+      "wait_event_type": "Client",
+      "wait_event": "ClientRead",
+      "connections": 10
+    }
+  ],
+  "raw_thread_dump_sha256": "cc1bb49e96b8fbb298e3b7ce867df6e566494aba5c040c95bde7958808068aec",
+  "raw_log_retained_privately": true,
+  "matched_methods": [
+    "org.mindrot.jbcrypt.BCrypt.checkpw",
+    "com.zaxxer.hikari.pool.HikariPool.getConnection"
+  ]
+}

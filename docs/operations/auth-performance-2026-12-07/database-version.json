@@ -1,0 +1,4 @@
+{
+  "postgres_version": "17.12-1.pgdg13+1",
+  "source": "immutable official image PG_VERSION and matching inspected image IDs"
+}

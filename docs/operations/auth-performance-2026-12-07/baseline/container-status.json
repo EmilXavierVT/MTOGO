@@ -1,0 +1,20 @@
+{
+  "db": {
+    "image": "sha256:47b5f34bd8b21f6dc6afa82290109bf47a83cbbad692d1a819828140acee02da",
+    "oom_killed": false,
+    "memory": 134217728,
+    "nano_cpus": 250000000
+  },
+  "backend": {
+    "image": "sha256:bc0d845a044ea48de41b5aa61f063c5ecf73d90d74e276358a0d5d5ae1eecfe7",
+    "oom_killed": false,
+    "memory": 402653184,
+    "nano_cpus": 500000000
+  },
+  "address": {
+    "image": "sha256:5a91d90f47ddf9d10646f1eeb62461b69c322d9b955723495c457dec1fe8bc62",
+    "oom_killed": false,
+    "memory": 33554432,
+    "nano_cpus": 100000000
+  }
+}

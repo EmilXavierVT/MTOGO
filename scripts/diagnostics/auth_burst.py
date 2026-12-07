@@ -87,7 +87,9 @@ def run(args):
         else:
             status, body, elapsed = request("GET", "/api/auth/me", token=token, timeout=args.timeout)
             valid = status == 200 and body.get("id") == account["customer"]["id"]
-        return {"index": index, "status": status, "valid": valid, "ms": elapsed}
+        code = body.get("code") if isinstance(body, dict) else None
+        return {"index": index, "status": status, "valid": valid, "ms": elapsed,
+                "application_code": code if isinstance(code, str) and re.fullmatch(r"[A-Z_]{1,64}", code) else None}
 
     cpu_changed = False
     started_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -110,7 +112,8 @@ def run(args):
                     FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid()
                     GROUP BY state,wait_event_type,wait_event) s;""")
                 (output / "database-activity.json").write_text(raw + "\n")
-            during_status = request("GET", "/api/auth/me", token=token, timeout=args.timeout)[0] if args.probe_during else None
+            during_status, _, during_ms = request("GET", "/api/auth/me", token=token, timeout=args.timeout) \
+                if args.probe_during else (None, None, None)
             rows = [future.result() for future in concurrent.futures.as_completed(pending)]
         after_status, _, after_ms = request("GET", "/api/auth/me", token=token, timeout=args.timeout)
     finally:
@@ -124,8 +127,10 @@ def run(args):
         "concurrency": args.concurrency, "requests": len(rows),
         "same_user": args.same_user,
         "valid_token_during": during_status,
+        "during_probe_ms": during_ms,
         "failures": sum(not row["valid"] for row in rows),
         "statuses": dict(collections.Counter(str(row["status"]) for row in rows)),
+        "application_codes": dict(collections.Counter(row["application_code"] for row in rows if row["application_code"])),
         "baseline_login_ms": baseline_ms, "valid_token_before": before_status,
         "valid_token_after": after_status, "after_probe_ms": after_ms, "duration_seconds": elapsed,
         "median_ms": statistics.median(row["ms"] for row in rows),

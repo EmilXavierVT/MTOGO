@@ -1,0 +1,33 @@
+diff --git a/src/main/java/app/security/SecurityDao.java b/src/main/java/app/security/SecurityDao.java
+index 5cb7e4b..3fcaa85 100644
+--- a/src/main/java/app/security/SecurityDao.java
++++ b/src/main/java/app/security/SecurityDao.java
+@@ -7,19 +7,23 @@ import jakarta.persistence.EntityManager;
+ import jakarta.persistence.EntityTransaction;
+ import java.util.Locale;
+ import java.util.UUID;
++import java.util.stream.Stream;
+ 
+ public class SecurityDao {
+     private final EntityManagerFactory emf;
+     public SecurityDao(EntityManagerFactory emf) { this.emf = emf; }
+ 
+     public User getVerifiedUser(String email, String password) {
++        User user;
+         try (EntityManager em = emf.createEntityManager()) {
+-            User user = em.createQuery("select u from User u where u.email = :email", User.class)
+-                    .setParameter("email", normalizeEmail(email)).getResultStream().findFirst().orElse(null);
+-            if (user == null || !user.verifyPassword(password))
+-                throw new ValidationException("Invalid email or password");
+-            return user;
++            try (Stream<User> users = em.createQuery("select u from User u where u.email = :email", User.class)
++                    .setParameter("email", normalizeEmail(email)).getResultStream()) {
++                user = users.findFirst().orElse(null);
++            }
+         }
++        if (user == null || !user.verifyPassword(password))
++            throw new ValidationException("Invalid email or password");
++        return user;
+     }
+ 
+     public User findById(UUID id) {

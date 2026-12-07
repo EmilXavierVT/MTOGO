@@ -1,0 +1,19 @@
+{
+  "release_prototype_quick": "passed",
+  "python_tests": 76,
+  "junit": {
+    "tests": 148,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 21
+  },
+  "bounded_prototype_docker_build": "passed Maven package and embedded Java checks",
+  "diagnostic_burst_cases": 9,
+  "diagnostic_burst_requests": 580,
+  "burst_failures_are_measured_outcomes": true,
+  "quarantine_probe_expected_exit_code": 1,
+  "quarantine_probe_defect_reproduced": true,
+  "application_source_restored": true,
+  "application_sha256": "f668cc14f2381228b30a92391a7913cfe8b7999e65a1ccdbc321131b6c2e5c91",
+  "final_quick_on_restored_application": "passed"
+}

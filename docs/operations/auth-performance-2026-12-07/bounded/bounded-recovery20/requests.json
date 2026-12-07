@@ -1,0 +1,142 @@
+[
+  {
+    "index": 0,
+    "status": 200,
+    "valid": true,
+    "ms": 490.1696250308305,
+    "application_code": null
+  },
+  {
+    "index": 1,
+    "status": 200,
+    "valid": true,
+    "ms": 507.6936660334468,
+    "application_code": null
+  },
+  {
+    "index": 2,
+    "status": 200,
+    "valid": true,
+    "ms": 506.3260409515351,
+    "application_code": null
+  },
+  {
+    "index": 3,
+    "status": 200,
+    "valid": true,
+    "ms": 494.7238329332322,
+    "application_code": null
+  },
+  {
+    "index": 4,
+    "status": 200,
+    "valid": true,
+    "ms": 499.72691712900996,
+    "application_code": null
+  },
+  {
+    "index": 5,
+    "status": 200,
+    "valid": true,
+    "ms": 500.64487499184906,
+    "application_code": null
+  },
+  {
+    "index": 6,
+    "status": 200,
+    "valid": true,
+    "ms": 488.317167153582,
+    "application_code": null
+  },
+  {
+    "index": 7,
+    "status": 200,
+    "valid": true,
+    "ms": 452.63991598039865,
+    "application_code": null
+  },
+  {
+    "index": 8,
+    "status": 200,
+    "valid": true,
+    "ms": 495.44083303771913,
+    "application_code": null
+  },
+  {
+    "index": 9,
+    "status": 200,
+    "valid": true,
+    "ms": 491.18658318184316,
+    "application_code": null
+  },
+  {
+    "index": 10,
+    "status": 200,
+    "valid": true,
+    "ms": 496.85504101216793,
+    "application_code": null
+  },
+  {
+    "index": 11,
+    "status": 200,
+    "valid": true,
+    "ms": 511.1274169757962,
+    "application_code": null
+  },
+  {
+    "index": 12,
+    "status": 200,
+    "valid": true,
+    "ms": 494.94354194030166,
+    "application_code": null
+  },
+  {
+    "index": 13,
+    "status": 200,
+    "valid": true,
+    "ms": 497.049915837124,
+    "application_code": null
+  },
+  {
+    "index": 14,
+    "status": 200,
+    "valid": true,
+    "ms": 499.88808296620846,
+    "application_code": null
+  },
+  {
+    "index": 15,
+    "status": 200,
+    "valid": true,
+    "ms": 496.4742090087384,
+    "application_code": null
+  },
+  {
+    "index": 16,
+    "status": 200,
+    "valid": true,
+    "ms": 496.50070792995393,
+    "application_code": null
+  },
+  {
+    "index": 17,
+    "status": 200,
+    "valid": true,
+    "ms": 498.145709047094,
+    "application_code": null
+  },
+  {
+    "index": 18,
+    "status": 200,
+    "valid": true,
+    "ms": 499.58729185163975,
+    "application_code": null
+  },
+  {
+    "index": 19,
+    "status": 200,
+    "valid": true,
+    "ms": 498.011790914461,
+    "application_code": null
+  }
+]

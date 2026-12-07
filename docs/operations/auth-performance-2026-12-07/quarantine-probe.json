@@ -1,0 +1,78 @@
+{
+  "defect_reproduced": true,
+  "login_requests": 3,
+  "unauthenticated_observations": 3,
+  "checkout_attempts": 1,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization_present": false,
+      "status": 200,
+      "at_ms": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization_present": false,
+      "status": 200,
+      "at_ms": 1000
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization_present": false,
+      "status": 200,
+      "at_ms": 2000
+    },
+    {
+      "method": "GET",
+      "path": "/api/restaurants",
+      "authorization_present": true,
+      "status": 200,
+      "at_ms": 3000
+    },
+    {
+      "method": "GET",
+      "path": "/api/restaurants/restaurant/menus",
+      "authorization_present": true,
+      "status": 200,
+      "at_ms": 4000
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/addresses",
+      "authorization_present": true,
+      "status": 200,
+      "at_ms": 5000
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/orders",
+      "authorization_present": true,
+      "status": 401,
+      "at_ms": 6000
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/orders",
+      "authorization_present": false,
+      "status": 401,
+      "at_ms": 7000
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/orders",
+      "authorization_present": false,
+      "status": 401,
+      "at_ms": 8000
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/orders",
+      "authorization_present": false,
+      "status": 401,
+      "at_ms": 9000
+    }
+  ]
+}

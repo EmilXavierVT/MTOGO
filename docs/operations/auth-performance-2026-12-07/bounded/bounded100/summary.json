@@ -1,0 +1,29 @@
+{
+  "label": "bounded100",
+  "mode": "login",
+  "cpu_limit": 0.5,
+  "request_timeout_seconds": 30,
+  "started_at": "2026-12-07T22:06:40.134667+00:00",
+  "ended_at": "2026-12-07T22:06:41.758246+00:00",
+  "snapshot_after_seconds": 0.2,
+  "concurrency": 100,
+  "requests": 100,
+  "same_user": true,
+  "valid_token_during": 200,
+  "during_probe_ms": 79.58191586658359,
+  "failures": 98,
+  "statuses": {
+    "503": 98,
+    "200": 2
+  },
+  "application_codes": {
+    "AUTHENTICATION_BUSY": 98
+  },
+  "baseline_login_ms": 1635.4603751096874,
+  "valid_token_before": 200,
+  "valid_token_after": 200,
+  "after_probe_ms": 4.359166836366057,
+  "duration_seconds": 1.62339675007388,
+  "median_ms": 193.996770423837,
+  "max_ms": 1606.8199169822037
+}
