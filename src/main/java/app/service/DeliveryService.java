@@ -15,6 +15,7 @@ import jakarta.persistence.LockModeType;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
 
@@ -94,7 +95,7 @@ public class DeliveryService {
             delivery.setCourier(courier);
             delivery.setOrder(order);
             delivery.setStatus(Status.CLAIMED);
-            delivery.setClaimedTime(LocalDateTime.now());
+            delivery.setClaimedTime(now());
             em.persist(delivery);
 
             return delivery;
@@ -125,7 +126,7 @@ public class DeliveryService {
             if (claimedTime == null) {
                 throw new ApiException(409, "Delivery has no claim time");
             }
-            LocalDateTime pickupTime = LocalDateTime.now();
+            LocalDateTime pickupTime = now();
             if (pickupTime.isBefore(claimedTime)) {
                 throw new ApiException(409, "Pickup time cannot be before claim time");
             }
@@ -158,7 +159,7 @@ public class DeliveryService {
                 throw new ApiException(409, "Delivery must be picked up before it can be marked as delivered");
             }
 
-            LocalDateTime deliveryTime = LocalDateTime.now();
+            LocalDateTime deliveryTime = now();
             if (deliveryTime.isBefore(delivery.getPickupTime())) {
                 throw new ApiException(409, "Delivery time cannot be before pickup time");
             }
@@ -190,5 +191,9 @@ public class DeliveryService {
         if (user.role() != Role.COURIER) {
             throw new ApiException(403, "Only couriers can access customer orders");
         }
+    }
+
+    private static LocalDateTime now() {
+        return LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
     }
 }

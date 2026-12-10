@@ -336,6 +336,50 @@ class CheckoutIntegrationTest {
     }
 
     @Test
+    void fullJourneyFromCheckoutToDeliveryKeepsSavedAmountsAndBonus() throws Exception {
+        emf.runInTransaction(em -> {
+            app.entities.users.Courier courier = new app.entities.users.Courier();
+            courier.setName("journey");
+            courier.setEmail("journey-courier@example.test");
+            courier.setPasswordHash(em.find(app.entities.users.User.class,
+                    fixtures.accounts().get(app.entities.enums.Role.CUSTOMER)).getPasswordHash());
+            courier.setRole(app.entities.enums.Role.COURIER);
+            em.persist(courier);
+        });
+        String customer = login("customer@example.test");
+        String owner = login("restaurant_owner@example.test");
+        String courier = login("journey-courier@example.test");
+
+        JsonNode created = json(201, request("POST", ORDERS, customer, checkout("100.00", "APPROVED")));
+        String orderId = created.get("id").asText();
+        String ownerPath = "/api/owner/orders/" + orderId;
+        String courierPath = "/api/courier/orders/" + orderId + "/delivery/";
+
+        assertEquals("PENDING", created.get("status").asText());
+        assertEquals("ACCEPTED", json(200, request("POST", ownerPath + "/accept", owner, null)).get("status").asText());
+        assertEquals("READY_FOR_DELIVERY", json(200, request("POST", ownerPath + "/ready", owner, null)).get("status").asText());
+        JsonNode claimed = json(201, request("POST", courierPath + "accept", courier, null));
+        json(200, request("POST", courierPath + "pickup", courier, null));
+        JsonNode delivered = json(200, request("POST", courierPath + "delivered", courier, null));
+
+        assertEquals("DELIVERED", delivered.get("status").asText());
+        assertEquals(claimed.get("courierId"), delivered.get("courierId"));
+        assertEquals(new BigDecimal("0.96"), delivered.get("earnedBonus").decimalValue().setScale(2));
+        assertEquals(204, request("GET", "/api/courier/delivery/active", courier, null).statusCode());
+        assertEquals("DELIVERED", json(200, request("GET", ORDERS + "/" + orderId, customer, null)).get("status").asText());
+        JsonNode ownerOrders = json(200, request("GET", "/api/owner/orders", owner, null));
+        assertEquals(orderId, ownerOrders.get(0).get("id").asText());
+        assertEquals("DELIVERED", ownerOrders.get(0).get("status").asText());
+        try (var em = emf.createEntityManager()) {
+            var order = em.find(app.entities.orderFlow.Order.class, UUID.fromString(orderId));
+            assertEquals("DELIVERED", order.getStatus().name());
+            assertEquals(0, new BigDecimal("100.00").compareTo(order.getTotalPrice()));
+            assertEquals(0, new BigDecimal("80.00").compareTo(order.getNetAmount()));
+            assertEquals(new BigDecimal("4.80"), order.getCommission());
+        }
+    }
+
+    @Test
     void restaurantOwnerListsOnlyOwnRestaurantOrdersNewestFirst() throws Exception {
         String customer = login("customer@example.test");
         JsonNode older = json(201, request("POST", ORDERS, customer, checkout("100.00", "APPROVED")));

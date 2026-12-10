@@ -15,6 +15,7 @@ Semesterprojekt: en webapplikation til bestilling og levering af mad med en doku
 - [Isolerede belastningstests og svartidsmålinger](docs/load-testing.md)
 - [GitHub Projects](https://github.com/users/EmilXavierVT/projects/7)
 - [Skabelon til flow review](docs/flow-reviews/template.md)
+- [Verifikation af ordreflowet](docs/order-flow-verification.md)
 
 Backend bruger Java 17 og Maven. Frontend vedligeholdes i [MTOGO-Front](https://github.com/EmilXavierVT/MTOGO-Front).
 CI kører tests og kvalitetskontroller. Docker/PostgreSQL-smoke er separat.
